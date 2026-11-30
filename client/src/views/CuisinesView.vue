@@ -8,7 +8,7 @@ window.addEventListener('foodio:unauthorized', () => Object.assign(last, { cuisi
 <script setup>
 import { ref, computed, watch, onMounted } from 'vue'
 import { api } from '../api.js'
-import { CONTINENTS, pct, medal, loadPref, savePref, fold } from '../util.js'
+import { CONTINENTS, pct, loadPref, savePref, fold } from '../util.js'
 import ProgressBar from '../components/ProgressBar.vue'
 
 const cuisines = ref(last.cuisines)
@@ -98,10 +98,7 @@ function setAll(open) {
     </button>
     <div v-if="isOpen(g)" class="grid">
       <router-link v-for="c in g.items" :key="c.id" :to="`/cuisine/${c.id}`" class="card cuisine">
-        <div class="row between">
-          <span class="emoji">{{ c.emoji }}</span>
-          <span>{{ medal(pct(c.tried, c.total)) }}</span>
-        </div>
+        <span class="emoji">{{ c.emoji }}</span>
         <strong>{{ c.name }}</strong>
         <ProgressBar :tried="c.tried" :wishlist="c.wishlist" :total="c.total" />
         <span class="muted">{{ c.tried }}/{{ c.total }} tried<template v-if="c.wishlist"> · {{ c.wishlist }} ☆</template></span>
@@ -113,7 +110,6 @@ function setAll(open) {
 
 <style scoped>
 h1 { margin: 0 0 .8rem; font-size: 1.4rem; }
-.between { justify-content: space-between; }
 .controls { margin-bottom: .5rem; }
 .controls select { width: auto; }
 .group { margin-bottom: .5rem; }

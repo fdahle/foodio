@@ -2,7 +2,7 @@ import { Router } from 'express'
 import bcrypt from 'bcryptjs'
 import db from '../db.js'
 import { requireAdmin } from '../middleware/auth.js'
-import { createInvite } from '../invites.js'
+import { createInvite, listInvites, inviteNote, inviteQuota, setInviteLimit, clearInviteAsk } from '../invites.js'
 import { temporaryPassword } from '../users.js'
 
 const router = Router()
@@ -11,12 +11,15 @@ router.use(requireAdmin)
 const toId = v => (Number.isInteger(Number(v)) && Number(v) > 0 ? Number(v) : null)
 const adminCount = () => db.prepare('SELECT COUNT(*) AS n FROM users WHERE is_admin = 1').get().n
 
+// With their invites (used, limit, asked for more). Only whether they have an email, not the address.
 router.get('/users', (_req, res) => {
   res.json(db.prepare(`
-    SELECT u.id, u.username, u.is_admin, u.created_at, u.last_seen, u.must_change_password,
+    SELECT u.id, u.username, u.display_name, u.avatar_dish_id IS NOT NULL AS has_avatar, u.email IS NOT NULL AS has_email,
+      u.is_admin, u.suspended_at, u.created_at, u.last_seen, u.must_change_password,
+      (SELECT c.username FROM invites i JOIN users c ON c.id = i.created_by WHERE i.used_by = u.id) AS invited_by,
       (SELECT COUNT(*) FROM user_dishes x WHERE x.user_id = u.id AND x.status = 'tried') AS tried
     FROM users u ORDER BY u.is_admin DESC, u.username COLLATE NOCASE
-  `).all())
+  `).all().map(u => ({ ...u, invites: inviteQuota(u.id) })))
 })
 
 // Rename, or make/unmake admin (never the last admin).
@@ -32,6 +35,23 @@ router.patch('/users/:id', (req, res) => {
     }
     db.prepare('UPDATE users SET username = ? WHERE id = ?').run(name, id)
   }
+  // A number of invites in total, or null for no limit; declineInvites answers a request without a change.
+  if ('inviteLimit' in req.body) {
+    const n = req.body.inviteLimit
+    if (n !== null && !(Number.isInteger(n) && n >= 0 && n <= 1000)) return res.status(400).json({ error: 'Invites: a number from 0 to 1000' })
+    setInviteLimit(id, n)
+  }
+  if (req.body.declineInvites) clearInviteAsk(id)
+  // Suspending logs them out everywhere and blocks login; admins have to lose admin rights first.
+  if ('suspended' in req.body) {
+    if (req.body.suspended && (user.is_admin || id === req.user.id)) return res.status(400).json({ error: 'Remove admin rights first' })
+    db.prepare(req.body.suspended
+      ? "UPDATE users SET suspended_at = datetime('now'), token_version = token_version + 1 WHERE id = ?"
+      : 'UPDATE users SET suspended_at = NULL WHERE id = ?').run(id)
+  }
+  // For an offensive name or picture, without touching the rest of the account.
+  if (req.body.clearDisplayName) db.prepare('UPDATE users SET display_name = NULL WHERE id = ?').run(id)
+  if (req.body.clearAvatar) db.prepare('UPDATE users SET avatar_dish_id = NULL WHERE id = ?').run(id)
   if ('isAdmin' in req.body) {
     if (!req.body.isAdmin && user.is_admin && adminCount() === 1) return res.status(400).json({ error: 'There has to be at least one admin' })
     db.prepare('UPDATE users SET is_admin = ? WHERE id = ?').run(req.body.isAdmin ? 1 : 0, id)
@@ -59,21 +79,10 @@ router.delete('/users/:id', (req, res) => {
   res.json({ ok: true })
 })
 
-// Open invites, plus the ones used or expired in the last month for reference.
-router.get('/invites', (_req, res) => {
-  res.json(db.prepare(`
-    SELECT i.id, i.note, i.created_at, i.expires_at, i.used_at, u.username AS used_by,
-      (i.used_at IS NULL AND i.expires_at > datetime('now')) AS open
-    FROM invites i LEFT JOIN users u ON u.id = i.used_by
-    WHERE i.created_at > datetime('now', '-30 days') OR (i.used_at IS NULL AND i.expires_at > datetime('now'))
-    ORDER BY i.created_at DESC
-  `).all())
-})
+// Everyone's invites (each person sees their own under /api/invites).
+router.get('/invites', (_req, res) => res.json(listInvites()))
 
-router.post('/invites', (req, res) => {
-  const note = String(req.body?.note || '').trim().slice(0, 100)
-  res.status(201).json(createInvite(req.user.id, note))
-})
+router.post('/invites', (req, res) => res.status(201).json(createInvite(req.user.id, inviteNote(req.body))))
 
 router.delete('/invites/:id', (req, res) => {
   db.prepare('DELETE FROM invites WHERE id = ? AND used_at IS NULL').run(toId(req.params.id))
@@ -86,6 +95,21 @@ router.get('/suggestions', (_req, res) => {
     FROM suggestions s LEFT JOIN cuisines c ON c.id = s.cuisine_id LEFT JOIN users u ON u.id = s.user_id
     WHERE s.status = 'open' ORDER BY s.created_at
   `).all())
+})
+
+// Open reports about people, oldest first; handled ones drop off.
+router.get('/reports', (_req, res) => {
+  res.json(db.prepare(`
+    SELECT r.id, r.reason, r.created_at, r.reported_id, t.username AS reported, t.display_name AS reported_display_name,
+      f.username AS reporter
+    FROM reports r JOIN users t ON t.id = r.reported_id LEFT JOIN users f ON f.id = r.reporter_id
+    WHERE r.status = 'open' ORDER BY r.created_at
+  `).all())
+})
+
+router.patch('/reports/:id', (req, res) => {
+  db.prepare("UPDATE reports SET status = 'done' WHERE id = ?").run(toId(req.params.id))
+  res.json({ ok: true })
 })
 
 // Done (added) or dismissed.

@@ -2,7 +2,7 @@
 import { ref, reactive, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useRouter } from 'vue-router'
 import { api, uploadImage } from '../api.js'
-import { TAGS, CONTAINS, isUrl, resizeImage, wikiUrl, shownTags } from '../util.js'
+import { TAGS, CONTAINS, isUrl, resizeImage, wikiUrl, shownTags, confirmUntried } from '../util.js'
 import { blankDetails, detailsFromDish, detailsError, detailsBody } from '../dishDetails.js'
 import { showToast, alsoIn } from '../toast.js'
 import StarRating from './StarRating.vue'
@@ -73,7 +73,10 @@ const save = (patch, opts) => run(async () => {
   if (synced.length) showToast(alsoIn(synced))
 }, opts)
 
-const setStatus = s => save({ status: props.dish.status === s ? null : s })
+function setStatus(s) {
+  const next = props.dish.status === s ? null : s
+  if (confirmUntried(props.dish, next)) save({ status: next })
+}
 
 // Pending text saves are awaited before the sheet closes, so a note typed right before closing isn't lost.
 // A failed one is tried again on the next blur or close.

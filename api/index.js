@@ -69,6 +69,8 @@ app.use(['/api/auth/login', '/api/auth/setup', '/api/auth/change-password', '/ap
   rateLimit({ windowMs: 15 * 60 * 1000, max: 20, skipSuccessfulRequests: true }))
 // Guessing invite codes is hopeless (128 bits), but there's no reason to allow trying many.
 app.use(['/api/auth/register', '/api/auth/invite'], rateLimit({ windowMs: 15 * 60 * 1000, max: 20 }))
+// Reset and confirmation links: the same, and each reset request may send an email.
+app.use(['/api/auth/forgot', '/api/auth/reset', '/api/auth/verify-email'], rateLimit({ windowMs: 15 * 60 * 1000, max: 20 }))
 
 const writeLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 600 })
 const WRITE_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE'])
@@ -91,7 +93,9 @@ app.use(express.static(DIST))
 app.get('*', (_req, res) => res.sendFile(join(DIST, 'index.html')))
 
 // eslint-disable-next-line no-unused-vars
+// A bad request (e.g. broken JSON, too large a body) is answered as such and not logged as a server error.
 app.use((err, _req, res, _next) => {
+  if (err.status >= 400 && err.status < 500) return res.status(err.status).json({ error: 'Bad request' })
   console.error(process.env.NODE_ENV === 'production' ? err.message : err)
   res.status(500).json({ error: 'Internal server error' })
 })

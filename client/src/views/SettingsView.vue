@@ -6,6 +6,8 @@ import { me, setCatchUp } from '../session.js'
 import { installPrompt, installed, install } from '../pwa.js'
 import { THEMES, theme } from '../theme.js'
 import DishRow from '../components/DishRow.vue'
+import InviteCard from '../components/InviteCard.vue'
+import ProfileCard from '../components/ProfileCard.vue'
 
 // Catch-up hour (see WelcomeModal); the bar under the top bar shows the time left.
 const catchUpOn = computed(() => me.catchUpUntil > Date.now())
@@ -138,6 +140,8 @@ onMounted(async () => {
 <template>
   <h1>Settings</h1>
 
+  <ProfileCard />
+
   <h2 class="group">Food</h2>
   <section v-if="diet" class="card stack">
     <h3>Diet & allergies</h3>
@@ -153,6 +157,11 @@ onMounted(async () => {
     </div>
     <p class="muted"><b>{{ diet.excluded }}</b> dish{{ diet.excluded === 1 ? '' : 'es' }} hidden by these settings.</p>
     <p class="muted small">Based on how a dish is typically made. Recipes vary, so with an allergy always check before eating.</p>
+    <p class="muted small">
+      Diet and allergies can say something about your health, so they’re only stored because you choose them here,
+      only used to hide dishes for you, and never shown to anyone. Clearing them deletes them.
+      <router-link to="/privacy" class="inline-link">Privacy</router-link>
+    </p>
   </section>
 
   <section class="card stack">
@@ -178,6 +187,9 @@ onMounted(async () => {
   </section>
 
   <h2 class="group">Sharing & data</h2>
+  <!-- Admins manage everyone's invites in the Users tab. -->
+  <InviteCard v-if="!me.isAdmin" />
+
   <section class="card stack">
     <h3>Group stats</h3>
     <p class="muted">Share your progress and ratings, without your name, to see everyone’s favourite cuisines and dishes
@@ -256,7 +268,7 @@ onMounted(async () => {
     </div>
 
     <div class="item row between">
-      <span class="muted">Logged in as <b>{{ me.username }}</b><template v-if="me.isAdmin"> (admin)</template>.</span>
+      <span class="muted">Logged in as <b>{{ me.username }}</b><template v-if="me.isAdmin"> (admin)</template> · <router-link to="/privacy" class="inline-link">Privacy</router-link></span>
       <button class="btn small" @click="logout">Log out</button>
     </div>
 

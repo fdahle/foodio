@@ -21,6 +21,8 @@ const TABS = [
   { to: '/stats', label: 'Stats', icon: 'stats' },
   { to: '/profile', label: 'Profile', icon: 'profile' },
 ]
+// Something waiting: a friend request (Stats), or someone asking an admin for more invites (Users).
+const alert = to => (to === '/stats' && me.friendRequests > 0) || (to === '/users' && me.adminAlerts > 0)
 const EXTRA = computed(() => [
   { to: '/settings', label: 'Settings', icon: 'settings' },
   ...(me.isAdmin ? [{ to: '/users', label: 'Users', icon: 'users' }] : []),
@@ -41,13 +43,13 @@ function onFeedbackSent() {
       <router-link to="/" class="brand">🍽️ Foodio</router-link>
       <nav class="top-nav">
         <router-link v-for="t in [...TABS, ...EXTRA]" :key="t.to" :to="t.to" :class="{ current: section === t.to }"
-          :data-text="t.label">{{ t.label }}</router-link>
+          :data-text="t.label">{{ t.label }}<span v-if="alert(t.to)" class="dot" /></router-link>
         <button class="link" @click="feedbackOpen = true">Feedback</button>
       </nav>
       <nav class="corner">
         <button class="link" aria-label="Feedback" @click="feedbackOpen = true"><NavIcon name="feedback" /></button>
         <router-link v-for="t in EXTRA" :key="t.to" :to="t.to" :class="{ current: section === t.to }" :aria-label="t.label">
-          <NavIcon :name="t.icon" />
+          <NavIcon :name="t.icon" /><span v-if="alert(t.to)" class="dot" />
         </router-link>
       </nav>
     </header>
@@ -62,7 +64,7 @@ function onFeedbackSent() {
   </main>
   <nav v-if="withNav" class="tabbar">
     <router-link v-for="t in TABS" :key="t.to" :to="t.to" :class="{ current: section === t.to }">
-      <span class="pill"><NavIcon :name="t.icon" /></span>
+      <span class="pill"><NavIcon :name="t.icon" /><span v-if="alert(t.to)" class="dot" /></span>
       {{ t.label }}
     </router-link>
   </nav>
@@ -83,6 +85,11 @@ function onFeedbackSent() {
 .top-nav [data-text]::after {
   content: attr(data-text); font-weight: 700; height: 0; overflow: hidden; visibility: hidden; pointer-events: none;
 }
+/* A friend request is waiting (on Stats). */
+.dot { position: absolute; top: -.1rem; right: -.45rem; width: .5rem; height: .5rem; border-radius: 50%; background: var(--amber); }
+.top-nav a, .pill, .corner a { position: relative; }
+.corner .dot { top: .3rem; right: .3rem; }
+.pill .dot { top: .1rem; right: .85rem; }
 .corner, .tabbar { display: none; }
 .corner { gap: .25rem; margin: -.4rem -.5rem -.4rem 0; }
 .corner a, .corner button { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; opacity: .85; padding: 0; }

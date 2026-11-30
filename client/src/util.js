@@ -90,10 +90,21 @@ export const splitName = name => {
 
 export const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0)
 
-export const medal = p => (p >= 100 ? '🏆' : p >= 75 ? '🥇' : p >= 50 ? '🥈' : p >= 25 ? '🥉' : '')
-
 export const formatDate = iso =>
   iso ? new Date(`${iso}T12:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : ''
+
+// SQLite's datetime('now') is UTC without a zone.
+const parseUtc = s => (s ? new Date(`${s.replace(' ', 'T')}Z`) : null)
+export function ago(s) {
+  const d = parseUtc(s)
+  if (!d) return 'never'
+  const days = Math.floor((Date.now() - d) / 86400000)
+  if (days <= 0) return 'today'
+  if (days === 1) return 'yesterday'
+  if (days < 30) return `${days} days ago`
+  return formatDate(s.slice(0, 10))
+}
+export const daysLeft = s => Math.max(0, Math.ceil((parseUtc(s) - Date.now()) / 86400000))
 
 export const formatMonth = ym =>
   `${new Date(`${ym}-15T12:00:00`).toLocaleDateString(undefined, { month: 'short' })} ’${ym.slice(2, 4)}`
@@ -123,4 +134,14 @@ export async function resizeImage(file, max = 1600) {
   canvas.getContext('2d').drawImage(bmp, 0, 0, canvas.width, canvas.height)
   return new Promise((resolve, reject) =>
     canvas.toBlob(b => (b ? resolve(b) : reject(new Error('Could not process image'))), 'image/jpeg', 0.85))
+}
+
+// Unticking a tried dish is mostly an accident, and it drops the date and rating, so it's asked first.
+// next: the status it would get instead (null, or 'wishlist').
+export function confirmUntried(d, next = null) {
+  if (d.status !== 'tried' || next === 'tried') return true
+  const lost = d.rating ? 'Its date and rating are' : 'Its date is'
+  return confirm(next === 'wishlist'
+    ? `Move “${d.name}” back to your wishlist? ${lost} removed.`
+    : `Unmark “${d.name}” as tried? ${lost} removed.`)
 }

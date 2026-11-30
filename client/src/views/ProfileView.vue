@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, nextTick } from 'vue'
 import { api } from '../api.js'
 import { formatMonth } from '../util.js'
 import LevelCard from '../components/LevelCard.vue'
@@ -38,6 +38,16 @@ const months = computed(() => {
   })
 })
 const maxMonth = computed(() => Math.max(1, ...months.value.map(m => m.n)))
+
+// All levels and their titles. Opening the list scrolls it to your current level.
+const levelList = ref(null)
+async function onLevelsToggle(e) {
+  if (!e.target.open) return
+  await nextTick()
+  const box = levelList.value
+  const row = box?.querySelector('.current')
+  if (row) box.scrollTop = row.offsetTop - box.offsetTop - box.clientHeight / 2 + row.clientHeight / 2
+}
 </script>
 
 <template>
@@ -47,6 +57,17 @@ const maxMonth = computed(() => Math.max(1, ...months.value.map(m => m.n)))
       <p class="muted xp-help">
         XP: 10 per dish, 2 per rating, 50 per completed region, 100 per monthly challenge, 200 per completed cuisine.
       </p>
+      <details class="levels" @toggle="onLevelsToggle">
+        <summary>All {{ data.levels.length }} levels</summary>
+        <ol ref="levelList" class="level-list">
+          <li v-for="l in data.levels" :key="l.level"
+            :class="{ reached: l.level < data.stats.level, current: l.level === data.stats.level }">
+            <span class="num">{{ l.level }}</span>
+            <span class="grow">{{ l.title }}</span>
+            <span class="muted">{{ l.level < data.stats.level ? '✓' : l.level === data.stats.level ? 'you’re here' : `${l.xp.toLocaleString()} XP` }}</span>
+          </li>
+        </ol>
+      </details>
     </LevelCard>
 
     <section class="card block chart">
@@ -93,6 +114,17 @@ const maxMonth = computed(() => Math.max(1, ...months.value.map(m => m.n)))
 
 <style scoped>
 .xp-help { margin: 0; font-size: .8rem; }
+.levels summary { cursor: pointer; font-size: .9rem; }
+.level-list {
+  list-style: none; margin: .5rem 0 0; padding: 0; max-height: 18rem; overflow-y: auto; overscroll-behavior: contain;
+  border: 1px solid var(--border); border-radius: .6rem;
+}
+.level-list li { display: flex; gap: .6rem; align-items: center; padding: .4rem .7rem; font-size: .9rem; }
+.level-list li + li { border-top: 1px solid var(--border); }
+.level-list .num { width: 1.6rem; text-align: right; font-weight: 700; color: var(--muted); }
+.level-list .reached { color: var(--muted); }
+.level-list .current { background: var(--soft); font-weight: 700; }
+.level-list .current .num { color: var(--green-dark); }
 .block { margin-top: .75rem; display: flex; flex-direction: column; gap: .6rem; }
 .block h3 { margin: 0; }
 .count { font-weight: 400; font-size: .85rem; }

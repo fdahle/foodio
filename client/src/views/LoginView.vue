@@ -12,6 +12,22 @@ const confirm = ref('')
 const error = ref('')
 const busy = ref(false)
 
+// Forgot password: a link by email (only for accounts with a confirmed email). The answer is the same either
+// way, so it can't be used to find out who has an account.
+const forgot = ref(false)
+const forgotSent = ref(false)
+async function sendReset() {
+  busy.value = true
+  try {
+    await api('/auth/forgot', { method: 'POST', body: { login: username.value } })
+    forgotSent.value = true
+  } catch (e) {
+    error.value = e.message
+  } finally {
+    busy.value = false
+  }
+}
+
 onMounted(async () => {
   setupRequired.value = (await api('/auth/config')).setupRequired
 })
@@ -39,15 +55,31 @@ async function submit() {
 </script>
 
 <template>
-  <form class="card login" @submit.prevent="submit">
+  <form v-if="forgot" class="card login" @submit.prevent="sendReset">
+    <h1>🍽️ Foodio</h1>
+    <template v-if="!forgotSent">
+      <p class="muted">Enter your username or email. If your account has a confirmed email, you get a link to choose a new password.</p>
+      <input v-model="username" placeholder="Username or email" autocomplete="username" autocapitalize="none" spellcheck="false" required />
+      <p v-if="error" class="error">{{ error }}</p>
+      <button class="btn primary" :disabled="busy">Send link</button>
+    </template>
+    <p v-else class="muted">
+      If that account has a confirmed email, a link is on its way. It works for 1 hour; check your spam folder too.
+      No email on your account? Ask the person who invited you to reset your password.
+    </p>
+    <button type="button" class="link muted hint" @click="forgot = false; forgotSent = false; error = ''">← Back to log in</button>
+  </form>
+  <form v-else class="card login" @submit.prevent="submit">
     <h1>🍽️ Foodio</h1>
     <p v-if="setupRequired" class="muted">First start: create the admin account (password min. 12 characters).</p>
-    <input v-model="username" placeholder="Username" autocomplete="username" autocapitalize="none" spellcheck="false" required />
+    <input v-model="username" :placeholder="setupRequired ? 'Username' : 'Username or email'" autocomplete="username" autocapitalize="none" spellcheck="false" required />
     <input v-model="password" type="password" placeholder="Password" :autocomplete="setupRequired ? 'new-password' : 'current-password'" required />
     <input v-if="setupRequired" v-model="confirm" type="password" placeholder="Repeat password" autocomplete="new-password" required />
     <p v-if="error" class="error">{{ error }}</p>
     <button class="btn primary" :disabled="busy">{{ setupRequired ? 'Create account' : 'Log in' }}</button>
-    <p v-if="!setupRequired" class="muted hint">New here? You need an invite link from whoever runs this app.</p>
+    <button v-if="!setupRequired" type="button" class="link muted hint" @click="forgot = true; error = ''">Forgot password?</button>
+    <p v-if="!setupRequired" class="muted hint">New here? You need an invite link from a friend on Foodio.</p>
+    <router-link to="/privacy" class="muted hint">Privacy</router-link>
   </form>
 </template>
 

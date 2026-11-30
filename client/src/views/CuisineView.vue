@@ -2,7 +2,7 @@
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { api } from '../api.js'
-import { TAGS, pct, medal, splitName, loadPref, savePref, blankFilters, activeTags, filtersLabel } from '../util.js'
+import { TAGS, pct, splitName, loadPref, savePref, blankFilters, activeTags, filtersLabel, confirmUntried } from '../util.js'
 import { showToast, alsoIn } from '../toast.js'
 import ProgressBar from '../components/ProgressBar.vue'
 import StarRating from '../components/StarRating.vue'
@@ -105,6 +105,7 @@ async function setUser(d, body) {
 async function quickTried(d) {
   const before = { status: d.status, tried_on: d.tried_on, rating: d.rating }
   const nowTried = d.status !== 'tried'
+  if (!confirmUntried(d)) return
   let synced
   try {
     synced = await setUser(d, { status: nowTried ? 'tried' : null })
@@ -159,7 +160,7 @@ async function deleteCuisine() {
       <div class="row">
         <span class="flag">{{ cuisine.emoji }}</span>
         <div class="grow">
-          <h1>{{ cuisine.name }} {{ medal(percent) }}</h1>
+          <h1>{{ cuisine.name }}</h1>
           <span class="muted">{{ cuisine.continent }}</span>
         </div>
         <div class="big">{{ percent }}%</div>

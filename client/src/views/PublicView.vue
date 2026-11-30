@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { api } from '../api.js'
-import { pct, medal } from '../util.js'
+import { pct } from '../util.js'
 import LevelCard from '../components/LevelCard.vue'
 import BadgeGrid from '../components/BadgeGrid.vue'
 import ProgressBar from '../components/ProgressBar.vue'
@@ -37,7 +37,7 @@ const started = computed(() => (data.value?.cuisines ?? [])
     <h2>Cuisines <span class="muted">{{ selected ? 'in selected country' : `${started.length} started` }}</span></h2>
     <div class="grid">
       <div v-for="c in started" :key="c.id" class="card cuisine">
-        <div class="row"><span class="emoji">{{ c.emoji }}</span><strong class="grow">{{ c.name }}</strong>{{ medal(pct(c.tried, c.total)) }}</div>
+        <div class="row"><span class="emoji">{{ c.emoji }}</span><strong class="grow">{{ c.name }}</strong></div>
         <ProgressBar :tried="c.tried" :total="c.total" />
         <span class="muted">{{ c.tried }}/{{ c.total }} dishes</span>
       </div>

@@ -25,14 +25,29 @@ out of git.
 
 ## Users
 
-Friends join through invite links: in the **Users** tab (👥, admins only) create a link per person.
-It works once and for 7 days, and only a hash of it is stored. Each user has their own progress, ratings,
+Friends join through invite links: everyone can create them in Settings (5 in total unless an admin allows more; admins
+in the **Users** tab, which lists everyone's).
+Each link works once and for 7 days, and only a hash of it is stored. Each user has their own progress, ratings,
 notes, diet settings, share link and monthly challenge; the catalogue of dishes is shared.
 
 - Only admins edit dishes and pictures. Everyone can hide dishes for themselves and **suggest a dish**
   (for admins the button says *Add a dish*). Suggestions collect under *Dishes to add* at the bottom of the Users tab and
   are added to the seed by hand (see CLAUDE.md); *Copy list* copies them as text, *Done* ticks one off.
-- **Stats** (group stats) is opt-in: only people who share their own progress and ratings see the group's,
+- **Accounts**: an email is optional and only used for "Forgot password?" on the login page; it's stored once
+  confirmed through a link. Set `SMTP_*`, `MAIL_FROM` and `APP_URL` in `.env` to send emails (until then they're
+  only written to the server log), and `PRIVACY_*` for the privacy page (`/privacy`). Users without an email
+  still need an admin to reset their password (below). Everyone can set a display name and pick a dish as
+  their picture (Settings).
+- **Invites**: everyone can invite 5 people in total (used links and open ones count). Once they're all used
+  they can ask for more; the Users tab shows the request and lets you give +5, no limit, or any number.
+- **Friends**: whoever invited you is your friend straight away; others are asked by exact username (no
+  search) and have to accept. Friends see each other by name in Stats → Friends (ranking, dishes they loved,
+  recently tried); notes stay private.
+- **Moderation**: anyone can block someone (their friend requests then stop arriving; they aren't told) or report
+  them (which also blocks); friend requests are capped at 20 a day. Reports show at the top of the Users tab,
+  where you can clear a display name or picture, or suspend an account (logged out, can't log in, data kept,
+  reversible). Each user shows who invited them, so you can lower that person's invites too.
+- **Stats → Everyone** (group stats) is opt-in: only people who share their own progress and ratings see the group's,
   without names, and a number only shows with at least 3 people behind it (`api/group.js`).
 - Forgotten password: *Reset password* in the Users tab gives a temporary password to pass on. It ends
   the user's sessions, and after logging in with it they have to choose their own.

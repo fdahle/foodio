@@ -11,6 +11,9 @@ import RegisterView from './views/RegisterView.vue'
 import NewPasswordView from './views/NewPasswordView.vue'
 import AdminView from './views/AdminView.vue'
 import StatsView from './views/StatsView.vue'
+import PrivacyView from './views/PrivacyView.vue'
+import ResetPasswordView from './views/ResetPasswordView.vue'
+import VerifyEmailView from './views/VerifyEmailView.vue'
 import { me, loadMe, clearMe, session } from './session.js'
 
 const router = createRouter({
@@ -19,6 +22,9 @@ const router = createRouter({
     { path: '/login', component: LoginView, meta: { public: true } },
     { path: '/p/:token', component: PublicView, props: true, meta: { public: true } },
     { path: '/register', component: RegisterView, meta: { public: true } },
+    { path: '/privacy', component: PrivacyView, meta: { public: true } },
+    { path: '/reset-password', component: ResetPasswordView, meta: { public: true } },
+    { path: '/verify-email', component: VerifyEmailView, meta: { public: true } },
     { path: '/new-password', component: NewPasswordView, meta: { bare: true } },
     { path: '/users', component: AdminView, meta: { admin: true } },
     { path: '/', component: HomeView },

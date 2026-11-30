@@ -2,39 +2,28 @@
 import { ref, onMounted } from 'vue'
 import { api } from '../api.js'
 import { me } from '../session.js'
-import { formatDate, FEEDBACK } from '../util.js'
+import { ago, FEEDBACK } from '../util.js'
+import InviteCard from '../components/InviteCard.vue'
 
-// Admins only (router meta.admin): invites, the user list, feedback and the dishes to add.
+// Admins only (router meta.admin): reports, everyone's invites, the user list, feedback and the dishes to add.
 const users = ref([])
-const invites = ref([])
 const suggestions = ref([])
+const reports = ref([])
 const feedback = ref([])
 const error = ref('')
 
 async function load() {
   error.value = ''
   try {
-    ;[users.value, invites.value, suggestions.value, feedback.value] = await Promise.all([
-      api('/admin/users'), api('/admin/invites'), api('/admin/suggestions'), api('/admin/feedback'),
+    ;[users.value, suggestions.value, reports.value, feedback.value] = await Promise.all([
+      api('/admin/users'), api('/admin/suggestions'), api('/admin/reports'), api('/admin/feedback'),
     ])
+    me.adminAlerts = users.value.filter(u => u.invites.asked).length + reports.value.length
   } catch (e) {
     error.value = e.message
   }
 }
 onMounted(load)
-
-// SQLite's datetime('now') is UTC without a zone.
-const parse = s => (s ? new Date(`${s.replace(' ', 'T')}Z`) : null)
-function ago(s) {
-  const d = parse(s)
-  if (!d) return 'never'
-  const days = Math.floor((Date.now() - d) / 86400000)
-  if (days <= 0) return 'today'
-  if (days === 1) return 'yesterday'
-  if (days < 30) return `${days} days ago`
-  return formatDate(s.slice(0, 10))
-}
-const daysLeft = s => Math.max(0, Math.ceil((parse(s) - Date.now()) / 86400000))
 
 async function run(fn) {
   error.value = ''
@@ -75,24 +64,6 @@ const feedbackText = () => feedback.value
   .map(f => `- ${FEEDBACK[f.kind].replace(/^\S+\s/, '')}${f.dish_key ? ` (${f.dish_key})` : ''}${f.note ? `: ${f.note}` : ''}`)
   .join('\n')
 
-// Invites: the code is only shown right after creating it (the server keeps just a hash).
-const note = ref('')
-const created = ref(null)
-const inviteLink = code => `${location.origin}/register?code=${code}`
-const inviteMessage = (code, name) =>
-  `${name ? `Hi ${name}! ` : ''}Join me on Foodio to keep track of the dishes you try around the world: ${inviteLink(code)}\n(The link works once and for 7 days.)`
-const createInvite = () => run(async () => {
-  const { code } = await api('/admin/invites', { method: 'POST', body: { note: note.value } })
-  created.value = { code, note: note.value.trim() }
-  note.value = ''
-  invites.value = await api('/admin/invites')
-})
-const withdraw = i => run(async () => {
-  if (!confirm('Withdraw this invite? The link stops working.')) return
-  await api(`/admin/invites/${i.id}`, { method: 'DELETE' })
-  invites.value = invites.value.filter(x => x.id !== i.id)
-})
-
 // Users
 const renaming = ref(null)
 const newName = ref('')
@@ -115,6 +86,49 @@ const toggleAdmin = u => run(async () => {
   await api(`/admin/users/${u.id}`, { method: 'PATCH', body: { isAdmin: !u.is_admin } })
   await load()
 })
+// Invites: everyone has a number in total (api/invites.js); asking for more shows here until it's answered.
+const inviteText = ({ used, limit }) => (limit === null ? `${used} invited, no limit` : `${used} of ${limit} invites used`)
+const setInvites = (u, inviteLimit) => run(async () => {
+  await api(`/admin/users/${u.id}`, { method: 'PATCH', body: { inviteLimit } })
+  await load()
+})
+function editInvites(u) {
+  const now = u.invites.limit === null ? '' : String(u.invites.limit)
+  const answer = prompt(`How many people may ${u.username} invite in total? Leave empty for no limit.`, now)
+  if (answer === null) return
+  if (!answer.trim()) return setInvites(u, null)
+  const n = Number(answer)
+  if (!Number.isInteger(n) || n < 0) return (error.value = 'Invites: a whole number, or empty for no limit')
+  setInvites(u, n)
+}
+const declineInvites = u => run(async () => {
+  await api(`/admin/users/${u.id}`, { method: 'PATCH', body: { declineInvites: true } })
+  await load()
+})
+
+// Moderation: suspending logs someone out and blocks login, keeping their data (reversible); a name or
+// picture can be cleared on its own. Reports (which already blocked them for the reporter) are ticked off.
+const patchUser = (id, body) => run(async () => {
+  await api(`/admin/users/${id}`, { method: 'PATCH', body })
+  await load()
+})
+const suspend = (id, name, on) => {
+  if (!on || confirm(`Suspend ${name}? They’re logged out, can’t log in, and drop out of their friends’ lists until you lift it. Nothing is deleted.`)) {
+    patchUser(id, { suspended: on })
+  }
+}
+const reportDone = r => run(async () => {
+  await api(`/admin/reports/${r.id}`, { method: 'PATCH' })
+  await load()
+})
+const userById = id => users.value.find(u => u.id === id)
+
+// No use of the app for half a year (or never, for an account that old).
+const inactive = u => {
+  const at = u.last_seen || u.created_at
+  return !!at && Date.now() - new Date(`${at.replace(' ', 'T')}Z`) > 182 * 86400000
+}
+
 const removeUser = u => run(async () => {
   if (!confirm(`Delete ${u.username} and all their progress, ratings and notes? This can’t be undone.`)) return
   await api(`/admin/users/${u.id}`, { method: 'DELETE' })
@@ -126,35 +140,26 @@ const removeUser = u => run(async () => {
   <h1>Users</h1>
   <p v-if="error" class="error">{{ error }}</p>
 
-  <section class="card block">
-    <h3>Invite a friend</h3>
-    <p class="muted">Creates a link for one person. It works once and for 7 days.</p>
-    <form class="row" @submit.prevent="createInvite">
-      <input v-model="note" class="grow" maxlength="100" placeholder="Who is it for? (only for you, e.g. Anna)" />
-      <button class="btn primary">Create link</button>
-    </form>
-    <div v-if="created" class="created stack">
-      <span>Invite for <b>{{ created.note || 'a friend' }}</b> — send it now, it won’t be shown again:</span>
-      <input :value="inviteLink(created.code)" readonly @focus="e => e.target.select()" />
-      <div class="row">
-        <button class="btn small primary" @click="copy(inviteMessage(created.code, created.note), 'message')">{{ copied === 'message' ? 'Copied!' : 'Copy message' }}</button>
-        <button class="btn small" @click="copy(inviteLink(created.code), 'link')">{{ copied === 'link' ? 'Copied!' : 'Copy link only' }}</button>
-      </div>
-    </div>
-    <div v-if="invites.length" class="list scroll">
-      <div v-for="i in invites" :key="i.id" class="list-item">
-        <div class="grow">
-          {{ i.note || 'Invite' }}
-          <span class="muted small-line">
-            <template v-if="i.used_at">used by {{ i.used_by || 'a removed user' }}, {{ ago(i.used_at) }}</template>
-            <template v-else-if="i.open">open, {{ daysLeft(i.expires_at) }} day{{ daysLeft(i.expires_at) === 1 ? '' : 's' }} left</template>
-            <template v-else>expired</template>
-          </span>
+  <section v-if="reports.length" class="card block reports">
+    <h3>Reports <span class="muted count">{{ reports.length }}</span></h3>
+    <p class="muted">The person who reported has already blocked them. Look at the name, then decide.</p>
+    <div class="list">
+      <div v-for="r in reports" :key="r.id" class="report">
+        <div>
+          <b>{{ r.reported }}</b><span v-if="r.reported_display_name" class="muted"> · “{{ r.reported_display_name }}”</span>
+          <span class="muted small-line">reported by {{ r.reporter || 'a removed user' }}, {{ ago(r.created_at) }}<template v-if="r.reason"> · “{{ r.reason }}”</template></span>
         </div>
-        <button v-if="i.open" class="btn small" @click="withdraw(i)">Withdraw</button>
+        <div class="row actions">
+          <button v-if="r.reported_display_name" class="link" @click="patchUser(r.reported_id, { clearDisplayName: true })">Clear name</button>
+          <button v-if="userById(r.reported_id) && !userById(r.reported_id).suspended_at && !userById(r.reported_id).is_admin" class="link danger-link"
+            @click="suspend(r.reported_id, r.reported, true)">Suspend</button>
+          <button class="btn small primary" @click="reportDone(r)">Done</button>
+        </div>
       </div>
     </div>
   </section>
+
+  <InviteCard admin class="block" />
 
   <section class="card block">
     <h3>Users <span class="muted count">{{ users.length }}</span></h3>
@@ -176,18 +181,35 @@ const removeUser = u => run(async () => {
           </form>
           <span v-else class="grow">
             <b>{{ u.username }}</b>
+            <span v-if="u.display_name" class="muted"> · {{ u.display_name }}</span>
             <span v-if="u.is_admin" class="tag">admin</span>
+            <span v-if="u.suspended_at" class="tag suspended">suspended</span>
+            <span v-else-if="inactive(u)" class="tag inactive">inactive</span>
+            <span v-if="u.has_email" title="Has a confirmed email, so can reset their password">📧</span>
             <span v-if="u.id === me.id" class="muted"> (you)</span>
           </span>
           <span class="muted">{{ u.tried }} tried</span>
         </div>
         <span class="muted small-line">
           joined {{ ago(u.created_at) }} · last active {{ ago(u.last_seen) }}<template v-if="u.must_change_password"> · waiting for new password</template>
+          <template v-if="u.invited_by"> · invited by {{ u.invited_by }}</template>
+          <template v-if="!u.is_admin"> · {{ inviteText(u.invites) }}</template>
         </span>
+        <div v-if="u.invites.asked" class="asks row">
+          <span class="grow">Asks for more invites</span>
+          <button class="btn small primary" @click="setInvites(u, Math.max(u.invites.limit ?? 0, u.invites.used) + 5)">+5</button>
+          <button class="btn small" @click="setInvites(u, null)">Unlimited</button>
+          <button class="btn small" @click="declineInvites(u)">Decline</button>
+        </div>
         <div v-if="renaming !== u.id" class="row actions">
           <button class="link" @click="startRename(u)">Rename</button>
           <template v-if="u.id !== me.id">
             <button class="link" @click="resetPassword(u)">Reset password</button>
+            <button v-if="!u.is_admin" class="link" @click="editInvites(u)">Invites…</button>
+            <button v-if="u.display_name" class="link" @click="patchUser(u.id, { clearDisplayName: true })">Clear name</button>
+            <button v-if="u.has_avatar" class="link" @click="patchUser(u.id, { clearAvatar: true })">Clear picture</button>
+            <button v-if="u.suspended_at" class="link" @click="suspend(u.id, u.username, false)">Lift suspension</button>
+            <button v-else-if="!u.is_admin" class="link danger-link" @click="suspend(u.id, u.username, true)">Suspend</button>
             <button class="link" @click="toggleAdmin(u)">{{ u.is_admin ? 'Remove admin' : 'Make admin' }}</button>
             <button class="link danger-link" @click="removeUser(u)">Delete</button>
           </template>
@@ -236,7 +258,7 @@ const removeUser = u => run(async () => {
           <span class="muted small-line">from {{ s.username || 'a removed user' }}, {{ ago(s.created_at) }}<template v-if="s.note"> · “{{ s.note }}”</template></span>
         </div>
         <button class="btn small primary" @click="setStatus(s, 'done')">Done</button>
-        <button v-if="suggestions.length" class="btn small" @click="setStatus(s, 'dismissed')">Dismiss</button>
+        <button class="btn small" @click="setStatus(s, 'dismissed')">Dismiss</button>
       </div>
     </div>
     <p v-else class="muted empty-note">Nothing suggested right now.</p>
@@ -257,6 +279,13 @@ h1 { font-size: 1.4rem; margin-bottom: .4rem; }
 .actions { gap: 1rem; margin-top: .3rem; font-size: .85rem; }
 .actions .link { padding: 0; }
 .danger-link { color: var(--red, #dc2626); }
+.user .tag { margin-left: .35rem; }
+.tag.inactive { background: var(--border); color: var(--muted); }
+.tag.suspended { background: var(--danger); color: #fff; }
+.reports { border-color: var(--danger-border); }
+.report { padding: .6rem 0; border-bottom: 1px solid var(--border); }
+.report:last-child { border-bottom: 0; }
+.asks { margin-top: .4rem; background: var(--soft); border-radius: .6rem; padding: .45rem .6rem; font-size: .9rem; }
 /* Long lists scroll inside their card instead of stretching the page. */
 .scroll { max-height: 24rem; overflow-y: auto; overscroll-behavior: contain; }
 .empty-note { font-style: italic; }

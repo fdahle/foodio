@@ -26,8 +26,8 @@ function loadSession(req) {
   if (!token) return null
   try {
     const { sub, v } = jwt.verify(token, process.env.SESSION_SECRET, { algorithms: ['HS256'] })
-    const u = db.prepare('SELECT id, username, is_admin, token_version, must_change_password FROM users WHERE id = ?').get(sub)
-    if (!u || u.token_version !== v) return null
+    const u = db.prepare('SELECT id, username, is_admin, token_version, must_change_password, suspended_at FROM users WHERE id = ?').get(sub)
+    if (!u || u.token_version !== v || u.suspended_at) return null
     touch(u.id)
     return { id: u.id, username: u.username, isAdmin: !!u.is_admin, mustChangePassword: !!u.must_change_password, token_version: u.token_version }
   } catch {

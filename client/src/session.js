@@ -3,8 +3,9 @@ import { api } from './api.js'
 
 // Who is logged in: { id, username, isAdmin, mustChangePassword }, or null fields when nobody is.
 // welcomed: they've seen the welcome. catchUpUntil: end of their catch-up hour (ms), while ticked dishes get no date.
-// shareStats: they share their stats with the group (and so can see the group's).
-const LOGGED_OUT = { id: null, username: '', isAdmin: false, mustChangePassword: false, welcomed: false, catchUpUntil: null, shareStats: false }
+// shareStats: they share their stats with the group (and so can see the group's). friendRequests: waiting for them.
+// adminAlerts: people waiting for an admin (asking for more invites).
+const LOGGED_OUT = { id: null, username: '', isAdmin: false, mustChangePassword: false, welcomed: false, catchUpUntil: null, shareStats: false, friendRequests: 0, adminAlerts: 0 }
 export const me = reactive({ ...LOGGED_OUT })
 
 export async function loadMe() {

@@ -1,4 +1,5 @@
 import express, { Router } from 'express'
+import rateLimit from 'express-rate-limit'
 import { statSync, unlinkSync, renameSync, mkdirSync, existsSync } from 'fs'
 import { join, dirname } from 'path'
 import sharp from 'sharp'
@@ -7,8 +8,11 @@ import db, { DATA_DIR } from '../db.js'
 import { slugify } from '../seed.js'
 import { deriveTags, composeTags, TAGS, TYPES, EXTRAS } from '../tags.js'
 import { CONTINENTS, continentOf } from '../continents.js'
-import { cuisineProgress, computeStats, computeBadges } from '../stats.js'
+import { cuisineProgress, computeStats, computeBadges, LEVELS } from '../stats.js'
 import { groupStats, sharesStats, setSharesStats } from '../group.js'
+import { createInvite, listInvites, inviteQuota, askMoreInvites, inviteNote } from '../invites.js'
+import { listFriends, requestFriend, accept, removeFriend, friendsStats, block, unblock, report } from '../friends.js'
+import { profileOf, setProfile, normalizeEmail, emailError, sendVerification, removeEmail } from '../account.js'
 import { currentChallenge } from '../challenge.js'
 import { catchUpUntil, setCatchUp } from '../catchup.js'
 import { getDiet, setDiet, excludedCount, applyDiet, applyDietAll, EXCLUDED, CONTAINS } from '../diet.js'
@@ -468,7 +472,7 @@ router.get('/hidden', (req, res) => {
 
 router.get('/stats', (req, res) => {
   const stats = computeStats(req.user.id)
-  res.json({ stats, badges: computeBadges(stats, req.user.id) })
+  res.json({ stats, badges: computeBadges(stats, req.user.id), levels: LEVELS })
 })
 
 // Group stats are only for those who share their own (group.js).
@@ -525,6 +529,114 @@ router.post('/share', (req, res) => {
 
 router.delete('/share', (req, res) => {
   db.prepare('DELETE FROM shares WHERE user_id = ?').run(req.user.id)
+  res.json({ ok: true })
+})
+
+// A dish as a profile picture: its illustration, or its emoji while there is none.
+export const avatarOf = dishId => {
+  const d = dishId && db.prepare(`SELECT d.id, d.name, d.emoji, ${IMAGE_COLS} FROM dishes d JOIN cuisines c ON c.id = d.cuisine_id WHERE d.id = ?`).get(dishId)
+  return d ? withImage(d) : null
+}
+
+// Your own account details (account.js): display name, avatar dish, email.
+router.get('/profile', (req, res) => {
+  const p = profileOf(req.user.id)
+  res.json({ ...p, avatar: avatarOf(p.avatarDishId) })
+})
+
+router.put('/profile', (req, res) => {
+  const { error } = setProfile(req.user.id, req.body || {})
+  if (error) return res.status(400).json({ error })
+  const p = profileOf(req.user.id)
+  res.json({ ...p, avatar: avatarOf(p.avatarDishId) })
+})
+
+// A new address gets a confirmation link and is only stored once it's confirmed; an empty one removes it.
+router.put('/profile/email', (req, res) => {
+  const email = normalizeEmail(req.body?.email)
+  if (!email) {
+    removeEmail(req.user.id)
+  } else {
+    const err = emailError(email) || sendVerification(req, req.user, email).error
+    if (err) return res.status(400).json({ error: err })
+  }
+  res.json(profileOf(req.user.id))
+})
+
+// Friends (friends.js): your friends and requests, asking by username, accepting, and removing (which also
+// declines or withdraws a request).
+router.get('/friends', (req, res) => res.json(listFriends(req.user.id)))
+
+// At most 20 friend requests a day per person, so nobody can work through a list of names.
+const friendRequestLimit = rateLimit({
+  windowMs: 24 * 60 * 60 * 1000, max: 20, keyGenerator: req => String(req.user.id),
+  message: { error: 'That’s a lot of friend requests for one day; try again tomorrow' },
+})
+
+router.post('/friends', friendRequestLimit, (req, res) => {
+  const { error, result } = requestFriend(req.user.id, req.body?.username)
+  if (error) return res.status(400).json({ error })
+  res.status(201).json({ result })
+})
+
+router.post('/friends/:id/accept', (req, res) => {
+  if (!accept(req.user.id, toId(req.params.id))) return res.status(404).json({ error: 'No such request' })
+  res.json({ ok: true })
+})
+
+router.delete('/friends/:id', (req, res) => {
+  removeFriend(req.user.id, toId(req.params.id))
+  res.json({ ok: true })
+})
+
+router.post('/friends/:id/block', (req, res) => {
+  if (!block(req.user.id, toId(req.params.id))) return res.status(404).json({ error: 'Not found' })
+  res.json({ ok: true })
+})
+
+router.delete('/friends/:id/block', (req, res) => {
+  unblock(req.user.id, toId(req.params.id))
+  res.json({ ok: true })
+})
+
+// Reports go to the admins' Users tab, and block straight away.
+router.post('/friends/:id/report', (req, res) => {
+  const { error } = report(req.user.id, toId(req.params.id), req.body?.reason)
+  if (error) return res.status(400).json({ error })
+  res.json({ ok: true })
+})
+
+router.get('/friends/stats', (req, res) => {
+  const f = friendsStats(req.user.id)
+  res.json({
+    ...f,
+    ranking: f.ranking.map(({ avatarDishId, ...r }) => ({ ...r, avatar: avatarOf(avatarDishId) })),
+    loved: f.loved.map(withImage),
+    recent: f.recent.map(withImage),
+  })
+})
+
+// Your own invites; admins see everyone's in the Users tab.
+router.get('/invites', (req, res) => res.json(listInvites(req.user.id)))
+
+router.post('/invites', (req, res) => {
+  const { used, limit } = inviteQuota(req.user.id)
+  if (limit !== null && used >= limit) return res.status(429).json({ error: `You’ve used all ${limit} invites. Ask for more below.` })
+  res.status(201).json(createInvite(req.user.id, inviteNote(req.body)))
+})
+
+router.get('/invite-quota', (req, res) => res.json(inviteQuota(req.user.id)))
+
+// Only once they've used them all; the admin answers in the Users tab.
+router.post('/invite-quota/ask', (req, res) => {
+  const { used, limit } = inviteQuota(req.user.id)
+  if (limit === null || used < limit) return res.status(400).json({ error: 'You still have invites left' })
+  askMoreInvites(req.user.id)
+  res.json(inviteQuota(req.user.id))
+})
+
+router.delete('/invites/:id', (req, res) => {
+  db.prepare('DELETE FROM invites WHERE id = ? AND created_by = ? AND used_at IS NULL').run(toId(req.params.id), req.user.id)
   res.json({ ok: true })
 })
 
@@ -586,6 +698,8 @@ router.get('/export', (req, res) => {
       FROM user_dishes u JOIN dishes d ON d.id = u.dish_id JOIN cuisines c ON c.id = d.cuisine_id
       WHERE u.user_id = ?`).all(req.user.id),
     diet: getDiet(req.user.id),
+    // Account details, for a complete copy of your data (not read back on import).
+    account: (({ username, displayName, email }) => ({ username, displayName, email }))(profileOf(req.user.id)),
   })
 })
 

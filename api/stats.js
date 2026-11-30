@@ -48,8 +48,18 @@ export function levelFor(points) {
   return { level, floor: 50 * level * (level - 1), ceil: 50 * level * (level + 1) }
 }
 
-const TITLES = ['Newcomer', 'Taster', 'Snacker', 'Explorer', 'Foodie', 'Epicure', 'Gourmet', 'Connoisseur', 'Globetrotter',
-  'Flavour Hunter', 'Spice Sage', 'Culinary Nomad', 'Master Taster', 'Legend', 'Living Legend', 'Food Deity']
+// One per level up to 37, about the most the catalogue allows (every dish tried and rated, every region and
+// cuisine complete); monthly challenges can go past it, which keeps the last title.
+const TITLES = [
+  'Newcomer', 'Taster', 'Snacker', 'Explorer', 'Foodie', 'Epicure', 'Gourmet', 'Connoisseur', 'Globetrotter',
+  'Flavour Hunter', 'Spice Sage', 'Culinary Nomad', 'Master Taster', 'Street Food Scout', 'Dumpling Diplomat',
+  'Umami Hunter', 'Bazaar Wanderer', 'Spice Route Rider', 'Palate Pilgrim', 'Flavour Cartographer', 'Feast Seeker',
+  'Grand Gourmet', 'Tasting Envoy', 'Culinary Ambassador', 'Gastronaut', 'Flavour Alchemist', 'Banquet Baron',
+  'World Feaster', 'Taste Titan', 'Epicurean Oracle', 'Keeper of Recipes', 'Grand Gastronome', 'Legend',
+  'Living Legend', 'Mythical Gourmand', 'Culinary Immortal', 'Food Deity',
+]
+// The whole ladder, for the list on the profile.
+export const LEVELS = TITLES.map((title, i) => ({ level: i + 1, title, xp: 50 * (i + 1) * i }))
 
 // The same dish listed under several cuisines counts once in the overall totals.
 const DISH_IDENTITY = `COALESCE(d.same_group, 'id:' || d.id)`
