@@ -42,12 +42,15 @@ const picking = ref(false)
 const query = ref('')
 const results = ref([])
 let timer
+let seq = 0 // only the newest search shows, even if an older one answers later
 watch(query, q => {
   clearTimeout(timer)
+  const mine = ++seq
   timer = setTimeout(async () => {
-    results.value = q.trim().length >= 2
+    const found = q.trim().length >= 2
       ? (await api(`/search?q=${encodeURIComponent(q.trim())}`).catch(() => ({ results: [] }))).results.slice(0, 12)
       : await api('/favorites').then(f => f.slice(0, 12)).catch(() => [])
+    if (mine === seq) results.value = found
   }, q ? 250 : 0)
 })
 function openPicker() {
@@ -66,6 +69,23 @@ async function saveEmail(value) {
     profile.value = { ...profile.value, ...(await api('/profile/email', { method: 'PUT', body: { email: value } })) }
     editingEmail.value = false
     email.value = ''
+  } catch (e) {
+    error.value = e.message
+  }
+}
+// A confirmation that's waiting: send the link again (at most once a minute), or cancel it.
+const resent = ref(false)
+async function resend() {
+  await saveEmail(profile.value.pendingEmail)
+  if (!error.value) {
+    resent.value = true
+    setTimeout(() => (resent.value = false), 3000)
+  }
+}
+async function cancelPending() {
+  error.value = ''
+  try {
+    profile.value = { ...profile.value, ...(await api('/profile/email/pending', { method: 'DELETE' })) }
   } catch (e) {
     error.value = e.message
   }
@@ -115,9 +135,16 @@ const removeEmail = () => confirm('Remove your email? Then you can’t reset a f
           <button class="link muted" @click="editingEmail = true">Change</button>
           <button class="link muted" @click="removeEmail">Remove</button>
         </div>
-        <p v-if="profile.pendingEmail" class="muted small">
-          Waiting for you to confirm <b>{{ profile.pendingEmail }}</b>: check your inbox (and spam folder).
-        </p>
+        <div v-if="profile.pendingEmail" class="pending">
+          <p class="muted small">
+            Waiting for you to confirm <b>{{ profile.pendingEmail }}</b>: check your inbox (and spam folder).
+          </p>
+          <div class="row">
+            <button class="link muted" @click="resend">Send again</button>
+            <button class="link muted" @click="cancelPending">Cancel</button>
+            <span v-if="resent" class="ok">✓ Sent</span>
+          </div>
+        </div>
         <div v-if="!profile.email" class="row">
           <span v-if="!profile.pendingEmail" class="grow nudge">Without an email, you can’t reset a forgotten password yourself.</span>
           <button class="btn small" :class="{ primary: !profile.pendingEmail }" @click="editingEmail = true">
@@ -154,4 +181,5 @@ h3, p { margin: 0; }
 .field.email .row, .field.email form { color: var(--text); }
 .field.email .link { padding: 0; font-size: .85rem; }
 .nudge { color: var(--muted); font-size: .8rem; }
+.pending .row { gap: .8rem; margin-top: .2rem; }
 </style>

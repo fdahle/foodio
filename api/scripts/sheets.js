@@ -127,16 +127,16 @@ function buildPrompt(list, grid) {
     const cuisine = d.name.includes(d.cuisine) ? '' : ` (${d.cuisine})`
     return `${row}${i + 1}. ${d.name}${cuisine}: ${d.description || 'a traditional dish'}`
   })
-  return `A 16:9 landscape illustration sheet with a ${grid.columns} × ${grid.rows} grid of ${list.length} separate food illustrations, ${grid.columns} per row, ${grid.rows} rows, evenly spaced. Each dish is centred in its own cell with generous empty space around it, so no dish touches or overlaps the edge of its cell or a neighbouring dish.
+  return `A wordless 16:9 landscape illustration sheet, like a sticker sheet: a ${grid.columns} × ${grid.rows} grid of ${list.length} separate food illustrations, ${grid.columns} per row, ${grid.rows} rows, evenly spaced. Each dish is centred in its own cell with generous empty space around it, so no dish touches or overlaps the edge of its cell or a neighbouring dish.
 
-Style: cute hand-drawn food illustration, warm colours, soft shading, clean dark-brown outlines. Plain warm cream background (#FAF0E4) across the whole sheet, no borders, no frames, no grid lines. No text, no labels, no letters, no faces on the food, no sparkles, no steam lines, no decorations around the dishes. Same viewing angle and scale for every dish. Show each dish as it is typically served.
+This sheet is cut into separate pictures automatically for an app that already shows each dish's name next to its picture. Any writing in the image would end up inside the pictures and ruin them, so the image is purely pictorial: no names, captions, titles, labels, letters or numbers anywhere, not even under the dishes. The empty space below each dish stays plain background.
 
-The dish names below are only for you to know what to draw: do not write any names, captions or labels on the sheet. The image must contain only the drawings.
+Style: cute hand-drawn food illustration, warm colours, soft shading, clean dark-brown outlines. Plain warm cream background (#FAF0E4) across the whole sheet, no borders, no frames, no grid lines. No faces on the food, no sparkles, no steam lines, no decorations around the dishes. Same viewing angle and scale for every dish. Show each dish as it is typically served.
 
-Dishes, left to right, top to bottom:
+What to draw, left to right, top to bottom (for your reference only, never written in the image):
 ${lines.join('\n')}
 
-Remember: draw only the dishes. No names, captions, labels or any other text anywhere in the image.`
+Final check before you draw: the image contains only the ${list.length} food drawings on a plain background, and no text of any kind.`
 }
 
 function copy(text) {
@@ -249,7 +249,7 @@ async function submitBatch(count) {
   }
   const job = await gemini(`models/${MODEL}:batchGenerateContent`, {
     batch: {
-      display_name: `foodio sheets ${batch.sheets.map(s => pad(s.n)).join(', ')}`,
+      display_name: `tasted sheets ${batch.sheets.map(s => pad(s.n)).join(', ')}`,
       input_config: { requests: { requests: batch.sheets.map(s => ({ request: request(s.prompt), metadata: { key: String(s.n) } })) } },
     },
   })

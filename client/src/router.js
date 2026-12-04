@@ -14,11 +14,15 @@ import StatsView from './views/StatsView.vue'
 import PrivacyView from './views/PrivacyView.vue'
 import ResetPasswordView from './views/ResetPasswordView.vue'
 import VerifyEmailView from './views/VerifyEmailView.vue'
+import NotFoundView from './views/NotFoundView.vue'
+import WelcomeView from './views/WelcomeView.vue'
+import FriendLinkView from './views/FriendLinkView.vue'
 import { me, loadMe, clearMe, session } from './session.js'
 
 const router = createRouter({
   history: createWebHistory(),
   routes: [
+    { path: '/welcome', component: WelcomeView, meta: { public: true } },
     { path: '/login', component: LoginView, meta: { public: true } },
     { path: '/p/:token', component: PublicView, props: true, meta: { public: true } },
     { path: '/register', component: RegisterView, meta: { public: true } },
@@ -35,6 +39,9 @@ const router = createRouter({
     { path: '/stats', component: StatsView },
     { path: '/me', redirect: '/profile' },
     { path: '/settings', component: SettingsView },
+    { path: '/friend/:token', component: FriendLinkView, props: true },
+    // The server answers every unknown path with the app, so a mistyped or outdated link ends up here.
+    { path: '/:pathMatch(.*)*', component: NotFoundView, meta: { public: true } },
   ],
   scrollBehavior(to, from, saved) {
     if (saved) return tallEnough(saved.top).then(() => saved)
@@ -72,7 +79,9 @@ router.beforeEach(async to => {
       await loadMe()
       session.checked = true
     } catch (err) {
-      return err.status === 401 ? '/login' : true
+      // Logged out: the front page shows what Tasted is; any other page (a link someone was sent) the login.
+      if (err.status !== 401) return true
+      return to.path === '/' ? '/welcome' : { path: '/login', query: { next: to.fullPath } }
     }
   }
   if (me.mustChangePassword && to.path !== '/new-password') return '/new-password'
@@ -80,13 +89,13 @@ router.beforeEach(async to => {
   return true
 })
 
-window.addEventListener('foodio:unauthorized', () => {
+window.addEventListener('tasted:unauthorized', () => {
   session.checked = false
   clearMe()
   router.push('/login')
 })
 
-window.addEventListener('foodio:must-change-password', () => {
+window.addEventListener('tasted:must-change-password', () => {
   me.mustChangePassword = true
   router.push('/new-password')
 })

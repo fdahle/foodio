@@ -6,7 +6,9 @@ import { EXCLUDED } from './diet.js'
 // at least MIN_PEOPLE people behind it, and nothing shows until that many share.
 export const MIN_PEOPLE = 3
 
-const SHARERS = "SELECT user_id FROM user_settings WHERE key = 'shareStats'"
+// Suspended accounts don't count while suspended.
+const SHARERS = `SELECT s.user_id FROM user_settings s JOIN users x ON x.id = s.user_id
+  WHERE s.key = 'shareStats' AND x.suspended_at IS NULL`
 // The same dish listed under several cuisines counts once (as in stats.js).
 const DISH_IDENTITY = `COALESCE(d.same_group, 'id:' || d.id)`
 const TRIED_BY_SHARERS = `u.status = 'tried' AND u.user_id IN (${SHARERS})`
@@ -56,7 +58,7 @@ export function groupStats(uid) {
 
   // For the map: per cuisine, the dishes anyone in the group has tried.
   const map = db.prepare(`
-    SELECT c.id, c.name, c.emoji, c.countries, COUNT(d.id) AS total,
+    SELECT c.id, c.slug, c.name, c.emoji, c.countries, COUNT(d.id) AS total,
       COUNT(DISTINCT CASE WHEN EXISTS (SELECT 1 FROM user_dishes u WHERE u.dish_id = d.id AND ${TRIED_BY_SHARERS}) THEN d.id END) AS tried
     FROM cuisines c LEFT JOIN dishes d ON d.cuisine_id = c.id
     GROUP BY c.id

@@ -1,12 +1,20 @@
 services:
   app:
     build: .
+    # Only reachable from the server itself: the reverse proxy (Caddy/nginx) in front serves it publicly.
+    # A bare "3064:3000" would bind to all interfaces and Docker's iptables rules bypass ufw.
     ports:
-      - "3064:3000"
+      - "127.0.0.1:3064:3000"
     volumes:
       - ./data:/app/data
+    # Everything in .env (SMTP_*, MAIL_FROM, APP_URL, PRIVACY_*, RESET_PASSWORD, …); .dockerignore keeps it out of the image.
+    env_file: .env
     environment:
       - NODE_ENV=production
-      - SESSION_SECRET=${SESSION_SECRET}
       - TZ=${TZ:-Europe/Amsterdam}
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     restart: unless-stopped

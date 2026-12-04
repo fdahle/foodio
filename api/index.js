@@ -1,7 +1,6 @@
-import { config } from 'dotenv'
+import './env.js'
 import { fileURLToPath } from 'url'
 import { join, dirname } from 'path'
-config({ path: join(dirname(fileURLToPath(import.meta.url)), '..', '.env') })
 
 const SESSION_SECRET = process.env.SESSION_SECRET
 if (!SESSION_SECRET || SESSION_SECRET.length < 32) {
@@ -17,6 +16,7 @@ import db, { DATA_DIR } from './db.js'
 import { seed } from './seed.js'
 import bcrypt from 'bcryptjs'
 import { applyDietAll } from './diet.js'
+import { checkMail } from './mail.js'
 
 // Locked out as admin: start once with RESET_PASSWORD=<temporary password> (12+ characters). It becomes the
 // password of the first admin, who has to choose a new one after logging in. Remove the variable afterwards.
@@ -100,4 +100,7 @@ app.use((err, _req, res, _next) => {
   res.status(500).json({ error: 'Internal server error' })
 })
 
-app.listen(PORT, () => console.log(`Foodio API listening on :${PORT}`))
+app.listen(PORT, () => {
+  console.log(`Tasted API listening on :${PORT}`)
+  checkMail()
+})

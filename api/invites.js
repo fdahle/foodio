@@ -32,11 +32,23 @@ export const invitesUsed = uid => db.prepare(`
   SELECT COUNT(*) AS n FROM invites WHERE created_by = ? AND (used_at IS NOT NULL OR expires_at > datetime('now'))
 `).get(uid).n
 
-// limit: null when there is none.
+// limit: null when there is none. A request for more is dropped once they have invites again (a link was
+// withdrawn or expired, or the limit went up), so it doesn't keep waiting for an admin.
 export function inviteQuota(uid) {
   const u = db.prepare('SELECT is_admin, invite_limit FROM users WHERE id = ?').get(uid)
   const limit = u.is_admin || u.invite_limit === -1 ? null : u.invite_limit ?? DEFAULT_INVITES
-  return { used: invitesUsed(uid), limit, asked: !!db.prepare(ASKED).get(uid) }
+  const used = invitesUsed(uid)
+  let asked = !!db.prepare(ASKED).get(uid)
+  if (asked && (limit === null || used < limit)) {
+    clearInviteAsk(uid)
+    asked = false
+  }
+  return { used, limit, asked }
+}
+
+// The same for everyone who asked, before admins look at the requests.
+export function dropAnsweredAsks() {
+  for (const { user_id } of db.prepare("SELECT user_id FROM user_settings WHERE key = 'moreInvites'").all()) inviteQuota(user_id)
 }
 
 export const askMoreInvites = uid =>

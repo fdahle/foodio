@@ -39,10 +39,10 @@ async function submit() {
 
 <template>
   <form class="card login" @submit.prevent="submit">
-    <h1>🍽️ Foodio</h1>
+    <h1>🍽️ Tasted</h1>
     <template v-if="valid">
       <p class="muted">Choose a new password. You’ll be logged out everywhere else.</p>
-      <input v-model="password" type="password" placeholder="New password (min. 12 characters)" autocomplete="new-password" minlength="12" required />
+      <input v-model="password" type="password" placeholder="New password (min. 8 characters)" autocomplete="new-password" minlength="8" required />
       <input v-model="confirm" type="password" placeholder="Repeat new password" autocomplete="new-password" required />
       <p v-if="error" class="error">{{ error }}</p>
       <button class="btn primary" :disabled="busy">Save password</button>

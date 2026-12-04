@@ -20,11 +20,11 @@ onMounted(async () => {
 
 <template>
   <div class="card login">
-    <h1>🍽️ Foodio</h1>
+    <h1>🍽️ Tasted</h1>
     <p v-if="done">✓ Your email is confirmed. If you ever forget your password, you can reset it from the login page.</p>
     <p v-else-if="error" class="error">{{ error }}</p>
     <p v-else class="muted">Confirming…</p>
-    <router-link to="/" class="btn primary center">Open Foodio</router-link>
+    <router-link to="/" class="btn primary center">Open Tasted</router-link>
   </div>
 </template>
 

@@ -1,5 +1,6 @@
 {
-  "name": "foodio",
+  "name": "tasted",
+  "license": "AGPL-3.0-only",
   "private": true,
   "scripts": {
     "dev": "concurrently -n api,client -c blue,green \"npm --prefix api run dev\" \"npm --prefix client run dev\"",

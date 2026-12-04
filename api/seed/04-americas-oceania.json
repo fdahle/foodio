@@ -28,7 +28,20 @@
       {"name":"Chicken Pot Pie","emoji":"🥧","desc":"Chicken and vegetables in creamy gravy under a flaky pastry crust."},
       {"name":"Donut","aka":["Doughnut"],"emoji":"🍩","tags":["dessert","vegetarian"],"desc":"Ring of fried yeast dough, glazed, iced or sprinkled, eaten with coffee.","wiki":"Doughnut"},
       {"name":"Sloppy Joe","emoji":"🍔","desc":"Ground beef simmered in a sweet tomato sauce, piled into a soft hamburger bun.","wiki":"Sloppy joe"},
-      {"name":"Red Velvet Cake","emoji":"🎂","tags":["dessert","vegetarian"],"desc":"Mildly cocoa-flavoured red layer cake with cream cheese frosting.","wiki":"Red velvet cake"}
+      {"name":"Red Velvet Cake","emoji":"🎂","tags":["dessert","vegetarian"],"desc":"Mildly cocoa-flavoured red layer cake with cream cheese frosting.","wiki":"Red velvet cake"},
+      {"name":"Caesar Salad","emoji":"🥗","tags":["side"],"desc":"Crisp romaine lettuce tossed with garlicky anchovy-egg dressing, Parmesan and crunchy croutons, a classic of North American dining.","wiki":"Caesar salad"},
+      {"name":"Root Beer","emoji":"🥤","tags":["drink"],"desc":"Sweet, frothy American soda flavoured with sassafras, wintergreen and vanilla, often topped with vanilla ice cream as a float.","wiki":"Root beer"},
+      {"name":"Old Fashioned","emoji":"🥃","tags":["drink"],"desc":"Timeless American cocktail of bourbon or rye whisky stirred with sugar, aromatic bitters and an orange peel over a large ice cube.","wiki":"Old fashioned (cocktail)"},
+      {"name":"Club Sandwich","emoji":"🥪","tags":["main"],"desc":"Triple-decker toasted sandwich stacked with sliced turkey or chicken, crispy bacon, lettuce, tomato and mayonnaise, cut into quarters.","wiki":"Club sandwich"},
+      {"name":"Onion Rings","emoji":"🧅","tags":["snack"],"desc":"Thick slices of sweet onion dipped in crisp batter or breadcrumbs and deep-fried, a staple diner side for burgers.","wiki":"Onion ring"},
+      {"name":"Funnel Cake","emoji":"🍩","tags":["dessert","street"],"desc":"Ribbons of sweet batter drizzled through a funnel into hot oil until crisp and lacy, piled high with powdered sugar at fairs.","wiki":"Funnel cake"},
+      {"name":"Pot Roast","emoji":"🍖","desc":"Beef chuck braised for hours in a covered pot with onions, carrots and potatoes until fork-tender, a classic Sunday supper.","wiki":"Pot roast"},
+      {"name":"Strawberry Shortcake","emoji":"🍓","tags":["dessert"],"desc":"Split sweet biscuits layered with sugared fresh strawberries and whipped cream, an early-summer favourite.","wiki":"Strawberry shortcake"},
+      {"name":"Banana Bread","emoji":"🍌","tags":["dessert"],"desc":"Moist quick bread of mashed overripe bananas, flour, butter, sugar and eggs, often with walnuts or chocolate chips.","wiki":"Banana bread"},
+      {"name":"Deviled Eggs","emoji":"🥚","desc":"Halved hard-boiled eggs with the yolks whipped with mayonnaise and mustard, piped back in and dusted with paprika.","wiki":"Deviled egg"},
+      {"name":"Coleslaw","emoji":"🥗","tags":["side"],"desc":"Shredded cabbage and carrot in a creamy mayonnaise or vinegar dressing, the standard side with barbecue and fried chicken.","wiki":"Coleslaw"},
+      {"name":"Green Bean Casserole","emoji":"🫛","tags":["side"],"desc":"Green beans baked in cream of mushroom soup under a crunchy layer of fried onions, a Thanksgiving staple since 1955.","wiki":"Green bean casserole"},
+      {"name":"Banana Split","emoji":"🍨","tags":["dessert"],"desc":"A banana halved lengthwise under scoops of vanilla, chocolate and strawberry ice cream, with sauces, whipped cream, nuts and a cherry.","wiki":"Banana split"}
     ] },
     { "name": "South & BBQ", "dishes": [
       {"name":"Texas Brisket","emoji":"🥩","desc":"Beef brisket rubbed with salt and pepper and slow-smoked over post oak for hours, sliced Central Texas style.","wiki":"Barbecue in Texas"},
@@ -56,7 +69,9 @@
       {"name":"Burnt Ends","emoji":"🍖","desc":"Kansas City barbecue of the fatty point of smoked brisket, cubed, sauced and smoked again.","wiki":"Burnt ends"},
       {"name":"Muffuletta","emoji":"🥪","desc":"New Orleans sandwich on a round sesame loaf with salami, ham, provolone and chopped olive salad.","wiki":"Muffuletta"},
       {"name":"Sweet Tea","aka":["Iced Tea"],"emoji":"🧋","tags":["drink","vegetarian"],"desc":"Black tea brewed strong, sweetened while hot and served over ice, the Southern table drink.","wiki":"Sweet tea"},
-      {"name":"Bourbon","emoji":"🥃","tags":["drink","vegetarian"],"desc":"Kentucky whiskey of mostly corn, aged in new charred oak barrels.","wiki":"Bourbon whiskey"}
+      {"name":"Bourbon","emoji":"🥃","tags":["drink","vegetarian"],"desc":"Kentucky whiskey of mostly corn, aged in new charred oak barrels.","wiki":"Bourbon whiskey"},
+      {"name":"Mint Julep","emoji":"🍹","tags":["drink"],"desc":"Chilled Southern cocktail of bourbon, muddled fresh mint and sugar syrup packed with crushed ice in a frosted cup.","wiki":"Mint julep"},
+      {"name":"Ambrosia Salad","aka":["Marshmallow Fruit Salad"],"emoji":"🥗","tags":["dessert"],"desc":"Southern American fruit salad of mandarin oranges, pineapple, shredded coconut and mini marshmallows folded in whipped cream.","wiki":"Ambrosia (fruit salad)"}
     ] },
     { "name": "Regional Specialities", "dishes": [
       {"name":"Chicago Deep Dish Pizza","emoji":"🍕","tags":["bread"],"desc":"Thick, high-sided pan pizza layered with cheese and toppings under a chunky tomato sauce.","wiki":"Deep-dish pizza"},
@@ -78,7 +93,28 @@
       {"name":"Chicago Italian Beef","emoji":"🥪","desc":"Thin slices of seasoned roast beef dunked in jus on a French roll, topped with giardiniera or sweet peppers."},
       {"name":"Scrapple","emoji":"🥓","desc":"Pennsylvania Dutch loaf of pork scraps and cornmeal, sliced and fried crisp for breakfast."},
       {"name":"Maryland Crab Cakes","emoji":"🦀","tags":["seafood"],"desc":"Patties of Chesapeake blue crab bound lightly with breadcrumbs and mayonnaise, seasoned with crab spice and broiled or fried."},
-      {"name":"Cheese Curds","emoji":"🧀","tags":["deli","vegetarian"],"desc":"Fresh Wisconsin cheddar curds that squeak when bitten, eaten fresh or battered and fried.","wiki":"Cheese curd"}
+      {"name":"Cheese Curds","emoji":"🧀","tags":["deli","vegetarian"],"desc":"Fresh Wisconsin cheddar curds that squeak when bitten, eaten fresh or battered and fried.","wiki":"Cheese curd"},
+      {"name":"Detroit-Style Pizza","emoji":"🍕","tags":["main"],"desc":"Thick, airy rectangular pan pizza edged with crisp caramelised Wisconsin brick cheese and striped on top with tomato sauce.","wiki":"Detroit-style pizza"},
+      {"name":"Chopped Cheese","emoji":"🥪","tags":["main","street"],"desc":"New York bodega hero roll stuffed with griddle-chopped ground beef, onions and melted American cheese with lettuce and tomato.","wiki":"Chopped cheese"},
+      {"name":"French Dip","emoji":"🥪","tags":["main"],"desc":"Los Angeles hot roast-beef sandwich on a crusty French roll served alongside a warm bowl of savoury beef jus for dipping.","wiki":"French dip"},
+      {"name":"Three Sisters Stew","emoji":"🍲","tags":["soup"],"desc":"Indigenous North American harvest stew uniting corn, beans and winter squash simmered with herbs in a savoury broth."},
+      {"name":"Wild Rice Soup","emoji":"🍲","tags":["soup"],"desc":"Creamy Great Lakes soup of nutty hand-harvested Minnesota wild rice simmered with mushrooms, carrots and herbs."},
+      {"name":"Boston Cream Pie","emoji":"🎂","tags":["dessert"],"desc":"Two layers of sponge cake filled with vanilla pastry cream under a chocolate glaze, from Boston's Parker House hotel.","wiki":"Boston cream pie"},
+      {"name":"Whoopie Pie","emoji":"🍪","tags":["dessert"],"desc":"Two soft, cake-like chocolate cookies sandwiching a fluffy marshmallow or buttercream filling, from Maine and Pennsylvania.","wiki":"Whoopie pie"},
+      {"name":"Hot Brown","aka":["Kentucky Hot Brown"],"emoji":"🥪","desc":"Open-faced turkey and bacon sandwich on toast smothered in Mornay sauce and broiled, from Louisville's Brown Hotel.","wiki":"Hot Brown"},
+      {"name":"Frito Pie","aka":["Walking Taco"],"emoji":"🌶️","tags":["street"],"desc":"Corn chips topped with chili con carne, shredded cheese and onions, often served right in the split bag, from Texas and New Mexico.","wiki":"Frito pie"},
+      {"name":"Breakfast Burrito","emoji":"🌯","desc":"Flour tortilla wrapped around scrambled eggs, potatoes, cheese, bacon or chorizo and New Mexico green or red chile.","wiki":"Breakfast burrito"},
+      {"name":"Knish","emoji":"🥟","desc":"Baked pastry pocket stuffed with mashed potato and fried onion, a Jewish deli staple brought to New York from Eastern Europe.","wiki":"Knish"},
+      {"name":"Bialy","emoji":"🥯","tags":["bread"],"desc":"Chewy flat roll with a dimple instead of a hole, filled with onion and poppy seeds, brought to New York from Białystok.","wiki":"Bialy"}
+    ] },
+    { "name": "American Chinese", "dishes": [
+      {"name":"General Tso's Chicken","emoji":"🍗","tags":["spicy"],"desc":"Battered chicken chunks fried crisp and tossed in a sweet, tangy, slightly spicy sauce with dried chillies, from New York.","wiki":"General Tso's chicken"},
+      {"name":"Orange Chicken","emoji":"🍊","desc":"Crisp-fried battered chicken in a sticky sweet orange sauce, the best-selling dish of American Chinese fast-food chains.","wiki":"Orange chicken"},
+      {"name":"Crab Rangoon","aka":["Crab Puffs"],"emoji":"🥟","desc":"Fried wonton wrappers filled with cream cheese, crab or imitation crab and scallions, a takeout and tiki-bar appetiser.","wiki":"Crab rangoon"},
+      {"name":"Egg Foo Young","aka":["Egg Foo Yung","Egg Fu Yung"],"emoji":"🍳","desc":"Puffy omelette patties with bean sprouts and ham, shrimp or chicken, fried and served under a thick brown gravy.","wiki":"Egg foo young"},
+      {"name":"Lo Mein","emoji":"🍜","tags":["noodles"],"desc":"Soft egg noodles tossed in soy and oyster sauce with vegetables and chicken, pork, beef or shrimp, a takeout carton staple.","wiki":"Lo mein"},
+      {"name":"Beef and Broccoli","emoji":"🥦","desc":"Thin slices of beef stir-fried with broccoli florets in a glossy garlic, soy and oyster sauce, served over rice.","wiki":"Beef and broccoli"},
+      {"name":"Fortune Cookie","emoji":"🥠","tags":["dessert"],"desc":"Crisp folded vanilla wafer hiding a slip of paper with a fortune, handed out with the bill in American Chinese restaurants.","wiki":"Fortune cookie"}
     ] }
   ] },
   { "name": "Canadian", "emoji": "🇨🇦", "countries": ["CA"], "regions": [
@@ -106,7 +142,8 @@
       {"name":"Pouding Chômeur","aka":["Poor Man's Pudding"],"emoji":"🍮","tags":["dessert","vegetarian"],"desc":"Quebec pudding cake baked in hot maple or brown sugar syrup that forms a caramel sauce underneath.","wiki":"Pouding chômeur"},
       {"name":"Ice Wine","aka":["Eiswein"],"emoji":"🍷","tags":["drink","vegetarian"],"desc":"Sweet dessert wine pressed from grapes frozen on the vine, a speciality of Ontario's Niagara region.","wiki":"Ice wine"},
       {"name":"Tarte au Sucre","emoji":"🥧","tags":["dessert","vegetarian"],"desc":"Québécois sugar pie with a filling of brown sugar or maple syrup and cream.","wiki":"Sugar pie"},
-      {"name":"Cretons","emoji":"🥓","tags":["snack"],"desc":"Québécois spiced pork spread with onions and cloves, spread on toast at breakfast.","wiki":"Cretons"}
+      {"name":"Cretons","emoji":"🥓","tags":["snack"],"desc":"Québécois spiced pork spread with onions and cloves, spread on toast at breakfast.","wiki":"Cretons"},
+      {"name":"Pemmican","emoji":"🥩","tags":["deli"],"desc":"Traditional Indigenous concentrated mixture of pounded dried bison or venison, rendered tallow and tart dried berries.","wiki":"Pemmican"}
     ] }
   ] },
   { "name": "Mexican", "emoji": "🇲🇽", "countries": ["MX"], "regions": [
@@ -152,7 +189,13 @@
       {"name":"Sopa Azteca","emoji":"🍲","tags":["soup"],"desc":"Tortilla soup in a tomato and pasilla chile broth, topped with avocado, cheese and cream.","wiki":"Tortilla soup"},
       {"name":"Molletes","emoji":"🥖","tags":["vegetarian"],"desc":"Halved bolillo rolls spread with refried beans and melted cheese, topped with pico de gallo.","wiki":"Mollete"},
       {"name":"Café de Olla","emoji":"☕","tags":["drink","vegetarian"],"desc":"Coffee brewed in a clay pot with cinnamon and piloncillo.","wiki":"Café de olla"},
-      {"name":"Tinga de Pollo","aka":["Chicken Tinga"],"emoji":"🍗","tags":["spicy"],"desc":"Shredded chicken in a smoky tomato and chipotle sauce, piled on tostadas.","wiki":"Tinga (dish)"}
+      {"name":"Tinga de Pollo","aka":["Chicken Tinga"],"emoji":"🍗","tags":["spicy"],"desc":"Shredded chicken in a smoky tomato and chipotle sauce, piled on tostadas.","wiki":"Tinga (dish)"},
+      {"name":"Quesabirria","emoji":"🌮","tags":["main","street"],"desc":"Crisp griddled corn tortillas dipped in rich birria fat, stuffed with shredded spiced beef and melted cheese, served with consommé.","wiki":"Quesabirria"},
+      {"name":"Pulque","emoji":"🥛","tags":["drink"],"desc":"Ancient central Mexican milky, lightly fizzy drink fermented from fresh maguey agave sap, drunk plain or fruit-flavoured.","wiki":"Pulque"},
+      {"name":"Tepache","emoji":"🥤","tags":["drink","street"],"desc":"Lightly fermented, gently fizzy street drink made from pineapple rinds, piloncillo brown sugar and cinnamon, served over ice.","wiki":"Tepache"},
+      {"name":"Paloma","emoji":"🍹","tags":["drink"],"desc":"Mexico’s favourite tequila cocktail, mixing blanco tequila, fresh lime juice and grapefruit soda in a salt-rimmed glass.","wiki":"Paloma (cocktail)"},
+      {"name":"Paletas","emoji":"🍧","tags":["dessert","street"],"desc":"Fresh fruit or creamy milk ice pops sold from paleterías across Mexico in flavours from hibiscus and mango-chilli to coconut.","wiki":"Ice pop"},
+      {"name":"Pico de Gallo","emoji":"🍅","tags":["side"],"desc":"Bright uncooked salsa of finely diced ripe tomatoes, white onion, jalapeño, cilantro and fresh lime juice.","wiki":"Pico de gallo"}
     ] },
     { "name": "Yucatán, Oaxaca & Coasts", "dishes": [
       {"name":"Cochinita Pibil","emoji":"🐖","desc":"Yucatán pork marinated in achiote and sour orange, wrapped in banana leaves and slow-roasted.","wiki":"Cochinita pibil"},
@@ -173,7 +216,9 @@
       {"name":"Mezcal","emoji":"🥃","tags":["drink","vegetarian"],"desc":"Agave spirit with smoky flavour from pit-roasted hearts, sipped neat with orange slices and worm salt.","wiki":"Mezcal"},
       {"name":"Sikil Pak","aka":["Sikil P'aak"],"emoji":"🎃","tags":["snack","vegetarian","spicy"],"desc":"Maya dip of toasted ground pumpkin seeds, roasted tomato, habanero and chives, eaten with tortilla chips."},
       {"name":"Papadzules","emoji":"🌮","tags":["vegetarian"],"desc":"Yucatecan tortillas dipped in pumpkin-seed sauce, rolled around chopped egg and topped with tomato sauce.","wiki":"Papadzules"},
-      {"name":"Camarones a la Diabla","aka":["Deviled Shrimp","Devilled Shrimp"],"emoji":"🦐","tags":["seafood","spicy"],"desc":"Shrimp simmered in a fiery red sauce of guajillo and chile de árbol."}
+      {"name":"Camarones a la Diabla","aka":["Deviled Shrimp","Devilled Shrimp"],"emoji":"🦐","tags":["seafood","spicy"],"desc":"Shrimp simmered in a fiery red sauce of guajillo and chile de árbol."},
+      {"name":"Poc Chuc","emoji":"🥩","tags":["main"],"desc":"Yucatecan thin pork slices marinated in sour orange juice and grilled over charcoal, served with pickled red onions and black beans.","wiki":"Poc chuc"},
+      {"name":"Marquesita","emoji":"🧇","tags":["dessert","street"],"desc":"Crisp rolled Yucatecan street wafer stuffed with grated Edam cheese and sweet spreads like cajeta or chocolate."}
     ] },
     { "name": "North Mexico & Tex-Mex", "dishes": [
       {"name":"Carne Asada","aka":["Grilled Steak"],"emoji":"🥩","desc":"Thin beef steak marinated with lime and spices, grilled over charcoal and served with tortillas and salsa.","wiki":"Carne asada"},
@@ -187,7 +232,8 @@
       {"name":"Queso Fundido","aka":["Choriqueso"],"emoji":"🧀","desc":"Hot melted cheese, often with chorizo, served bubbling in a skillet and scooped into tortillas.","wiki":"Queso flameado"},
       {"name":"Sonoran Hot Dog","aka":["Mexican Hot Dog"],"emoji":"🌭","tags":["bread","street"],"desc":"Bacon-wrapped hot dog in a bolillo-style bun with beans, onions, tomatoes, mayonnaise and jalapeño salsa.","wiki":"Sonoran hot dog"},
       {"name":"Tacos Dorados","aka":["Flautas","Taquitos"],"emoji":"🌮","tags":["street"],"desc":"Rolled corn tortillas filled with chicken or potato and deep-fried, topped with cream, cheese and salsa.","wiki":"Taquito"},
-      {"name":"Frijoles Charros","aka":["Charro Beans"],"emoji":"🫘","tags":["side"],"desc":"Pinto beans stewed with bacon, chorizo, tomato and chiles, served with carne asada.","wiki":"Frijoles charros"}
+      {"name":"Frijoles Charros","aka":["Charro Beans"],"emoji":"🫘","tags":["side"],"desc":"Pinto beans stewed with bacon, chorizo, tomato and chiles, served with carne asada.","wiki":"Frijoles charros"},
+      {"name":"Chimichanga","emoji":"🌯","desc":"Flour tortilla burrito filled with shredded beef or chicken, beans and cheese, deep-fried until crisp, from Sonora and Tucson.","wiki":"Chimichanga"}
     ] }
   ] },
   { "name": "Peruvian", "emoji": "🇵🇪", "countries": ["PE"], "regions": [

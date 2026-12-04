@@ -47,7 +47,7 @@ const people = n => `${n} ${n === 1 ? 'person' : 'people'}`
     <span class="big-emoji">📊</span>
     <h3>See what everyone eats</h3>
     <p class="muted">
-      The favourite cuisines and dishes of everyone on Foodio, what the group has tried together, and which dishes
+      The favourite cuisines and dishes of everyone on Tasted, what the group has tried together, and which dishes
       only you have had. It’s for those who share: your progress and ratings count in the numbers too.
     </p>
     <p class="muted">
@@ -107,7 +107,7 @@ const people = n => `${n} ${n === 1 ? 'person' : 'people'}`
       <section class="card block">
         <h3>Most loved dishes</h3>
         <div class="list scroll">
-          <DishRow v-for="d in data.lovedDishes" :key="d.id" :dish="d" :mark="false">
+          <DishRow v-for="d in data.lovedDishes" :key="d.id" :dish="d" :mark="false" wish>
             <span class="stat"><b>★ {{ d.rating.toFixed(1) }}</b> <span class="muted">· {{ d.people }}</span></span>
           </DishRow>
           <p v-if="!data.lovedDishes.length" class="empty">No dish rated by {{ data.minPeople }} people yet.</p>
@@ -129,7 +129,7 @@ const people = n => `${n} ${n === 1 ? 'person' : 'people'}`
         <h3>Most wanted</h3>
         <p class="muted note">On the most wishlists.</p>
         <div class="list scroll">
-          <DishRow v-for="d in data.mostWanted" :key="d.id" :dish="d" :mark="false">
+          <DishRow v-for="d in data.mostWanted" :key="d.id" :dish="d" :mark="false" wish>
             <span class="stat"><span v-if="d.status === 'tried'" class="mine">✓</span> <b>{{ people(d.people) }}</b></span>
           </DishRow>
           <p v-if="!data.mostWanted.length" class="empty">No dish on {{ data.minPeople }} wishlists yet.</p>

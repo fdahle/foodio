@@ -52,7 +52,9 @@
       {"name":"Sheikh al Mahshi","aka":["Sheikh el Mahshi"],"emoji":"🍆","desc":"Small aubergines or courgettes stuffed with minced lamb and pine nuts, cooked in yogurt or tomato sauce.","wiki":"Sheikh al-mahshi"},
       {"name":"Kebab Karaz","aka":["Cherry Kebab"],"emoji":"🍒","desc":"Aleppo lamb meatballs cooked in a sweet-sour sauce of sour cherries, served on pieces of flatbread.","wiki":"Cherry kebab"},
       {"name":"Barazek","aka":["Barazeh"],"emoji":"🍪","tags":["dessert","vegetarian"],"desc":"Thin crunchy Damascene cookies coated with sesame seeds on one side and pistachios on the other.","wiki":"Barazek"},
-      {"name":"Booza","aka":["Bouza"],"emoji":"🍨","tags":["dessert","vegetarian"],"desc":"Stretchy ice cream thickened with mastic and salep, pounded by hand and rolled in pistachios, famous in Damascus.","wiki":"Booza"}
+      {"name":"Booza","aka":["Bouza"],"emoji":"🍨","tags":["dessert","vegetarian"],"desc":"Stretchy ice cream thickened with mastic and salep, pounded by hand and rolled in pistachios, famous in Damascus.","wiki":"Booza"},
+      {"name":"Qamar al-Din","aka":["Apricot Drink"],"emoji":"🥤","tags":["drink"],"desc":"Thick, sweet chilled drink made by soaking and blending sun-dried Damascene apricot paste, traditionally served at Ramadan iftar.","wiki":"Qamar al-Din"},
+      {"name":"Tamar Hindi","aka":["Tamarind Drink"],"emoji":"🥤","tags":["drink","street"],"desc":"Tangy chilled infusion of tamarind pulp, sugar and a hint of rose water, poured from brass urns by Levantine street vendors."}
     ] }
   ] },
   { "name": "Palestinian & Jordanian", "emoji": "🇵🇸", "countries": ["PS","JO"], "regions": [
@@ -107,7 +109,8 @@
       {"name":"Malabi","aka":["Muhallebi"],"emoji":"🍮","tags":["dessert","vegetarian"],"desc":"Rosewater milk pudding with red syrup and crushed pistachios.","wiki":"Muhallebi"},
       {"name":"Matbucha","emoji":"🍅","tags":["side","vegetarian"],"desc":"Slow-cooked salad of tomatoes, roasted peppers and garlic, served as a starter.","wiki":"Matbucha"},
       {"name":"Latkes","aka":["Levivot"],"emoji":"🥔","tags":["snack","vegetarian"],"desc":"Fried potato pancakes eaten at Hanukkah with apple sauce or sour cream.","wiki":"Latkes"},
-      {"name":"Israeli Breakfast","emoji":"🍳","tags":["vegetarian"],"desc":"Hotel and café spread of eggs, chopped salad, cheeses, spreads and bread.","wiki":"Israeli breakfast"}
+      {"name":"Israeli Breakfast","emoji":"🍳","tags":["vegetarian"],"desc":"Hotel and café spread of eggs, chopped salad, cheeses, spreads and bread.","wiki":"Israeli breakfast"},
+      {"name":"Limonana","aka":["Mint Lemonade"],"emoji":"🍋","tags":["drink"],"desc":"Slushy iced drink blended from freshly squeezed lemon juice, generous mint leaves, sugar and ice, served in cafés across Israel.","wiki":"Limonana"}
     ] }
   ] },
   { "name": "Iranian", "emoji": "🇮🇷", "countries": ["IR"], "regions": [
@@ -279,7 +282,7 @@
       {"name":"Bamia (Egyptian)","aka":["Okra Stew"],"emoji":"🍲","desc":"Okra and lamb stewed in tomato sauce with garlic and coriander, served with rice."}
     ] }
   ] },
-  { "name": "Moroccan", "emoji": "🇲🇦", "countries": ["MA"], "regions": [
+  { "name": "Moroccan", "emoji": "🇲🇦", "countries": ["MA","EH"], "regions": [
     { "name": "Morocco", "dishes": [
       {"name":"Chicken Tagine","aka":["Chicken Tajine"],"emoji":"🍲","tags":["soup"],"desc":"Chicken slow-cooked in a conical clay pot with preserved lemons, olives, saffron and ginger.","wiki":"Tagine"},
       {"name":"Lamb Tagine","aka":["Lamb Tajine"],"emoji":"🍲","tags":["soup"],"desc":"Lamb braised in a conical clay pot with prunes, almonds and warm spices, or with vegetables.","wiki":"Tagine"},
@@ -435,7 +438,10 @@
       {"name":"Omani Dates","emoji":"🌴","tags":["dessert","vegetarian"],"desc":"Fresh or dried fruit of Oman's date palms, offered with kahwa as the basic gesture of hospitality.","wiki":"Date palm"},
       {"name":"Samak Mashwi (Omani)","emoji":"🐟","tags":["seafood"],"desc":"Whole fish such as kingfish or hammour rubbed with spices and lime, then grilled over charcoal."},
       {"name":"Kingfish Curry","emoji":"🍛","tags":["seafood","spicy"],"desc":"Kingfish simmered in a tomato and onion curry with turmeric and chilli, reflecting Oman's Indian Ocean ties."},
-      {"name":"Sakhana","emoji":"🥣","tags":["dessert","vegetarian"],"desc":"Thick Omani porridge of wheat, dates and molasses, eaten in winter and during Ramadan."}
+      {"name":"Sakhana","emoji":"🥣","tags":["dessert","vegetarian"],"desc":"Thick Omani porridge of wheat, dates and molasses, eaten in winter and during Ramadan."},
+      {"name":"Paplou","emoji":"🍲","tags":["soup","spicy"],"desc":"Fragrant coastal Omani fish soup soured with tamarind and dried black lime and spiced with turmeric and green chillies."},
+      {"name":"Khabeesa","emoji":"🍮","tags":["dessert"],"desc":"Warm, crumbly Omani sweet of toasted semolina or flour steeped in saffron, cardamom, rose water and ghee, served at Eid."},
+      {"name":"Omani Dango","emoji":"🥣","tags":["snack","street"],"desc":"Tender boiled chickpeas tossed with cumin, black pepper, lime juice and salt, served warm in cups at Omani souks."}
     ] }
   ] },
   { "name": "Yemeni", "emoji": "🇾🇪", "countries": ["YE"], "regions": [
@@ -455,7 +461,9 @@
       {"name":"Haneeth","emoji":"🍖","desc":"Lamb rubbed with spices and slow-roasted in a sealed clay oven until falling off the bone, served on rice.","wiki":"Haneeth"},
       {"name":"Lahoh","aka":["Lahooh"],"emoji":"🫓","tags":["bread","vegetarian","street"],"desc":"Spongy, crumpet-like fermented pancake bread cooked on one side, sold by street bakers and used for shafut.","wiki":"Lahoh"},
       {"name":"Kubaneh","aka":["Kubana"],"emoji":"🍞","tags":["bread","vegetarian"],"desc":"Buttery pull-apart yeast bread baked overnight in a lidded pot, a Shabbat breakfast of Yemenite Jews.","wiki":"Kubaneh"},
-      {"name":"Adeni Tea","emoji":"🍵","tags":["drink","vegetarian"],"desc":"Shai Adeni: black tea simmered with cardamom, cloves and evaporated milk."}
+      {"name":"Adeni Tea","emoji":"🍵","tags":["drink","vegetarian"],"desc":"Shai Adeni: black tea simmered with cardamom, cloves and evaporated milk."},
+      {"name":"Zurbiyan","emoji":"🍚","tags":["main"],"desc":"Fragrant Aden-style layered rice and spiced lamb steamed with yoghurt, potatoes, saffron and crispy fried onions."},
+      {"name":"Masoub","emoji":"🍌","tags":["dessert"],"desc":"Rich Yemeni breakfast dessert of mashed ripe bananas and torn flatbread layered with thick cream, honey and nigella seeds.","wiki":"Masoub"}
     ] }
   ] },
   { "name": "Iraqi", "emoji": "🇮🇶", "countries": ["IQ"], "regions": [
@@ -508,7 +516,8 @@
       {"name":"Key Wat","emoji":"🍲","tags":["soup","spicy"],"desc":"Beef stew simmered in a deep red berbere sauce with onions and spiced butter.","wiki":"Wat (food)"},
       {"name":"Chechebsa","aka":["Kita Firfir"],"emoji":"🫓","tags":["vegetarian","spicy"],"desc":"Shredded flatbread fried with spiced butter and berbere, eaten for breakfast with honey and yoghurt.","wiki":"Fit-fit"},
       {"name":"Tella","aka":["Ethiopian Beer"],"emoji":"🍺","tags":["drink","vegetarian"],"desc":"Home-brewed beer of barley or maize and teff, flavoured with gesho leaves.","wiki":"Tella"},
-      {"name":"Ayib","aka":["Ethiopian Cottage Cheese"],"emoji":"🧀","tags":["deli","vegetarian"],"desc":"Fresh crumbly cottage cheese served alongside kitfo and spicy wats to cool the heat."}
+      {"name":"Ayib","aka":["Ethiopian Cottage Cheese"],"emoji":"🧀","tags":["deli","vegetarian"],"desc":"Fresh crumbly cottage cheese served alongside kitfo and spicy wats to cool the heat."},
+      {"name":"Beso","emoji":"🍯","tags":["dessert"],"desc":"Toasted barley flour kneaded with warm water, honey and spiced butter into sweet, nutty bite-sized balls."}
     ] }
   ] },
   { "name": "Eritrean", "emoji": "🇪🇷", "countries": ["ER","DJ"], "regions": [
@@ -527,7 +536,10 @@
       {"name":"Sambusa Eritrean","aka":["Samosa"],"emoji":"🥟","tags":["street"],"desc":"Triangular fried pastries filled with spiced minced meat or lentils, served at gatherings and in Ramadan.","wiki":"Samosa"},
       {"name":"Skoudehkaris","emoji":"🍚","desc":"Djiboutian spiced rice cooked with lamb or goat, tomatoes and cardamom.","wiki":"Bariis iskukaris"},
       {"name":"Fah-fah","emoji":"🍲","tags":["soup","spicy"],"desc":"Spicy Djiboutian soup of boiled goat meat, vegetables and green chillies, eaten with flatbread.","wiki":"Fah-fah"},
-      {"name":"Lahoh","emoji":"🫓","tags":["bread","vegetarian"],"desc":"Spongy fermented pancake bread cooked on one side, eaten in Djibouti for breakfast with honey or stews.","wiki":"Lahoh"}
+      {"name":"Lahoh","emoji":"🫓","tags":["bread","vegetarian"],"desc":"Spongy fermented pancake bread cooked on one side, eaten in Djibouti for breakfast with honey or stews.","wiki":"Lahoh"},
+      {"name":"Tihni","emoji":"🍯","tags":["dessert"],"desc":"Sweet roasted barley flour mixed with water, sugar or honey and oil into a rich, earthy traditional Eritrean treat."},
+      {"name":"Suwa","emoji":"🍺","tags":["drink"],"desc":"Traditional Eritrean home-brewed fermented beer made from roasted barley or sorghum and bitter gesho leaves, shared at celebrations."},
+      {"name":"Kulwa","emoji":"🥩","tags":["main","spicy"],"desc":"Sizzling Eritrean pan-fried beef or lamb sautéed with shallots, rosemary, spiced butter and green chillies, scooped up with injera."}
     ] }
   ] },
   { "name": "Kenyan", "emoji": "🇰🇪", "countries": ["KE"], "regions": [
@@ -553,7 +565,9 @@
       {"name":"Viazi Karai","emoji":"🥔","tags":["vegetarian","street"],"desc":"Potatoes dipped in turmeric-spiced gram flour batter and deep-fried, a Mombasa street snack."},
       {"name":"Mursik","emoji":"🥛","tags":["drink","vegetarian"],"desc":"Fermented milk soured in a gourd lined with charcoal ash, traditional to the Kalenjin people.","wiki":"Mursik"},
       {"name":"Bhajia","aka":["Bajia","Bhajiya"],"emoji":"🥔","tags":["snack","vegetarian","street"],"desc":"Sliced potatoes in spiced gram-flour batter, deep-fried and served with tamarind sauce, a Kenyan-Indian favourite."},
-      {"name":"Omena","aka":["Dagaa"],"emoji":"🐟","tags":["seafood"],"desc":"Tiny dried Lake Victoria silver fish fried with tomatoes and onions, eaten with ugali."}
+      {"name":"Omena","aka":["Dagaa"],"emoji":"🐟","tags":["seafood"],"desc":"Tiny dried Lake Victoria silver fish fried with tomatoes and onions, eaten with ugali."},
+      {"name":"Kaimati","aka":["Swahili Dumplings"],"emoji":"🍩","tags":["dessert","street"],"desc":"Crisp cardamom-scented fried yeast dough balls coated in a glossy sugar syrup, a favourite Swahili coastal sweet."},
+      {"name":"Kashata","emoji":"🍬","tags":["dessert","street"],"desc":"Crunchy coastal Kenyan brittle of grated coconut or roasted peanuts bound in caramelised sugar and fragrant cardamom."}
     ] }
   ] },
   { "name": "Tanzanian", "emoji": "🇹🇿", "countries": ["TZ"], "regions": [
@@ -596,7 +610,8 @@
       {"name":"Brochettes (Rwandan)","emoji":"🍢","tags":["street"],"desc":"Goat, beef or fish skewers grilled and served with chips and pili-pili, the standard Rwandan bar food."},
       {"name":"Ubugali","emoji":"🥣","tags":["vegetarian"],"desc":"Stiff dough of cassava or maize flour eaten with stews and beans in Rwanda and Burundi.","wiki":"Ugali"},
       {"name":"Nsenene","aka":["Grasshoppers"],"emoji":"🦗","tags":["street"],"desc":"Bush crickets fried with onions and salt, a seasonal delicacy sold on Kampala streets after the rains.","wiki":"Nsenene"},
-      {"name":"Waragi","aka":["Uganda Waragi"],"emoji":"🍸","tags":["drink","vegetarian"],"desc":"Distilled spirit traditionally made from bananas, cassava or millet, known as Uganda's national gin.","wiki":"Waragi"}
+      {"name":"Waragi","aka":["Uganda Waragi"],"emoji":"🍸","tags":["drink","vegetarian"],"desc":"Distilled spirit traditionally made from bananas, cassava or millet, known as Uganda's national gin.","wiki":"Waragi"},
+      {"name":"Kabalagala","aka":["Ugandan Banana Pancakes"],"emoji":"🥞","tags":["dessert","street"],"desc":"Sweet crisp-edged fried pancakes made from mashed ripe ndizi bananas and cassava flour, sold warm at roadside stalls."}
     ] }
   ] },
   { "name": "Somali", "emoji": "🇸🇴", "countries": ["SO"], "regions": [
@@ -654,7 +669,8 @@
       {"name":"Asun","aka":["Spicy Goat Meat"],"emoji":"🍖","tags":["spicy"],"desc":"Smoked goat meat chopped and tossed with scotch bonnet peppers and onions, a Yoruba party dish."},
       {"name":"Palm Wine","aka":["Emu"],"emoji":"🥥","tags":["drink","vegetarian"],"desc":"Sweet, milky palm sap that ferments within hours, sold fresh by palm tappers.","wiki":"Palm wine"},
       {"name":"Isi Ewu","emoji":"🍲","tags":["spicy"],"desc":"Igbo dish of goat head in a thick spicy palm-oil sauce with utazi leaves.","wiki":"Isi ewu"},
-      {"name":"Gbegiri","emoji":"🍲","tags":["soup","seafood"],"desc":"Yoruba soup of peeled beans mashed smooth with palm oil, served with ewedu and amala.","wiki":"Gbegiri"}
+      {"name":"Gbegiri","emoji":"🍲","tags":["soup","seafood"],"desc":"Yoruba soup of peeled beans mashed smooth with palm oil, served with ewedu and amala.","wiki":"Gbegiri"},
+      {"name":"Coconut Candy","aka":["Shuku Shuku"],"emoji":"🥥","tags":["dessert","street"],"desc":"Chewy caramelised strips of fresh grated coconut cooked down with sugar until golden, sold at markets across Nigeria."}
     ] }
   ] },
   { "name": "Ghanaian", "emoji": "🇬🇭", "countries": ["GH","TG","BJ"], "regions": [
@@ -683,10 +699,11 @@
       {"name":"Ampesi","emoji":"🍠","tags":["vegetarian"],"desc":"Boiled yam, plantain or cocoyam served with kontomire or garden egg stew."},
       {"name":"Tatale","aka":["Plantain Pancakes"],"emoji":"🥞","tags":["snack","vegetarian","street"],"desc":"Pancakes of mashed overripe plantain with ginger, chilli and onion, fried in palm oil."},
       {"name":"Kokonte","emoji":"🥣","tags":["side","vegetarian"],"desc":"Brownish dough of dried cassava flour, swallowed with groundnut or palm nut soup.","wiki":"Kokonte"},
-      {"name":"Pito","emoji":"🍺","tags":["drink","vegetarian"],"desc":"Sour fermented sorghum or millet beer of northern Ghana, served from calabashes.","wiki":"Pito"}
+      {"name":"Pito","emoji":"🍺","tags":["drink","vegetarian"],"desc":"Sour fermented sorghum or millet beer of northern Ghana, served from calabashes.","wiki":"Pito"},
+      {"name":"Nkate Cake","aka":["Peanut Brittle"],"emoji":"🥜","tags":["dessert","street"],"desc":"Crunchy West African street sweet of roasted peanuts folded into dark caramelised sugar and cut into bite-sized squares."}
     ] }
   ] },
-  { "name": "Senegalese", "emoji": "🇸🇳", "countries": ["SN","GM","GN","MR"], "regions": [
+  { "name": "Senegalese", "emoji": "🇸🇳", "countries": ["SN","GM","GN","MR","GW"], "regions": [
     { "name": "Senegal & Neighbours", "dishes": [
       {"name":"Thieboudienne","aka":["Ceebu Jën","Chebu Jen"],"emoji":"🍚","tags":["seafood"],"desc":"Fish and broken rice cooked in tomato sauce with cassava, cabbage, carrots and aubergine; Senegal's national dish.","wiki":"Thieboudienne"},
       {"name":"Yassa Poulet","aka":["Chicken Yassa"],"emoji":"🍗","desc":"Chicken marinated in lemon, mustard and onions, grilled then simmered in a caramelised onion sauce.","wiki":"Yassa (food)"},
@@ -706,10 +723,11 @@
       {"name":"Bouye","aka":["Baobab Juice"],"emoji":"🥤","tags":["drink","vegetarian"],"desc":"Creamy drink of baobab fruit pulp blended with milk or water, sugar and vanilla."},
       {"name":"Benachin","aka":["Benachin Rice"],"emoji":"🍚","desc":"Gambian one-pot rice cooked in tomato sauce with fish or meat and vegetables, the origin of jollof.","wiki":"Jollof rice"},
       {"name":"Atay","aka":["Senegalese Tea"],"emoji":"🍵","tags":["drink","vegetarian"],"desc":"Mauritanian ritual of strong green tea with mint and lots of sugar, poured from height into three successive rounds."},
-      {"name":"Zrig","emoji":"🥛","tags":["drink","vegetarian"],"desc":"Mauritanian drink of camel or goat milk thinned with water and sweetened, drunk in the desert heat."}
+      {"name":"Zrig","emoji":"🥛","tags":["drink","vegetarian"],"desc":"Mauritanian drink of camel or goat milk thinned with water and sweetened, drunk in the desert heat."},
+      {"name":"Caldo de Mancarra","emoji":"🍲","tags":["main"],"desc":"Guinea-Bissau’s signature stew of chicken or fish braised in a thick, spiced roasted peanut and tomato sauce over rice."}
     ] }
   ] },
-  { "name": "Ivorian & Cameroonian", "emoji": "🇨🇮", "countries": ["CI","CM","CD","CG","GA","CF"], "regions": [
+  { "name": "Ivorian & Cameroonian", "emoji": "🇨🇮", "countries": ["CI","CM","CD","CG","GA","CF","GQ"], "regions": [
     { "name": "Côte d'Ivoire", "dishes": [
       {"name":"Attiéké","emoji":"🍚","tags":["vegetarian"],"desc":"Fermented cassava couscous, served with grilled fish, onions and chilli.","wiki":"Acheke"},
       {"name":"Kedjenou","emoji":"🍲","tags":["soup"],"desc":"Chicken slow-cooked with vegetables in a sealed clay canari pot, shaken rather than stirred.","wiki":"Kedjenou"},
@@ -721,7 +739,8 @@
       {"name":"Placali","emoji":"🥣","tags":["vegetarian"],"desc":"Fermented cassava paste, eaten with okra or kopé sauce."},
       {"name":"Sauce Claire","emoji":"🍲","tags":["soup"],"desc":"Light broth of tomato, aubergine and okra with fish or meat, eaten with foutou."},
       {"name":"Gnamakoudji","emoji":"🥤","tags":["drink","vegetarian"],"desc":"Chilled raw ginger juice sweetened with sugar and flavoured with pineapple or lemon."},
-      {"name":"Poisson Braisé","emoji":"🐟","tags":["seafood","street"],"desc":"Whole fish marinated in onion, garlic and chilli and grilled over charcoal, served with attiéké at maquis."}
+      {"name":"Poisson Braisé","emoji":"🐟","tags":["seafood","street"],"desc":"Whole fish marinated in onion, garlic and chilli and grilled over charcoal, served with attiéké at maquis."},
+      {"name":"Beignets de Banane","aka":["Klako"],"emoji":"🍩","tags":["dessert","street"],"desc":"Sweet golden fritters of mashed ripe bananas, flour, sugar and vanilla, fried crisp and eaten warm as a street dessert."}
     ] },
     { "name": "Cameroon & Central Africa", "dishes": [
       {"name":"Ndolé","emoji":"🥬","desc":"Stew of bitterleaf, ground peanuts and beef, fish or shrimp, Cameroon's national dish.","wiki":"Ndolé"},
@@ -742,7 +761,8 @@
       {"name":"Mikate","emoji":"🍩","tags":["snack","vegetarian","street"],"desc":"Congolese puffy fried dough balls, lightly sweet, sold by street vendors for breakfast."},
       {"name":"Kanda Ti Nyama","emoji":"🧆","desc":"Central African beef meatballs simmered in tomato sauce with onions and chilli."},
       {"name":"Dongo-Dongo","emoji":"🥬","tags":["seafood"],"desc":"Central African okra stew with smoked fish, palm oil and chilli, eaten with cassava."},
-      {"name":"Bobolo","emoji":"🥖","tags":["side","vegetarian"],"desc":"Fermented cassava paste wrapped in leaves and steamed into long sticks, eaten with ndolé."}
+      {"name":"Bobolo","emoji":"🥖","tags":["side","vegetarian"],"desc":"Fermented cassava paste wrapped in leaves and steamed into long sticks, eaten with ndolé."},
+      {"name":"Bambucha","emoji":"🍲","tags":["main"],"desc":"Equatorial Guinean stew of pounded cassava leaves simmered with palm-nut sauce, smoked fish and peppers, served with plantain."}
     ] }
   ] },
   { "name": "South African", "emoji": "🇿🇦", "countries": ["ZA","NA","BW","LS","SZ"], "regions": [
@@ -812,7 +832,7 @@
       {"name":"Galinha à Zambeziana","emoji":"🍗","desc":"Zambezia chicken marinated in coconut milk, garlic and chilli and grilled."}
     ] }
   ] },
-  { "name": "Sudanese", "emoji": "🇸🇩", "countries": ["SD"], "regions": [
+  { "name": "Sudanese", "emoji": "🇸🇩", "countries": ["SD","SS"], "regions": [
     { "name": "Sudan", "dishes": [
       {"name":"Ful Medames (Sudanese)","aka":["Foul Medames"],"emoji":"🥘","tags":["vegetarian","street"],"desc":"Stewed fava beans with sesame oil, white cheese, onion and spices, Sudan's staple breakfast and street dish.","wiki":"Ful medames"},
       {"name":"Kisra","aka":["Kissra"],"emoji":"🫓","tags":["bread","vegetarian"],"desc":"Very thin fermented sorghum flatbread cooked on a griddle and eaten with stews.","wiki":"Kisra"},
@@ -832,7 +852,9 @@
       {"name":"Karkadeh","aka":["Hibiscus Tea"],"emoji":"🍹","tags":["drink","vegetarian"],"desc":"Deep red hibiscus infusion served hot or iced, Sudan being a major hibiscus producer.","wiki":"Hibiscus tea"},
       {"name":"Jebena Coffee","emoji":"☕","tags":["drink","vegetarian","street"],"desc":"Coffee spiced with ginger and cardamom, brewed in a clay jebena pot and served by street tea sellers.","wiki":"Jebena"},
       {"name":"Hilu Mur","aka":["Abreh","Helu Mur"],"emoji":"🥤","tags":["drink","vegetarian"],"desc":"Sweet-sour drink of fermented sorghum flakes spiced with ginger and cardamom, made for Ramadan."},
-      {"name":"Basbousa","aka":["Basbusa","Revani"],"emoji":"🍰","tags":["dessert","vegetarian"],"desc":"Syrup-soaked semolina cake, often with coconut, served with tea and at celebrations.","wiki":"Basbousa"}
+      {"name":"Basbousa","aka":["Basbusa","Revani"],"emoji":"🍰","tags":["dessert","vegetarian"],"desc":"Syrup-soaked semolina cake, often with coconut, served with tea and at celebrations.","wiki":"Basbousa"},
+      {"name":"Kajaik","emoji":"🍲","tags":["soup"],"desc":"Rich South Sudanese stew of sun-dried Nile fish simmered with tomatoes, onions and spices, served with sorghum porridge."},
+      {"name":"Kombo","emoji":"🥬","tags":["main"],"desc":"South Sudanese stew of leafy greens and okra simmered in a savoury roasted peanut paste, eaten with kisra or asida."}
     ] }
   ] },
   { "name": "Malagasy", "emoji": "🇲🇬", "countries": ["MG"], "regions": [
@@ -944,7 +966,11 @@
       {"name":"Liberian Rice Bread","emoji":"🍞","tags":["bread","vegetarian"],"desc":"Moist sweet bread of cream of rice, mashed banana, sugar and nutmeg, baked in a loaf tin."},
       {"name":"Sierra Leonean Ginger Beer","emoji":"🥤","tags":["drink","vegetarian"],"desc":"Fiery homemade ginger drink sweetened with sugar and lime, served at parties and holidays."},
       {"name":"Poyo","emoji":"🥥","tags":["drink","vegetarian"],"desc":"Sweet, lightly fizzy palm wine tapped from palm trees and drunk fresh."},
-      {"name":"Kala","emoji":"🍩","tags":["snack","vegetarian","street"],"desc":"Liberian sweet fried dough balls, sold warm at markets and roadsides."}
+      {"name":"Kala","emoji":"🍩","tags":["snack","vegetarian","street"],"desc":"Liberian sweet fried dough balls, sold warm at markets and roadsides."},
+      {"name":"Crain Crain","aka":["Krain Krain"],"emoji":"🍲","tags":["main"],"desc":"Silky Sierra Leonean stew of chopped jute leaves simmered with red palm oil, smoked fish, beef and ogiri seasoning over rice."},
+      {"name":"Fufu (Sierra Leonean)","emoji":"⚪","tags":["side"],"desc":"Smooth, mildly tangy fermented cassava dough pounded until elastic and eaten by hand with palm-oil leafy soups."},
+      {"name":"Torborgee","emoji":"🍲","tags":["main","spicy"],"desc":"Tangy, fiery Liberian fermented palm-oil stew cooked with bitterball eggplants, dried fish, meat and hot chillies."},
+      {"name":"Fry Fry","emoji":"🍟","tags":["snack","street"],"desc":"Freetown street-food platter piling fried plantain, sweet potato, yam and cassava fritters with spicy stew or bean akara."}
     ] }
   ] }
 ]

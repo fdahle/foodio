@@ -2,7 +2,7 @@
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { api } from '../api.js'
-import { TAGS, pct, splitName, loadPref, savePref, blankFilters, activeTags, filtersLabel, confirmUntried } from '../util.js'
+import { TAGS, pct, splitName, loadPref, savePref, blankFilters, activeTags, filtersLabel, fold } from '../util.js'
 import { showToast, alsoIn } from '../toast.js'
 import ProgressBar from '../components/ProgressBar.vue'
 import StarRating from '../components/StarRating.vue'
@@ -34,12 +34,14 @@ async function load() {
     error.value = e.message
   }
 }
+const nameFilter = ref('')
 watch(() => props.id, () => {
   cuisine.value = null
   status.value = 'all'
   filters.value = blankFilters()
   tagsOpen.value = false
   region.value = null
+  nameFilter.value = ''
   load()
 }, { immediate: true })
 
@@ -65,7 +67,18 @@ watch(() => counts.value.hidden, n => { if (!n && status.value === 'hidden') sta
 const regionName = computed(() => cuisine.value?.regions.find(r => r.id === region.value)?.name)
 const presentTags = computed(() => Object.keys(TAGS).filter(t => visible.value.some(d => d.tags.includes(t))))
 
+// Bigger cuisines get a name filter (nameFilter, declared above the watch that resets it) and a sort.
+const SORTS = { default: 'Usual order', untried: 'Untried first', rating: 'Highest rated', name: 'A–Z' }
+const sort = ref(loadPref('dishSort', 'default'))
+watch(sort, v => savePref('dishSort', v))
+const SORT_FNS = {
+  untried: (a, b) => (a.status === 'tried') - (b.status === 'tried'),
+  rating: (a, b) => (b.rating ?? 0) - (a.rating ?? 0),
+  name: (a, b) => a.name.localeCompare(b.name),
+}
+
 const matches = d => {
+  if (nameFilter.value && !fold(d.name).includes(fold(nameFilter.value.trim()))) return false
   if (status.value === 'hidden') { if (!d.hidden) return false } else if (d.hidden) return false
   if (status.value === 'todo' && d.status === 'tried') return false
   if (status.value === 'tried' && d.status !== 'tried') return false
@@ -78,6 +91,7 @@ const matches = d => {
 const sections = computed(() => {
   if (!cuisine.value) return []
   const ds = cuisine.value.dishes.filter(matches)
+  if (SORT_FNS[sort.value]) ds.sort(SORT_FNS[sort.value])
   const out = cuisine.value.regions.map(r => ({ id: r.id, name: r.name, dishes: ds.filter(d => d.region_id === r.id) }))
   out.push({ id: null, name: 'Other', dishes: ds.filter(d => !d.region_id) })
   return out.filter(s => s.dishes.length)
@@ -101,19 +115,22 @@ async function setUser(d, body) {
   return synced
 }
 
-// Tapping a card toggles tried; that's easy to do by accident on a phone, so it always offers undo.
+// Tapping an untried card ticks it (easy to do by accident on a phone, so it offers undo); tapping a tried one
+// opens it, to rate it or add a note. Unticking is in the dish sheet.
+function tapCard(d) {
+  if (d.status === 'tried') open(d)
+  else quickTried(d)
+}
 async function quickTried(d) {
   const before = { status: d.status, tried_on: d.tried_on, rating: d.rating }
-  const nowTried = d.status !== 'tried'
-  if (!confirmUntried(d)) return
   let synced
   try {
-    synced = await setUser(d, { status: nowTried ? 'tried' : null })
+    synced = await setUser(d, { status: 'tried' })
   } catch (e) {
     showToast(`Couldn’t save: ${e.message}`)
     return
   }
-  const msg = `${nowTried ? 'Tried' : 'Unmarked'}: ${d.name}`
+  const msg = `Tried: ${d.name} · tap it again to rate`
   showToast([msg, alsoIn(synced)].filter(Boolean).join(' · '), {
     label: 'Undo',
     run: () => {
@@ -167,7 +184,7 @@ async function deleteCuisine() {
       </div>
       <ProgressBar :tried="counts.tried" :wishlist="counts.wishlist" :total="counts.all" />
       <span class="muted">
-        {{ counts.tried }} of {{ counts.all }} tried<template v-if="counts.wishlist"> · {{ counts.wishlist }} on wishlist</template><template v-if="counts.hidden"> · {{ counts.hidden }} hidden</template>
+        {{ counts.tried }} of {{ counts.all }} tried<template v-if="counts.wishlist"> · {{ counts.wishlist }} on wishlist</template><template v-if="counts.hidden"> · {{ counts.hidden }} hidden</template><template v-if="cuisine.excluded"> · <router-link to="/settings" class="muted diet-note">{{ cuisine.excluded }} left out by your diet</router-link></template>
       </span>
 
       <div v-if="regionStats.length > 1" class="row fold">
@@ -196,6 +213,12 @@ async function deleteCuisine() {
           {{ filtersLabel(filters) || '🏷️ Filter' }} <span class="count">{{ tagsOpen ? '▴' : '▾' }}</span>
         </button>
       </div>
+      <div v-if="counts.all > 20" class="row narrow">
+        <input v-model="nameFilter" type="search" class="grow" :placeholder="`🔍 Filter ${cuisine.name} dishes…`" />
+        <select v-model="sort" aria-label="Sort dishes">
+          <option v-for="(label, key) in SORTS" :key="key" :value="key">{{ label }}</option>
+        </select>
+      </div>
       <div v-if="tagsOpen && presentTags.length" class="card tag-box">
         <TagFilter v-model="filters" :available="presentTags" />
         <div class="row">
@@ -210,7 +233,7 @@ async function deleteCuisine() {
       <div class="dishes">
         <div v-for="d in s.dishes" :key="d.id" class="card dish" :class="{ tried: d.status === 'tried', hidden: d.hidden }"
           role="button" tabindex="0" :aria-pressed="d.status === 'tried'" :aria-label="`${d.name}: ${d.status === 'tried' ? 'tried' : 'not tried'}`"
-          @click="quickTried(d)" @keydown.enter.self="quickTried(d)">
+          @click="tapCard(d)" @keydown.enter.self="tapCard(d)">
           <div class="thumb" :class="{ placeholder: !d.image }">
             <img v-if="d.image" :src="d.image" :alt="d.name" loading="lazy" />
             <span v-else>{{ d.emoji || '🍽️' }}</span>
@@ -264,6 +287,9 @@ async function deleteCuisine() {
 }
 .region.active { border-color: var(--green); box-shadow: 0 0 0 1px var(--green); }
 .filters { display: flex; flex-direction: column; gap: .5rem; margin: 1rem 0 .5rem; }
+.narrow { gap: .5rem; }
+.narrow input { min-width: 0; }
+.diet-note { text-decoration: underline dotted; }
 .count { opacity: .7; font-size: .75rem; }
 .dishes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .6rem; }
 .dish { position: relative; padding: 0; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; }

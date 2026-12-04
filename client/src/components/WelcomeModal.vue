@@ -30,8 +30,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   <div class="overlay" @click.self="emit('close')">
     <div class="sheet card stack" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
       <button class="close link" aria-label="Close" @click="emit('close')">✕</button>
-      <h2 id="welcome-title">Welcome to Foodio, {{ me.username }}! 👋</h2>
-      <p>Foodio keeps track of the dishes you try from cuisines all over the world. To get started:</p>
+      <h2 id="welcome-title">Welcome to Tasted, {{ me.username }}! 👋</h2>
+      <p>Tasted keeps track of the dishes you try from cuisines all over the world. To get started:</p>
       <ol>
         <li>Eat vegetarian, vegan or avoid something? Set it in <router-link to="/settings" @click="emit('close')">Settings</router-link>,
           and dishes that don’t fit disappear.</li>

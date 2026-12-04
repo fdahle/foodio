@@ -1,6 +1,6 @@
 {
-  "name": "Foodio",
-  "short_name": "Foodio",
+  "name": "Tasted",
+  "short_name": "Tasted",
   "description": "Track the dishes you've tried from cuisines around the world.",
   "start_url": "/",
   "scope": "/",

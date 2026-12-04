@@ -2,13 +2,13 @@
 // Kept while the app is open: coming back from a cuisine shows the list straight away (so the scroll
 // position can be restored) and keeps what you typed. It's refreshed in the background.
 const last = { cuisines: [], filter: '' }
-window.addEventListener('foodio:unauthorized', () => Object.assign(last, { cuisines: [], filter: '' }))
+window.addEventListener('tasted:unauthorized', () => Object.assign(last, { cuisines: [], filter: '' }))
 </script>
 
 <script setup>
 import { ref, computed, watch, onMounted } from 'vue'
 import { api } from '../api.js'
-import { CONTINENTS, pct, loadPref, savePref, fold } from '../util.js'
+import { CONTINENTS, pct, loadPref, savePref, fold, matchesCuisine } from '../util.js'
 import ProgressBar from '../components/ProgressBar.vue'
 
 const cuisines = ref(last.cuisines)
@@ -40,7 +40,7 @@ const groups = computed(() => {
   const f = fold(filter.value)
   const visible = cuisines.value
     .filter(c => !startedOnly.value || c.tried > 0)
-    .filter(c => !f || fold(c.name).includes(f))
+    .filter(c => !f || matchesCuisine(c, f))
     .sort(SORTS[sort.value])
   return CONTINENTS.map(name => {
     const all = cuisines.value.filter(c => c.continent === name)
@@ -74,7 +74,7 @@ function setAll(open) {
 
   <h1>Cuisines</h1>
   <div class="row controls">
-    <input v-model="filter" type="search" placeholder="Filter cuisines…" class="grow" />
+    <input v-model="filter" type="search" placeholder="Filter cuisines or countries…" class="grow" />
     <select v-model="sort">
       <option value="name">A–Z</option>
       <option value="progress">Progress</option>

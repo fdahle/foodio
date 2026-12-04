@@ -8,12 +8,15 @@ import db, { DATA_DIR } from '../db.js'
 import { slugify } from '../seed.js'
 import { deriveTags, composeTags, TAGS, TYPES, EXTRAS } from '../tags.js'
 import { CONTINENTS, continentOf } from '../continents.js'
-import { cuisineProgress, computeStats, computeBadges, LEVELS } from '../stats.js'
+import { cuisineProgress, computeStats, computeBadges, badgeMemory, LEVELS } from '../stats.js'
 import { groupStats, sharesStats, setSharesStats } from '../group.js'
 import { createInvite, listInvites, inviteQuota, askMoreInvites, inviteNote } from '../invites.js'
-import { listFriends, requestFriend, accept, removeFriend, friendsStats, block, unblock, report } from '../friends.js'
-import { profileOf, setProfile, normalizeEmail, emailError, sendVerification, removeEmail } from '../account.js'
-import { currentChallenge } from '../challenge.js'
+import { listFriends, requestFriend, accept, removeFriend, friendsStats, block, unblock, report,
+  friendLinkOf, newFriendLink, dropFriendLink, friendLinkOwner, useFriendLink, compareWith } from '../friends.js'
+import { appUrl } from '../mail.js'
+import QRCode from 'qrcode'
+import { profileOf, setProfile, normalizeEmail, emailError, sendVerification, removeEmail, dropTokens } from '../account.js'
+import { currentChallenge, pastChallenges } from '../challenge.js'
 import { catchUpUntil, setCatchUp } from '../catchup.js'
 import { getDiet, setDiet, excludedCount, applyDiet, applyDietAll, EXCLUDED, CONTAINS } from '../diet.js'
 import { requireAuth } from '../middleware/auth.js'
@@ -62,9 +65,20 @@ const userOut = u => ({
   status: u.status, hidden: u.hidden, tried_on: u.tried_on, rating: u.rating, note: u.note, place: u.place,
 })
 
-const mtime = path => {
-  try { return statSync(path).mtimeMs } catch { return null }
+// File times (null for a missing file), remembered for a minute: every dish row needs one or two, and lists have
+// hundreds. Changes made here forget them at once (forgetImage); new pictures from the scripts (sheets,
+// whiten) show up within the minute.
+const MTIME_TTL = 60 * 1000
+const mtimes = new Map()
+function mtime(path) {
+  const hit = mtimes.get(path)
+  if (hit && Date.now() - hit.at < MTIME_TTL) return hit.t
+  let t = null
+  try { t = statSync(path).mtimeMs } catch { /* missing */ }
+  mtimes.set(path, { t, at: Date.now() })
+  return t
 }
+const forgetImage = file => ['images', 'images-white'].forEach(dir => mtimes.delete(join(DATA_DIR, dir, file)))
 
 // The modification time busts browser and service-worker caches when an image is regenerated.
 function imageUrl(file) {
@@ -93,6 +107,8 @@ const illustration = d =>
 
 function moveIllustration(from, to) {
   if (from === to) return
+  forgetImage(from)
+  forgetImage(to)
   for (const dir of ['images', 'images-white']) {
     const src = join(DATA_DIR, dir, from)
     if (!existsSync(src)) continue
@@ -102,6 +118,7 @@ function moveIllustration(from, to) {
 }
 
 function removeIllustration(file) {
+  forgetImage(file)
   for (const dir of ['images', 'images-white']) {
     try { unlinkSync(join(DATA_DIR, dir, file)) } catch { /* none */ }
   }
@@ -118,7 +135,7 @@ router.get('/cuisines/:id', (req, res) => {
 
   const regions = db.prepare('SELECT id, name, is_custom FROM regions WHERE cuisine_id = ? ORDER BY sort, name').all(id)
   const rows = db.prepare(`
-    SELECT d.id, d.key, d.region_id, d.slug, d.name, d.emoji, d.tags, d.is_custom, d.description, d.wiki, d.same_group, d.contains,
+    SELECT d.id, d.key, d.region_id, d.slug, d.name, d.emoji, d.tags, d.is_custom, d.description, d.wiki, d.same_group, d.related_group, d.contains,
       u.status, COALESCE(u.hidden, 0) AS hidden, u.tried_on, u.rating, u.note, u.place
     FROM dishes d ${U_JOIN}
     WHERE d.cuisine_id = ? AND (NOT ${EXCLUDED} OR u.status = 'tried') ORDER BY d.sort, d.name
@@ -135,18 +152,40 @@ router.get('/cuisines/:id', (req, res) => {
     also.get(t.same_group).push({ id: t.id, cuisine_id: t.cuisine_id, cuisine: t.cuisine, cuisine_emoji: t.cuisine_emoji })
   }
 
-  const dishes = rows.map(({ same_group, ...d }) => {
+  // Similar dishes (the same family, related-dishes.json) under other cuisines, keyed by family. Ones you hid or
+  // that don't fit your diet are left out, as in the lists.
+  const related = new Map()
+  for (const t of db.prepare(`
+    SELECT d.id, d.name, d.emoji, d.same_group, d.related_group, c.id AS cuisine_id, c.name AS cuisine, c.emoji AS cuisine_emoji,
+      u.status = 'tried' AS tried
+    FROM dishes d JOIN cuisines c ON c.id = d.cuisine_id ${U_JOIN}
+    WHERE d.cuisine_id != $cid AND COALESCE(u.hidden, 0) = 0 AND (NOT ${EXCLUDED} OR u.status = 'tried')
+      AND d.related_group IN (SELECT related_group FROM dishes WHERE cuisine_id = $cid AND related_group IS NOT NULL)
+    ORDER BY d.name
+  `).all({ uid: req.user.id, cid: id })) {
+    if (!related.has(t.related_group)) related.set(t.related_group, [])
+    related.get(t.related_group).push(t)
+  }
+
+  const dishes = rows.map(({ same_group, related_group, ...d }) => {
     const seedImg = `${d.key || `${cuisine.slug}/${d.slug}`}.webp`
     return {
       ...d,
       also: also.get(same_group) || [],
+      // Not its identical twins: those are already under "also".
+      related: (related.get(related_group) || []).filter(t => !same_group || t.same_group !== same_group)
+        .map(({ same_group: _s, related_group: _r, tried, ...t }) => ({ ...t, tried: !!tried })),
       tags: JSON.parse(d.tags),
       contains: d.contains ? JSON.parse(d.contains) : null,
       image: imageUrl(seedImg),
     }
   })
 
-  res.json({ ...cuisine, countries: JSON.parse(cuisine.countries), regions, dishes })
+  // Dishes left out because they don't fit your diet, so the app can say why a cuisine looks small.
+  const excluded = db.prepare(`
+    SELECT COUNT(*) AS n FROM dishes d ${U_JOIN} WHERE d.cuisine_id = ? AND ${EXCLUDED} AND COALESCE(u.status, '') != 'tried'
+  `).get({ uid: req.user.id }, id).n
+  res.json({ ...cuisine, countries: JSON.parse(cuisine.countries), regions, dishes, excluded })
 })
 
 router.post('/cuisines', adminOnly, (req, res) => {
@@ -228,6 +267,9 @@ router.patch('/dishes/:id', adminOnly, (req, res) => {
   const id = toId(req.params.id)
   const d = id && db.prepare('SELECT * FROM dishes WHERE id = ?').get(id)
   if (!d) return res.status(404).json({ error: 'Not found' })
+  // Changing a seeded dish here would set it apart from api/seed/ for good (the seed stops updating it, its key
+  // stays): those are edited in the seed (CLAUDE.md).
+  if (!d.is_custom) return res.status(400).json({ error: `Seeded dishes are edited in api/seed/ (key ${d.key})` })
 
   const b = req.body
   const cuisineId = 'cuisine_id' in b ? toId(b.cuisine_id) : d.cuisine_id
@@ -295,7 +337,9 @@ router.patch('/dishes/:id/user', (req, res) => {
   if ('note' in b) next.note = str(b.note, 1000) || null
   if ('place' in b) next.place = str(b.place, 200) || null
 
-  if (next.status === 'tried' && !next.tried_on && !catchUpUntil(uid)) next.tried_on = today()
+  // A dish ticked without a date gets today's, except in the catch-up hour or when the date is cleared on purpose
+  // (tried before Tasted; undo also sends back a missing date).
+  if (next.status === 'tried' && !next.tried_on && !catchUpUntil(uid) && !('tried_on' in b)) next.tried_on = today()
 
   saveUser(uid, id, next)
   res.json({ ...userOut(next), synced: SYNCED_FIELDS.some(f => f in b) ? syncTwins(uid, id, next) : [] })
@@ -363,6 +407,8 @@ router.post('/dishes/:id/image', adminOnly, express.raw({ type: ['image/jpeg', '
     await writeWhite(DATA_DIR, file)
   } catch {
     return res.status(400).json({ error: 'Could not read that image' })
+  } finally {
+    forgetImage(file)
   }
   res.json({ image: imageUrl(file) })
 })
@@ -391,6 +437,8 @@ function nameRank(d, q) {
 
 // Matches dish names and other names (aka) first, then cuisine names and descriptions (so "lamb" or "Korean" work too),
 // ignoring accents and spacing. When no dish name matches, didYouMean lists names with a similar spelling.
+// At most this many results; `more` says there were others (the app asks to narrow the search).
+const SEARCH_LIMIT = 150
 router.get('/search', (req, res) => {
   const q = str(req.query.q, 60)
   // ?tags=dessert,vegan: every tag must match (at most one per group in the app).
@@ -409,14 +457,18 @@ router.get('/search', (req, res) => {
     ${U_JOIN}
     WHERE ${visible}
       AND (? = '' OR compact(d.name) LIKE ? OR compact(d.aka) LIKE ? OR compact(c.name) LIKE ? OR fold(d.description) LIKE ?)
-    ORDER BY compact(d.name) LIKE ? OR compact(d.aka) LIKE ? DESC, d.name LIMIT 150
+    ORDER BY compact(d.name) LIKE ? OR compact(d.aka) LIKE ? DESC, d.name LIMIT ${SEARCH_LIMIT + 1}
   `).all({ uid: req.user.id }, ...tagParams, name, nameLike, nameLike, nameLike, `%${fold(q)}%`, nameLike, nameLike)
   if (name) results.sort((a, b) => nameRank(a, name) - nameRank(b, name))
   const nameHit = name && results.length && nameRank(results[0], name) < 6
   const candidates = name && !nameHit
     ? db.prepare(`SELECT d.name, d.aka, d.sort FROM dishes d ${U_JOIN} WHERE ${visible}`).all({ uid: req.user.id }, ...tagParams)
     : []
-  res.json({ results: results.map(({ aka, ...r }) => withImage(r)), didYouMean: didYouMean(q, candidates) })
+  res.json({
+    results: results.slice(0, SEARCH_LIMIT).map(({ aka, ...r }) => withImage(r)),
+    more: results.length > SEARCH_LIMIT,
+    didYouMean: didYouMean(q, candidates),
+  })
 })
 
 const SUGGEST_SELECT = `
@@ -450,24 +502,39 @@ router.get('/suggest', (req, res) => {
   res.json(row ? withImage(row) : null)
 })
 
+// The same dish listed under several cuisines (tried, rated and wishlisted together) shows once in lists:
+// its first row. Expects same_group in the rows and drops it.
+const oncePerDish = rows => {
+  const seen = new Set()
+  return rows.filter(r => {
+    const k = r.same_group ?? `id:${r.id}`
+    return !seen.has(k) && seen.add(k)
+  }).map(({ same_group, ...r }) => r)
+}
+
 const LIST_SELECT = `
-  SELECT d.id, d.name, d.emoji, d.description, c.id AS cuisine_id, c.name AS cuisine, c.emoji AS cuisine_emoji,
+  SELECT d.id, d.name, d.emoji, d.description, d.same_group, c.id AS cuisine_id, c.name AS cuisine, c.emoji AS cuisine_emoji,
     u.status, u.tried_on, u.rating, u.place, ${IMAGE_COLS}
   FROM user_dishes u JOIN dishes d ON d.id = u.dish_id JOIN cuisines c ON c.id = d.cuisine_id
   WHERE u.user_id = $uid
 `
-const list = (req, where) => db.prepare(`${LIST_SELECT} AND ${where}`).all({ uid: req.user.id }).map(withImage)
+const list = (req, where, limit = null) => {
+  const rows = oncePerDish(db.prepare(`${LIST_SELECT} AND ${where}`).all({ uid: req.user.id }))
+  return (limit ? rows.slice(0, limit) : rows).map(withImage)
+}
 
 router.get('/favorites', (req, res) => {
-  res.json(list(req, `u.rating >= 4 AND u.status = 'tried' AND u.hidden = 0 ORDER BY u.rating DESC, u.tried_on DESC LIMIT 50`))
+  res.json(list(req, `u.rating >= 4 AND u.status = 'tried' AND u.hidden = 0 ORDER BY u.rating DESC, u.tried_on DESC, c.name LIMIT 200`, 50))
 })
 
 router.get('/wishlist', (req, res) => {
   res.json(list(req, `u.status = 'wishlist' AND u.hidden = 0 AND NOT ${EXCLUDED} ORDER BY c.name, d.sort, d.name`))
 })
 
+// Hiding isn't shared between twins, so each hidden row is listed.
 router.get('/hidden', (req, res) => {
-  res.json(list(req, 'u.hidden = 1 ORDER BY c.name, d.name'))
+  res.json(db.prepare(`${LIST_SELECT} AND u.hidden = 1 ORDER BY c.name, d.name`).all({ uid: req.user.id })
+    .map(({ same_group, ...r }) => withImage(r)))
 })
 
 router.get('/stats', (req, res) => {
@@ -495,19 +562,34 @@ router.get('/challenge', (req, res) => {
   res.json({ ...ch, dishes: ch.dishes.map(withImage) })
 })
 
+router.get('/challenges', (req, res) => res.json(pastChallenges(req.user.id)))
+
+// Your food diary: dishes you wrote a note or a place for, newest first.
+router.get('/diary', (req, res) => {
+  res.json(oncePerDish(db.prepare(`
+    SELECT d.id, d.name, d.emoji, d.same_group, c.id AS cuisine_id, c.name AS cuisine, c.emoji AS cuisine_emoji,
+      u.status, u.tried_on, u.rating, u.note, u.place, ${IMAGE_COLS}
+    FROM user_dishes u JOIN dishes d ON d.id = u.dish_id JOIN cuisines c ON c.id = d.cuisine_id
+    WHERE u.user_id = ? AND (TRIM(COALESCE(u.note, '')) != '' OR TRIM(COALESCE(u.place, '')) != '')
+    ORDER BY u.tried_on IS NULL, u.tried_on DESC, u.updated_at DESC
+  `).all(req.user.id)).map(withImage))
+})
+
 router.post('/catch-up', (req, res) => res.json({ catchUpUntil: setCatchUp(req.user.id, !!req.body?.on) }))
 
 router.get('/activity', (req, res) => {
-  const recent = db.prepare(`
-    SELECT d.id, d.name, d.emoji, c.id AS cuisine_id, c.name AS cuisine, c.emoji AS cuisine_emoji, u.tried_on, u.rating,
+  const recent = oncePerDish(db.prepare(`
+    SELECT d.id, d.name, d.emoji, d.same_group, c.id AS cuisine_id, c.name AS cuisine, c.emoji AS cuisine_emoji, u.tried_on, u.rating,
       ${IMAGE_COLS}
     FROM user_dishes u JOIN dishes d ON d.id = u.dish_id JOIN cuisines c ON c.id = d.cuisine_id
     WHERE u.user_id = ? AND u.status = 'tried' AND u.hidden = 0
-    ORDER BY u.tried_on DESC, u.updated_at DESC LIMIT 100
-  `).all(req.user.id).map(withImage)
+    ORDER BY u.tried_on DESC, u.updated_at DESC, c.name LIMIT 400
+  `).all(req.user.id)).slice(0, 100).map(withImage)
+  // Twins share their date, so counting each dish once per month matches the total on the profile.
   const months = db.prepare(`
-    SELECT substr(tried_on, 1, 7) AS month, COUNT(*) AS n FROM user_dishes
-    WHERE user_id = ? AND status = 'tried' AND hidden = 0 AND tried_on IS NOT NULL
+    SELECT substr(u.tried_on, 1, 7) AS month, COUNT(DISTINCT COALESCE(d.same_group, 'id:' || d.id)) AS n
+    FROM user_dishes u JOIN dishes d ON d.id = u.dish_id
+    WHERE u.user_id = ? AND u.status = 'tried' AND u.hidden = 0 AND u.tried_on IS NOT NULL
     GROUP BY month ORDER BY month DESC LIMIT 12
   `).all(req.user.id).reverse()
   res.json({ recent, months })
@@ -563,6 +645,12 @@ router.put('/profile/email', (req, res) => {
   res.json(profileOf(req.user.id))
 })
 
+// Cancels a confirmation that's still waiting (the confirmed email, if any, stays).
+router.delete('/profile/email/pending', (req, res) => {
+  dropTokens(req.user.id, 'verify')
+  res.json(profileOf(req.user.id))
+})
+
 // Friends (friends.js): your friends and requests, asking by username, accepting, and removing (which also
 // declines or withdraws a request).
 router.get('/friends', (req, res) => res.json(listFriends(req.user.id)))
@@ -577,6 +665,44 @@ router.post('/friends', friendRequestLimit, (req, res) => {
   const { error, result } = requestFriend(req.user.id, req.body?.username)
   if (error) return res.status(400).json({ error })
   res.status(201).json({ result })
+})
+
+// Your "add me as a friend" link: shown, renewed (the old one stops working), turned off, and as a QR code.
+const friendLinkOut = (req, token) => ({ url: token ? `${appUrl(req)}/friend/${token}` : null })
+router.get('/friend-link', (req, res) => res.json(friendLinkOut(req, friendLinkOf(req.user.id))))
+router.post('/friend-link', (req, res) => res.json(friendLinkOut(req, newFriendLink(req.user.id))))
+router.delete('/friend-link', (req, res) => {
+  dropFriendLink(req.user.id)
+  res.json(friendLinkOut(req, null))
+})
+router.get('/friend-link/qr.svg', async (req, res, next) => {
+  try {
+    const token = friendLinkOf(req.user.id)
+    if (!token) return res.sendStatus(404)
+    const svg = await QRCode.toString(friendLinkOut(req, token).url, { type: 'svg', margin: 1, errorCorrectionLevel: 'M' })
+    res.type('image/svg+xml').set('Cache-Control', 'no-store').send(svg)
+  } catch (err) { next(err) }
+})
+
+// Opening someone else's link: whose it is, then becoming friends. Counts towards the daily friend requests.
+router.get('/friend-link/:token', (req, res) => {
+  const owner = friendLinkOwner(req.user.id, req.params.token)
+  if (!owner) return res.status(404).json({ error: 'This link doesn’t work (anymore). Ask your friend for a new one.' })
+  const { id, avatarDishId, ...o } = owner
+  res.json({ ...o, avatar: avatarOf(avatarDishId) })
+})
+router.post('/friend-link/:token', friendRequestLimit, (req, res) => {
+  const { error, result } = useFriendLink(req.user.id, req.params.token)
+  if (error) return res.status(400).json({ error })
+  res.json({ result })
+})
+
+// You next to one friend (friends.js).
+router.get('/friends/:id/compare', (req, res) => {
+  const c = compareWith(req.user.id, toId(req.params.id))
+  if (!c) return res.status(404).json({ error: 'Not a friend' })
+  const { avatarDishId, ...rest } = c
+  res.json({ ...rest, avatar: avatarOf(avatarDishId), both: c.both.map(withImage), loved: c.loved.map(withImage) })
 })
 
 router.post('/friends/:id/accept', (req, res) => {
@@ -637,6 +763,7 @@ router.post('/invite-quota/ask', (req, res) => {
 
 router.delete('/invites/:id', (req, res) => {
   db.prepare('DELETE FROM invites WHERE id = ? AND created_by = ? AND used_at IS NULL').run(toId(req.params.id), req.user.id)
+  inviteQuota(req.user.id) // a freed place answers a request for more
   res.json({ ok: true })
 })
 
@@ -662,20 +789,50 @@ router.post('/feedback', (req, res) => {
   const kind = FEEDBACK_KINDS.includes(req.body.kind) ? req.body.kind : null
   if (!kind) return res.status(400).json({ error: 'Pick what it’s about' })
   const dishId = toId(req.body.dish_id)
-  const dish = dishId && db.prepare('SELECT id FROM dishes WHERE id = ?').get(dishId)
+  const dish = dishId && db.prepare('SELECT id, key, name FROM dishes WHERE id = ?').get(dishId)
   const note = str(req.body.note, 1000) || null
   if (!note && (!dish || kind === 'other')) return res.status(400).json({ error: 'Please write a few words' })
   const open = db.prepare("SELECT COUNT(*) AS n FROM feedback WHERE user_id = ? AND status = 'open'").get(req.user.id).n
   if (open >= 30 && !req.user.isAdmin) return res.status(429).json({ error: 'You have a lot of open feedback already; wait until it’s handled' })
   db.prepare(`
-    INSERT INTO feedback (user_id, dish_id, kind, note, created_at) VALUES (?, ?, ?, ?, datetime('now'))
-  `).run(req.user.id, dish ? dish.id : null, kind, note)
+    INSERT INTO feedback (user_id, dish_id, dish_key, dish_name, kind, note, created_at) VALUES (?, ?, ?, ?, ?, ?, datetime('now'))
+  `).run(req.user.id, dish ? dish.id : null, dish?.key ?? null, dish?.name ?? null, kind, note)
   res.status(201).json({ ok: true })
 })
 
-// Your own progress and settings; for admins also the catalogue additions and edits.
+// Your account, people and what you sent, by name (ids mean nothing outside this database).
+function accountExport(uid) {
+  const { username, displayName, email, pendingEmail } = profileOf(uid)
+  const u = db.prepare('SELECT created_at, last_seen FROM users WHERE id = ?').get(uid)
+  const names = list => list.map(f => f.username)
+  const { friends, incoming, outgoing, blocked } = listFriends(uid)
+  return {
+    username, displayName, email, pendingEmail, joined: u.created_at, lastSeen: u.last_seen,
+    avatarDish: db.prepare('SELECT d.key FROM users u JOIN dishes d ON d.id = u.avatar_dish_id WHERE u.id = ?').get(uid)?.key ?? null,
+    invitedBy: db.prepare('SELECT c.username FROM invites i JOIN users c ON c.id = i.created_by WHERE i.used_by = ?').get(uid)?.username ?? null,
+    friends: names(friends), friendRequestsToYou: names(incoming), friendRequestsFromYou: names(outgoing), blocked: names(blocked),
+    shareLink: !!db.prepare('SELECT 1 FROM shares WHERE user_id = ?').get(uid),
+    friendLink: !!friendLinkOf(uid),
+    sharesGroupStats: sharesStats(uid),
+    challenges: db.prepare('SELECT month, tag FROM user_challenges WHERE user_id = ? ORDER BY month').all(uid),
+    badges: badgeMemory(uid),
+    invites: listInvites(uid).map(({ note, created_at, expires_at, used_at, used_by }) => ({ note, created_at, expires_at, used_at, used_by })),
+    reports: db.prepare(`
+      SELECT u.username AS reported, r.reason, r.status, r.created_at FROM reports r JOIN users u ON u.id = r.reported_id
+      WHERE r.reporter_id = ? ORDER BY r.created_at`).all(uid),
+    suggestions: db.prepare(`
+      SELECT s.name, c.slug AS cuisine, s.note, s.status, s.created_at FROM suggestions s LEFT JOIN cuisines c ON c.id = s.cuisine_id
+      WHERE s.user_id = ? ORDER BY s.created_at`).all(uid),
+    feedback: db.prepare(`
+      SELECT f.kind, COALESCE(d.key, f.dish_key) AS dish, f.note, f.status, f.created_at FROM feedback f LEFT JOIN dishes d ON d.id = f.dish_id
+      WHERE f.user_id = ? ORDER BY f.created_at`).all(uid),
+  }
+}
+
+// Your own progress and settings (and a copy of everything else about you); for admins also the catalogue
+// additions and edits.
 router.get('/export', (req, res) => {
-  res.setHeader('Content-Disposition', 'attachment; filename="foodio-backup.json"')
+  res.setHeader('Content-Disposition', 'attachment; filename="tasted-backup.json"')
   const catalogue = req.user.isAdmin && {
     cuisines: db.prepare('SELECT slug, name, emoji, countries, continent FROM cuisines WHERE is_custom = 1').all()
       .map(c => ({ ...c, countries: JSON.parse(c.countries) })),
@@ -698,8 +855,8 @@ router.get('/export', (req, res) => {
       FROM user_dishes u JOIN dishes d ON d.id = u.dish_id JOIN cuisines c ON c.id = d.cuisine_id
       WHERE u.user_id = ?`).all(req.user.id),
     diet: getDiet(req.user.id),
-    // Account details, for a complete copy of your data (not read back on import).
-    account: (({ username, displayName, email }) => ({ username, displayName, email }))(profileOf(req.user.id)),
+    // Everything else stored about you, for a complete copy of your data (privacy page); not read back on import.
+    account: accountExport(req.user.id),
   })
 })
 

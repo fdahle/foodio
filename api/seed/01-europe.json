@@ -31,7 +31,12 @@
       {"name":"Bollito Misto","aka":["Boiled Meats"],"emoji":"🍖","desc":"Piedmontese platter of boiled beef, veal, tongue, hen and cotechino with salsa verde and mostarda.","wiki":"Bollito misto"},
       {"name":"Agnolotti del Plin","emoji":"🥟","tags":["noodles"],"desc":"Tiny pinched Piedmontese pasta parcels filled with roast meats, served with butter and sage or roast juices."},
       {"name":"Grissini","emoji":"🥖","tags":["bread","vegetarian"],"desc":"Thin crisp breadsticks from Turin, hand-stretched to the length of an arm.","wiki":"Grissini"},
-      {"name":"Pandoro","emoji":"🎂","tags":["dessert","vegetarian"],"desc":"Tall star-shaped Christmas sweet bread from Verona, dusted with vanilla icing sugar.","wiki":"Pandoro"}
+      {"name":"Pandoro","emoji":"🎂","tags":["dessert","vegetarian"],"desc":"Tall star-shaped Christmas sweet bread from Verona, dusted with vanilla icing sugar.","wiki":"Pandoro"},
+      {"name":"Fritto Misto","emoji":"🍤","tags":["main"],"desc":"Lightly floured and flash-fried platter of squid rings, prawns and small coastal fish served crisp with lemon wedges."},
+      {"name":"Ciabatta","emoji":"🥖","tags":["bread"],"desc":"Flat, slipper-shaped Italian white bread from the Veneto with a crisp flour-dusted crust and airy, open crumb.","wiki":"Ciabatta"},
+      {"name":"Zabaglione","aka":["Zabaione"],"emoji":"🍮","tags":["dessert"],"desc":"Warm, frothy Piedmontese custard of egg yolks, sugar and sweet Marsala wine whisked over gentle heat.","wiki":"Zabaione"},
+      {"name":"Risi e Bisi","emoji":"🍚","desc":"Venetian rice and young spring peas cooked in broth with pancetta, onion, butter and Parmesan, looser than a risotto.","wiki":"Risi e bisi"},
+      {"name":"Torrone","emoji":"🍬","tags":["dessert"],"desc":"Nougat of whipped egg white, honey and sugar packed with toasted almonds or hazelnuts, a Christmas sweet from Cremona.","wiki":"Torrone"}
     ] },
     { "name": "Central Italy", "dishes": [
       {"name":"Spaghetti alla Carbonara","emoji":"🍝","tags":["noodles"],"desc":"Roman pasta tossed with guanciale, egg yolks, pecorino romano and black pepper, without cream.","wiki":"Carbonara"},
@@ -55,7 +60,11 @@
       {"name":"Pasta e Fagioli","emoji":"🍲","tags":["soup","vegetarian"],"desc":"Thick soup of short pasta and borlotti beans with tomato, garlic and rosemary, Italian home cooking.","wiki":"Pasta e fagioli"},
       {"name":"Cantucci","emoji":"🍪","tags":["dessert","vegetarian"],"desc":"Twice-baked Tuscan almond biscuits, dipped in Vin Santo after dinner.","wiki":"Biscotti"},
       {"name":"Olive Ascolane","emoji":"🫒","tags":["snack","street"],"desc":"Large green olives stuffed with minced meat, breaded and deep-fried, from Ascoli Piceno."},
-      {"name":"Lampredotto","emoji":"🥪","tags":["street"],"desc":"Florentine sandwich of slow-simmered cow's stomach topped with green sauce, the roll dipped in the broth.","wiki":"Lampredotto"}
+      {"name":"Lampredotto","emoji":"🥪","tags":["street"],"desc":"Florentine sandwich of slow-simmered cow's stomach topped with green sauce, the roll dipped in the broth.","wiki":"Lampredotto"},
+      {"name":"Pappardelle al Cinghiale","emoji":"🍝","tags":["noodles"],"desc":"Wide egg ribbon pasta tossed in a deeply savoury Tuscan ragù of wild boar braised with red wine, juniper and tomato."},
+      {"name":"Torta della Nonna","emoji":"🥧","tags":["dessert"],"desc":"Tuscan shortcrust tart filled with lemon-scented pastry cream and topped with toasted pine nuts and icing sugar.","wiki":"Torta della nonna"},
+      {"name":"Maritozzo","emoji":"🍞","tags":["dessert"],"desc":"Soft sweet brioche bun split open and filled with a thick swirl of whipped cream, a Roman coffee-bar breakfast.","wiki":"Maritozzo"},
+      {"name":"Lardo di Colonnata","emoji":"🥓","desc":"Pork back fat cured for months with salt, garlic and herbs in Carrara marble basins, sliced paper-thin onto warm bread.","wiki":"Lardo"}
     ] },
     { "name": "Southern Italy & Islands", "dishes": [
       {"name":"Pizza Napoletana","aka":["Neapolitan Pizza"],"emoji":"🍕","tags":["bread","vegetarian"],"desc":"Soft, thin-centred pizza with a puffy, charred crust, baked for about a minute in a wood-fired oven in Naples.","wiki":"Neapolitan pizza"},
@@ -86,7 +95,13 @@
       {"name":"Calzone","emoji":"🥟","desc":"Neapolitan pizza dough folded around ricotta, mozzarella and salami, baked or fried.","wiki":"Calzone"},
       {"name":"Panelle","emoji":"🫓","tags":["snack","vegetarian","street"],"desc":"Palermo fritters of chickpea flour, eaten hot in a sesame bun.","wiki":"Panelle"},
       {"name":"Sfincione","emoji":"🍕","tags":["bread","seafood","street"],"desc":"Thick spongy Palermo pizza topped with tomato, onions, anchovies, caciocavallo and breadcrumbs.","wiki":"Sfincione"},
-      {"name":"Taralli","emoji":"🥨","tags":["snack","vegetarian"],"desc":"Crunchy ring-shaped Apulian biscuits made with olive oil and white wine, often with fennel seeds.","wiki":"Taralli"}
+      {"name":"Taralli","emoji":"🥨","tags":["snack","vegetarian"],"desc":"Crunchy ring-shaped Apulian biscuits made with olive oil and white wine, often with fennel seeds.","wiki":"Taralli"},
+      {"name":"Cappuccino","emoji":"☕","tags":["drink"],"desc":"Morning coffee of rich espresso topped with equal parts steamed milk and velvety microfoam, drunk across Italy before noon.","wiki":"Cappuccino"},
+      {"name":"Affogato","emoji":"🍨","tags":["dessert"],"desc":"Scoop of cold fior di latte or vanilla gelato drowned in a freshly pulled shot of hot espresso.","wiki":"Affogato"},
+      {"name":"Spaghetti alla Puttanesca","emoji":"🍝","tags":["noodles"],"desc":"Spaghetti in a quick tomato sauce with anchovies, black olives, capers, garlic and chilli, a Neapolitan pantry classic.","wiki":"Spaghetti alla puttanesca"},
+      {"name":"Spaghetti Aglio, Olio e Peperoncino","aka":["Aglio e Olio"],"emoji":"🍝","tags":["noodles"],"desc":"Spaghetti tossed with garlic gently fried in olive oil, dried chilli and parsley, the Neapolitan late-night pasta.","wiki":"Spaghetti aglio e olio"},
+      {"name":"Pastiera Napoletana","emoji":"🥧","tags":["dessert"],"desc":"Shortcrust tart filled with ricotta, cooked wheat berries, eggs, candied peel and orange blossom water, Naples' Easter cake.","wiki":"Pastiera"},
+      {"name":"Zeppole di San Giuseppe","emoji":"🍩","tags":["dessert"],"desc":"Fried or baked choux rings piped with custard and topped with a sour cherry, eaten in Naples on St Joseph's Day.","wiki":"Zeppole"}
     ] }
   ] },
   { "name": "French", "emoji": "🇫🇷", "countries": ["FR"], "regions": [
@@ -108,7 +123,17 @@
       {"name":"Steak Tartare","aka":["Beef Tartare"],"emoji":"🥩","desc":"Finely chopped raw beef mixed with capers, shallots, mustard and a raw egg yolk, served with fries.","wiki":"Steak tartare"},
       {"name":"Brie de Meaux","emoji":"🧀","tags":["deli","vegetarian"],"desc":"Soft bloomy-rind cow's milk cheese from Meaux east of Paris, oozing and mushroomy when ripe.","wiki":"Brie de Meaux"},
       {"name":"Mille-Feuille","aka":["Napoleon","Vanilla Slice"],"emoji":"🍰","tags":["dessert","vegetarian"],"desc":"Three layers of crisp puff pastry with vanilla pastry cream, topped with feathered icing.","wiki":"Mille-feuille"},
-      {"name":"Paris-Brest","emoji":"🍩","tags":["dessert","vegetarian"],"desc":"Wheel-shaped choux pastry filled with hazelnut praline cream, created for the Paris–Brest cycle race.","wiki":"Paris–Brest"}
+      {"name":"Paris-Brest","emoji":"🍩","tags":["dessert","vegetarian"],"desc":"Wheel-shaped choux pastry filled with hazelnut praline cream, created for the Paris–Brest cycle race.","wiki":"Paris–Brest"},
+      {"name":"Mousse au Chocolat","aka":["Chocolate Mousse"],"emoji":"🍫","tags":["dessert"],"desc":"Airy French bistro dessert of melted dark chocolate and butter folded with whipped egg whites until cloud-light.","wiki":"Chocolate mousse"},
+      {"name":"Crème Caramel","emoji":"🍮","tags":["dessert"],"desc":"Silky baked vanilla custard inverted onto a plate so its amber liquid caramel pools around the top.","wiki":"Crème caramel"},
+      {"name":"Sole Meunière","emoji":"🐟","tags":["main"],"desc":"Whole Dover sole lightly dusted in flour, pan-fried in foaming brown butter and finished with lemon juice and parsley.","wiki":"Sole meunière"},
+      {"name":"Vichyssoise","emoji":"🥣","tags":["soup"],"desc":"Velvety cold soup of leeks, potatoes, onion, chicken stock and cream, served chilled with chives in summer.","wiki":"Vichyssoise"},
+      {"name":"Île Flottante","aka":["Floating Island","Oeufs à la Neige"],"emoji":"🍮","tags":["dessert"],"desc":"Soft poached meringue clouds floating on vanilla crème anglaise, drizzled with caramel, a classic bistro dessert.","wiki":"Floating island (dessert)"},
+      {"name":"Hachis Parmentier","emoji":"🥧","desc":"Minced beef, often leftover pot-au-feu, baked under a thick layer of buttery mashed potato and grated cheese."},
+      {"name":"Navarin d'Agneau","emoji":"🍲","desc":"Lamb shoulder stewed with spring turnips, carrots, potatoes, peas and tomato, a French bistro dish for spring."},
+      {"name":"Financier","emoji":"🧈","tags":["dessert"],"desc":"Small almond cake of brown butter, ground almonds and egg whites, baked in the shape of a gold bar in Paris.","wiki":"Financier (cake)"},
+      {"name":"Saint-Honoré","aka":["Gâteau Saint-Honoré"],"emoji":"🎂","tags":["dessert"],"desc":"Puff pastry base ringed with caramel-dipped cream puffs and piped Chiboust cream, named after the patron saint of bakers.","wiki":"St. Honoré cake"},
+      {"name":"Religieuse","emoji":"🧁","tags":["dessert"],"desc":"A small choux bun set on a larger one, both filled with chocolate or coffee pastry cream and iced like a nun's habit.","wiki":"Religieuse"}
     ] },
     { "name": "Provence & South", "dishes": [
       {"name":"Ratatouille","emoji":"🍆","tags":["vegetarian"],"desc":"Provençal stewed vegetables: aubergine, courgette, peppers, onion and tomato cooked with olive oil and herbs.","wiki":"Ratatouille"},
@@ -152,7 +177,9 @@
       {"name":"Galette des Rois","aka":["King Cake"],"emoji":"🥧","tags":["dessert","vegetarian"],"desc":"Puff pastry cake filled with frangipane, containing a hidden charm, eaten at Epiphany in January.","wiki":"King cake"},
             {"name":"Tarte Tatin","aka":["Upside-Down Apple Tart"],"emoji":"🥧","tags":["dessert","vegetarian"],"desc":"Upside-down tart of apples caramelised in butter and sugar, baked under pastry and inverted to serve.","wiki":"Tarte Tatin"},
       {"name":"Saucisson Sec","aka":["Dry Sausage"],"emoji":"🥩","tags":["deli"],"desc":"Dry-cured pork sausage, such as the Rosette de Lyon, sliced thick and eaten with bread and wine.","wiki":"Saucisson"},
-      {"name":"Salade Lyonnaise","emoji":"🥗","tags":["side"],"desc":"Frisée salad with crisp lardons, croutons and a poached egg in mustard vinaigrette, a Lyon bouchon classic.","wiki":"Salade lyonnaise"}
+      {"name":"Salade Lyonnaise","emoji":"🥗","tags":["side"],"desc":"Frisée salad with crisp lardons, croutons and a poached egg in mustard vinaigrette, a Lyon bouchon classic.","wiki":"Salade lyonnaise"},
+      {"name":"Pâté en Croûte","emoji":"🥧","tags":["snack"],"desc":"Seasoned pork, veal and poultry terrine with pistachios and jelly baked inside a golden decorative pastry crust.","wiki":"Pâté en croûte"},
+      {"name":"Clafoutis","emoji":"🥧","tags":["dessert"],"desc":"Rustic Limousin baked custard studded with whole black cherries and dusted with sugar, served warm.","wiki":"Clafoutis"}
     ] },
     { "name": "Southwest & Brittany", "dishes": [
       {"name":"Cassoulet","emoji":"🍲","tags":["soup"],"desc":"Slow-cooked casserole of white beans with duck confit, Toulouse sausage and pork from Languedoc.","wiki":"Cassoulet"},
@@ -169,10 +196,13 @@
       {"name":"Jambon de Bayonne","emoji":"🥓","tags":["deli"],"desc":"Dry-cured ham from the Adour basin, rubbed with salt from Salies-de-Béarn and sometimes Espelette pepper.","wiki":"Bayonne ham"},
       {"name":"Camembert","emoji":"🧀","tags":["deli","vegetarian"],"desc":"Soft bloomy-rind cow's milk cheese from Normandy, sold in round wooden boxes.","wiki":"Camembert"},
       {"name":"Gâteau Basque","emoji":"🥧","tags":["dessert","vegetarian"],"desc":"Buttery Basque cake filled with pastry cream or black cherry jam.","wiki":"Gâteau Basque"},
-      {"name":"Aligot","emoji":"🧀","tags":["side","vegetarian"],"desc":"Mashed potato beaten with garlic and Tomme cheese until it stretches in ribbons, from the Aubrac plateau.","wiki":"Aligot"}
+      {"name":"Aligot","emoji":"🧀","tags":["side","vegetarian"],"desc":"Mashed potato beaten with garlic and Tomme cheese until it stretches in ribbons, from the Aubrac plateau.","wiki":"Aligot"},
+      {"name":"Cidre","aka":["Breton Cider"],"emoji":"🍺","tags":["drink"],"desc":"Crisp, naturally sparkling fermented apple cider from Brittany and Normandy, traditionally drunk from ceramic bowls with crêpes."},
+      {"name":"Cognac","emoji":"🥃","tags":["drink"],"desc":"Amber grape brandy double-distilled in copper pot stills and aged in French oak barrels in the Charente region.","wiki":"Cognac"},
+      {"name":"Far Breton","emoji":"🍮","tags":["dessert"],"desc":"Dense, custardy flan baked from eggs, milk, flour and salted butter, usually studded with prunes, from Brittany.","wiki":"Far Breton"}
     ] }
   ] },
-  { "name": "Spanish", "emoji": "🇪🇸", "countries": ["ES"], "regions": [
+  { "name": "Spanish", "emoji": "🇪🇸", "countries": ["ES","AD"], "regions": [
     { "name": "Pan-Spanish", "dishes": [
       {"name":"Tortilla Española","aka":["Spanish Omelette","Tortilla de Patatas","Potato Omelette"],"emoji":"🍳","tags":["vegetarian"],"desc":"Thick omelette of eggs, potatoes slowly fried in olive oil and usually onion, served in wedges as tapa.","wiki":"Spanish omelette"},
       {"name":"Patatas Bravas","emoji":"🥔","tags":["vegetarian","spicy"],"desc":"Fried potato cubes served with spicy tomato-paprika bravas sauce and often aioli, a tapas bar classic.","wiki":"Patatas bravas"},
@@ -214,7 +244,8 @@
       {"name":"Suquet de Peix","emoji":"🍲","tags":["soup","seafood"],"desc":"Catalan fisherman's stew of fish and potatoes in a broth thickened with picada of almonds and garlic."},
             {"name":"Crema Catalana","aka":["Catalan Cream"],"emoji":"🍮","tags":["dessert","vegetarian"],"desc":"Catalan custard flavoured with lemon zest and cinnamon, topped with a crisp layer of caramelised sugar.","wiki":"Crema catalana"},
       {"name":"Cava","aka":["Spanish Sparkling Wine"],"emoji":"🥂","tags":["drink","vegetarian"],"desc":"Catalan sparkling wine made in the traditional method, mostly around Sant Sadurní d'Anoia.","wiki":"Cava (Spanish wine)"},
-      {"name":"Botifarra amb Mongetes","emoji":"🌭","desc":"Grilled Catalan pork sausage with white beans fried in pork fat.","wiki":"Botifarra"}
+      {"name":"Botifarra amb Mongetes","emoji":"🌭","desc":"Grilled Catalan pork sausage with white beans fried in pork fat.","wiki":"Botifarra"},
+      {"name":"Trinxat","emoji":"🥔","tags":["main"],"desc":"Pyrenean winter fry-up of mashed cabbage and potatoes crisped into a cake and topped with fried pork belly, an icon of Andorra.","wiki":"Trinxat"}
     ] },
     { "name": "Basque Country & North", "dishes": [
       {"name":"Pintxos","aka":["Pinchos"],"emoji":"🍢","tags":["bread","street"],"desc":"Basque bar snacks, often a small slice of bread topped with seafood, ham or tortilla and held with a skewer.","wiki":"Pincho"},
@@ -230,7 +261,9 @@
       {"name":"Leche Frita","aka":["Fried Milk"],"emoji":"🍮","tags":["dessert","vegetarian"],"desc":"Firm milk custard cut into squares, breaded and fried, then dusted with cinnamon sugar."},
       {"name":"Idiazabal","emoji":"🧀","tags":["deli","vegetarian"],"desc":"Lightly smoked hard cheese of raw latxa sheep's milk from the Basque Country and Navarre.","wiki":"Idiazabal cheese"},
       {"name":"Cabrales","emoji":"🧀","tags":["deli","vegetarian"],"desc":"Strong blue cheese from Asturias, ripened in limestone caves of the Picos de Europa.","wiki":"Cabrales cheese"},
-      {"name":"Sidra Asturiana","emoji":"🍏","tags":["drink","vegetarian"],"desc":"Natural Asturian cider poured from high above the head to aerate it, drunk in one gulp."}
+      {"name":"Sidra Asturiana","emoji":"🍏","tags":["drink","vegetarian"],"desc":"Natural Asturian cider poured from high above the head to aerate it, drunk in one gulp."},
+      {"name":"Caldo Gallego","emoji":"🍲","tags":["soup"],"desc":"Galician broth of turnip greens, potatoes and white beans simmered with pork, chorizo and cured lard, eaten all winter.","wiki":"Caldo gallego"},
+      {"name":"Txangurro a la Donostiarra","aka":["Stuffed Spider Crab"],"emoji":"🦀","desc":"Spider crab meat cooked with onion, leek, tomato and brandy, baked back in its shell under breadcrumbs, from San Sebastián."}
     ] },
     { "name": "Central Spain", "dishes": [
       {"name":"Cocido Madrileño","emoji":"🍲","tags":["soup"],"desc":"Madrid chickpea stew with meats, chorizo and vegetables, served in courses: broth with noodles, then chickpeas and meat.","wiki":"Cocido madrileño"},
@@ -242,7 +275,8 @@
       {"name":"Torrijas","aka":["Spanish French Toast"],"emoji":"🍞","tags":["dessert","vegetarian"],"desc":"Slices of bread soaked in milk or wine, dipped in egg, fried and sweetened with honey or cinnamon sugar, eaten at Easter.","wiki":"French toast"},
       {"name":"Pisto","aka":["Pisto Manchego","Spanish Ratatouille"],"emoji":"🫑","tags":["vegetarian"],"desc":"Manchego stew of slowly cooked tomatoes, peppers, onions and courgette, often topped with a fried egg.","wiki":"Pisto"},
       {"name":"Lechazo Asado","aka":["Roast Lamb"],"emoji":"🍖","desc":"Milk-fed lamb roasted in a wood oven with only water and salt, the pride of Castilla y León."},
-      {"name":"Sopa de Ajo","emoji":"🍲","tags":["soup"],"desc":"Castilian garlic soup with paprika, stale bread and a poached egg, often with a little jamón.","wiki":"Sopa de ajo"}
+      {"name":"Sopa de Ajo","emoji":"🍲","tags":["soup"],"desc":"Castilian garlic soup with paprika, stale bread and a poached egg, often with a little jamón.","wiki":"Sopa de ajo"},
+      {"name":"Morcilla de Burgos","emoji":"🌭","desc":"Black pudding of pig's blood, rice, onion and paprika from Castile, sliced and fried until crisp, often as a tapa.","wiki":"Morcilla"}
     ] },
     { "name": "Balearic & Canary Islands", "dishes": [
       {"name":"Papas Arrugadas con Mojo","aka":["Wrinkled Potatoes"],"emoji":"🥔","tags":["side","vegetarian"],"desc":"Small Canarian potatoes boiled in very salty water until wrinkled, served with red and green mojo sauces.","wiki":"Papas arrugadas"},
@@ -322,7 +356,11 @@
       {"name":"Gigantes Plaki","aka":["Baked Giant Beans"],"emoji":"🫘","tags":["vegetarian"],"desc":"Giant white beans baked in tomato sauce with dill, onion and plenty of olive oil.","wiki":"Gigantes plaki"},
       {"name":"Retsina","emoji":"🍷","tags":["drink","vegetarian"],"desc":"White wine flavoured with Aleppo pine resin, drunk cold with meze.","wiki":"Retsina"},
       {"name":"Greek Coffee","aka":["Ellinikos Kafes"],"emoji":"☕","tags":["drink","vegetarian"],"desc":"Finely ground coffee boiled in a small briki and served unfiltered under its foam.","wiki":"Greek coffee"},
-      {"name":"Melitzanosalata","aka":["Eggplant Dip"],"emoji":"🍆","tags":["side","vegetarian"],"desc":"Smoky dip of charred aubergine mashed with garlic, olive oil, lemon and parsley.","wiki":"Melitzanosalata"}
+      {"name":"Melitzanosalata","aka":["Eggplant Dip"],"emoji":"🍆","tags":["side","vegetarian"],"desc":"Smoky dip of charred aubergine mashed with garlic, olive oil, lemon and parsley.","wiki":"Melitzanosalata"},
+      {"name":"Graviera","emoji":"🧀","tags":["deli"],"desc":"Firm, slightly sweet and nutty Greek sheep-milk cheese aged in Crete and Naxos, eaten as a table cheese or fried as saganaki.","wiki":"Graviera"},
+      {"name":"Greek Yogurt","aka":["Straggisto","Greek Yoghurt"],"emoji":"🥣","tags":["side"],"desc":"Thick, velvety strained yoghurt made across Greece, eaten plain for breakfast or topped with thyme honey and walnuts.","wiki":"Strained yogurt"},
+      {"name":"Giouvetsi","aka":["Youvetsi","Yiouvetsi"],"emoji":"🍝","desc":"Lamb or beef baked in a clay pot with orzo pasta in a cinnamon-scented tomato sauce, finished with grated cheese.","wiki":"Giouvetsi"},
+      {"name":"Kontosouvli","emoji":"🍖","desc":"Large chunks of pork marinated in oregano, lemon and garlic and spit-roasted slowly over charcoal, a Greek Easter favourite.","wiki":"Kontosouvli"}
     ] }
   ] },
   { "name": "German", "emoji": "🇩🇪", "countries": ["DE"], "regions": [
@@ -342,7 +380,10 @@
       {"name":"Weißbier","aka":["Weizenbier","Hefeweizen"],"emoji":"🍺","tags":["drink","vegetarian"],"desc":"Top-fermented Bavarian wheat beer, cloudy and with banana and clove notes, served in tall glasses.","wiki":"Wheat beer"},
       {"name":"Black Forest Ham","emoji":"🥓","tags":["deli"],"desc":"Schwarzwälder Schinken: boneless ham cured with juniper and garlic, then cold-smoked over fir wood.","wiki":"Black Forest ham"},
       {"name":"Nürnberger Rostbratwurst","aka":["Nuremberg Sausage"],"emoji":"🌭","tags":["street"],"desc":"Finger-sized marjoram pork sausages grilled over beech wood, served by the six or three in a roll.","wiki":"Nürnberger Rostbratwurst"},
-      {"name":"Bienenstich","aka":["Bee Sting Cake"],"emoji":"🍰","tags":["dessert","vegetarian"],"desc":"Yeast cake filled with vanilla cream and topped with caramelised honey and almonds.","wiki":"Bienenstich"}
+      {"name":"Bienenstich","aka":["Bee Sting Cake"],"emoji":"🍰","tags":["dessert","vegetarian"],"desc":"Yeast cake filled with vanilla cream and topped with caramelised honey and almonds.","wiki":"Bienenstich"},
+      {"name":"Schweinebraten","aka":["Bavarian Roast Pork"],"emoji":"🍖","tags":["main"],"desc":"Crisp-crackling Bavarian roast pork shoulder basted with dark beer gravy and served with potato dumplings and cabbage.","wiki":"Schweinsbraten"},
+      {"name":"Dampfnudeln","emoji":"🥟","tags":["dessert"],"desc":"Pillow-soft yeast dumplings steamed in a lidded pan until golden-crusted underneath, served with vanilla sauce or plum compote.","wiki":"Dampfnudel"},
+      {"name":"Radler","aka":["Alsterwasser"],"emoji":"🍺","tags":["drink"],"desc":"Half-and-half shandy of crisp German lager and sparkling lemon soda, popular in Bavarian beer gardens.","wiki":"Shandy"}
     ] },
     { "name": "North & East", "dishes": [
       {"name":"Labskaus","emoji":"🥔","desc":"Northern German sailor's mash of corned beef, potatoes and beetroot, served with fried egg, pickled gherkin and rollmops.","wiki":"Labskaus"},
@@ -356,7 +397,9 @@
       {"name":"Eisbein","aka":["Pork Hock"],"emoji":"🍖","desc":"Pickled ham hock simmered until tender, served with sauerkraut and pease pudding, typical of Berlin.","wiki":"Eisbein"},
       {"name":"Rote Grütze","aka":["Red Berry Pudding"],"emoji":"🍓","tags":["dessert","vegetarian"],"desc":"Northern German pudding of red berries cooked with juice and thickened, served with vanilla sauce or cream.","wiki":"Rødgrød"},
       {"name":"Bratkartoffeln","aka":["Fried Potatoes"],"emoji":"🥔","desc":"Sliced boiled potatoes pan-fried with onions and bacon until golden.","wiki":"German fries"},
-            {"name":"Stollen","aka":["Christstollen"],"emoji":"🍞","tags":["dessert","bread","vegetarian"],"desc":"Dense Christmas fruit bread with dried fruit, candied peel, marzipan and a thick coat of icing sugar, famous from Dresden.","wiki":"Stollen"}
+            {"name":"Stollen","aka":["Christstollen"],"emoji":"🍞","tags":["dessert","bread","vegetarian"],"desc":"Dense Christmas fruit bread with dried fruit, candied peel, marzipan and a thick coat of icing sugar, famous from Dresden.","wiki":"Stollen"},
+      {"name":"Frikadellen","aka":["Buletten","Fleischpflanzerl"],"emoji":"🍖","tags":["main"],"desc":"Pan-fried patties of minced pork and beef bound with soaked bread roll, egg and sautéed onion, eaten warm or cold in a roll."},
+      {"name":"Mettbrötchen","emoji":"🥪","tags":["snack"],"desc":"Crisp halved bread roll piled thick with raw seasoned minced pork (Mett) and topped with raw onion rings and black pepper.","wiki":"Mett"}
     ] },
     { "name": "West & Everywhere", "dishes": [
       {"name":"Döner Kebab","emoji":"🌯","tags":["bread","street"],"desc":"Berlin-style sandwich of meat shaved from a rotisserie stuffed into toasted flatbread with salad and sauces.","wiki":"Doner kebab"},
@@ -374,7 +417,12 @@
       {"name":"Glühwein","aka":["Mulled Wine"],"emoji":"🍷","tags":["drink","vegetarian","street"],"desc":"Hot red wine spiced with cinnamon, cloves and orange, sold at Christmas markets.","wiki":"Mulled wine"},
             {"name":"Sauerbraten","emoji":"🥩","desc":"Pot roast of beef marinated for days in vinegar, wine and spices, served with a sweet-sour gravy.","wiki":"Sauerbraten"},
       {"name":"Kölsch","emoji":"🍺","tags":["drink","vegetarian"],"desc":"Pale, crisp top-fermented beer of Cologne, served in small straight glasses that keep being refilled.","wiki":"Kölsch (beer)"},
-      {"name":"Apfelschorle","aka":["Apple Spritzer"],"emoji":"🧃","tags":["drink","vegetarian"],"desc":"Apple juice mixed with sparkling mineral water, Germany's everyday soft drink.","wiki":"Apfelschorle"}
+      {"name":"Apfelschorle","aka":["Apple Spritzer"],"emoji":"🧃","tags":["drink","vegetarian"],"desc":"Apple juice mixed with sparkling mineral water, Germany's everyday soft drink.","wiki":"Apfelschorle"},
+      {"name":"Käsekuchen","aka":["German Cheesecake"],"emoji":"🍰","tags":["dessert"],"desc":"Tall, fluffy German cheesecake baked with tangy quark cheese, eggs and lemon zest in a crisp shortcrust shell."},
+      {"name":"Zwiebelkuchen","aka":["Onion Cake"],"emoji":"🥧","tags":["bread"],"desc":"Warm savoury sheet tart of caramelised onions, smoky bacon, sour cream and caraway seeds, eaten in autumn with Federweißer.","wiki":"Zwiebelkuchen"},
+      {"name":"Handkäse mit Musik","emoji":"🧀","tags":["snack"],"desc":"Translucent sour-milk Hessian cheese marinated in vinegar, oil, caraway and chopped raw onions, served in Frankfurt cider taverns.","wiki":"Handkäse"},
+      {"name":"Spaghettieis","emoji":"🍨","tags":["dessert"],"desc":"Vanilla ice cream pressed through a potato ricer over whipped cream, topped with strawberry sauce and white chocolate shavings.","wiki":"Spaghettieis"},
+      {"name":"Spezi","aka":["Mezzo Mix"],"emoji":"🥤","tags":["drink"],"desc":"Beloved German soft drink mixing cola with orange soda, served ice-cold in cafés and beer gardens across the country.","wiki":"Spezi"}
     ] }
   ] }
 ]

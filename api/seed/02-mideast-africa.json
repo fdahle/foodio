@@ -43,7 +43,14 @@
       {"name":"Midye Dolma","aka":["Stuffed Mussels"],"emoji":"🦪","tags":["snack","seafood","street"],"desc":"Mussels stuffed with spiced rice, eaten with lemon from Istanbul street carts.","wiki":"Midye dolma"},
       {"name":"Tantuni","emoji":"🌯","tags":["street"],"desc":"Mersin chopped beef sizzled with cotton oil and spices, wrapped in thin lavash.","wiki":"Tantuni"},
       {"name":"Hamsi Tava","aka":["Fried Anchovies"],"emoji":"🐟","tags":["seafood"],"desc":"Black Sea anchovies dusted in cornmeal and fried in a round pan.","wiki":"Hamsi"},
-      {"name":"Kısır","emoji":"🥗","tags":["side","vegetarian"],"desc":"Bulgur salad with tomato paste, herbs and pomegranate molasses.","wiki":"Kısır"}
+      {"name":"Kısır","emoji":"🥗","tags":["side","vegetarian"],"desc":"Bulgur salad with tomato paste, herbs and pomegranate molasses.","wiki":"Kısır"},
+      {"name":"Pastırma","aka":["Basturma"],"emoji":"🥩","tags":["deli"],"desc":"Air-dried cured beef coated in a pungent paste of fenugreek, garlic and paprika, sliced paper-thin for breakfast and börek.","wiki":"Pastirma"},
+      {"name":"Sucuk","aka":["Sujuk"],"emoji":"🥩","tags":["deli"],"desc":"Dry, fermented Turkish beef sausage heavily spiced with garlic, cumin and red pepper, often pan-fried with eggs.","wiki":"Sujuk"},
+      {"name":"Beyaz Peynir","emoji":"🧀","tags":["deli"],"desc":"Brined white cheese of sheep, goat or cow milk, tangy and crumbly, a daily cornerstone of Turkish breakfast.","wiki":"Beyaz peynir"},
+      {"name":"Çılbır","aka":["Turkish Eggs","Cilbir"],"emoji":"🍳","desc":"Poached eggs on garlicky yoghurt, drizzled with butter sizzled with Aleppo pepper, an Ottoman breakfast dish.","wiki":"Çılbır"},
+      {"name":"Tavuk Göğsü","aka":["Chicken Breast Pudding"],"emoji":"🍮","tags":["dessert"],"desc":"Silky milk pudding thickened with finely shredded chicken breast and dusted with cinnamon, from Ottoman palace kitchens.","wiki":"Tavuk göğsü"},
+      {"name":"Cağ Kebabı","emoji":"🍢","desc":"Marinated lamb stacked on a horizontal spit, roasted over a wood fire and sliced onto skewers, from Erzurum.","wiki":"Cağ kebabı"},
+      {"name":"Testi Kebabı","aka":["Pottery Kebab"],"emoji":"🏺","desc":"Lamb or beef stewed with tomatoes, peppers and garlic in a sealed clay jug that is cracked open at the table, from Cappadocia.","wiki":"Testi kebab"}
     ] }
   ] }
 ]

@@ -220,7 +220,10 @@
       {"name":"Es Teler","emoji":"🥥","tags":["dessert","vegetarian"],"desc":"Iced dessert of avocado, young coconut and jackfruit in coconut milk and condensed milk.","wiki":"Es teler"},
       {"name":"Pecel Lele","emoji":"🐟","tags":["seafood","spicy","street"],"desc":"Fried catfish with sambal, raw vegetables and rice from roadside tents.","wiki":"Pecel lele"},
       {"name":"Nasi Liwet","emoji":"🍚","desc":"Javanese rice cooked in coconut milk and chicken broth, served with side dishes.","wiki":"Nasi liwet"},
-      {"name":"Mie Ayam","aka":["Chicken Noodles"],"emoji":"🍜","tags":["noodles","street"],"desc":"Noodles topped with sweet-soy diced chicken and bok choy, with broth on the side.","wiki":"Mie ayam"}
+      {"name":"Mie Ayam","aka":["Chicken Noodles"],"emoji":"🍜","tags":["noodles","street"],"desc":"Noodles topped with sweet-soy diced chicken and bok choy, with broth on the side.","wiki":"Mie ayam"},
+      {"name":"Nasi Kuning","emoji":"🍛","desc":"Turmeric-yellow rice cooked in coconut milk, served with fried chicken, egg, tempeh and sambal at celebrations.","wiki":"Nasi kuning"},
+      {"name":"Lontong Sayur","emoji":"🍲","desc":"Compressed rice cakes in a coconut-milk vegetable curry of chayote and long beans, with egg and crackers, a Jakarta breakfast.","wiki":"Lontong"},
+      {"name":"Tahu Isi","aka":["Tahu Goreng Isi","Tahu Berontak"],"emoji":"🍢","tags":["street"],"desc":"Fried tofu pockets stuffed with shredded vegetables and bean sprouts, battered and fried, eaten with bird's-eye chillies."}
     ] },
     { "name": "Sumatra & Beyond", "dishes": [
       {"name":"Rendang","aka":["Beef Rendang"],"emoji":"🍖","tags":["spicy"],"desc":"Minangkabau dish of beef slow-cooked in coconut milk and spice paste until dry and caramelised.","wiki":"Rendang"},
@@ -273,7 +276,9 @@
       {"name":"Pan Mee","aka":["Ban Mian"],"emoji":"🍜","tags":["noodles"],"desc":"Hand-torn flour noodles in anchovy broth with minced pork and crispy anchovies.","wiki":"Pan mee"},
       {"name":"Lemang","emoji":"🎋","tags":["side","vegetarian"],"desc":"Glutinous rice cooked in coconut milk inside bamboo over a fire, made for Hari Raya.","wiki":"Lemang"},
       {"name":"Kuih Lapis","emoji":"🍰","tags":["dessert","vegetarian"],"desc":"Steamed layered rice-flour cake in bright colours, peeled apart layer by layer.","wiki":"Kue lapis"},
-      {"name":"Mee Bandung Muar","emoji":"🍜","tags":["noodles"],"desc":"Muar noodles in a thick sweet-spicy prawn and beef broth."}
+      {"name":"Mee Bandung Muar","emoji":"🍜","tags":["noodles"],"desc":"Muar noodles in a thick sweet-spicy prawn and beef broth."},
+      {"name":"Babi Pongteh","emoji":"🍖","tags":["main"],"desc":"Comforting Melaka Peranakan stew of pork belly and potatoes slow-braised in fermented soybean paste, garlic and palm sugar.","wiki":"Babi pongteh"},
+      {"name":"Nyonya Kuih","emoji":"🍡","tags":["dessert"],"desc":"Colourful bite-sized Peranakan steamed cakes layered with pandan, glutinous rice, coconut cream and palm sugar.","wiki":"Kuih"}
     ] }
   ] },
   { "name": "Singaporean", "emoji": "🇸🇬", "countries": ["SG"], "regions": [
@@ -305,7 +310,10 @@
       {"name":"Bak Kut Teh (Singapore)","aka":["Bah Kut Teh"],"emoji":"🍖","tags":["soup"],"desc":"Teochew pork rib soup in a clear peppery garlic broth, eaten with you tiao and tea."},
       {"name":"Prawn Noodle Soup","aka":["Prawn Mee"],"emoji":"🦐","tags":["noodles"],"desc":"Hae mee: noodles in a rich broth of prawn heads and pork bones with prawns."},
       {"name":"Curry Puff","aka":["Karipap","Epok-Epok"],"emoji":"🥟","tags":["snack","street"],"desc":"Flaky pastry filled with curried potato, chicken and egg.","wiki":"Curry puff"},
-      {"name":"Ondeh-Ondeh","aka":["Onde-Onde","Buah Melaka"],"emoji":"🍡","tags":["dessert","vegetarian"],"desc":"Pandan glutinous rice balls filled with palm sugar and rolled in grated coconut."}
+      {"name":"Ondeh-Ondeh","aka":["Onde-Onde","Buah Melaka"],"emoji":"🍡","tags":["dessert","vegetarian"],"desc":"Pandan glutinous rice balls filled with palm sugar and rolled in grated coconut."},
+      {"name":"Ayam Buah Keluak","emoji":"🍛","tags":["main","spicy"],"desc":"Signature Peranakan braise of chicken and earthy black buah keluak nuts in a tangy tamarind and lemongrass gravy.","wiki":"Ayam buah keluak"},
+      {"name":"Kueh Pie Tee","aka":["Top Hats"],"emoji":"🥟","tags":["snack"],"desc":"Crisp deep-fried Nyonya pastry cups filled with braised jicama, carrots, prawns and a dab of tangy chilli sauce.","wiki":"Kueh pie tee"},
+      {"name":"Roti John","emoji":"🥖","tags":["street"],"desc":"Baguette pan-fried with a layer of minced mutton, egg and onion, topped with chilli sauce and mayonnaise.","wiki":"Roti john"}
     ] }
   ] },
   { "name": "Filipino", "emoji": "🇵🇭", "countries": ["PH"], "regions": [
@@ -342,7 +350,11 @@
       {"name":"Tocino","emoji":"🥓","desc":"Sweet cured pork fried until caramelised, served with garlic rice and egg for breakfast.","wiki":"Tocino"},
       {"name":"Puto","emoji":"🍚","tags":["snack","vegetarian"],"desc":"Steamed rice cakes, sometimes topped with cheese, eaten with dinuguan or as merienda.","wiki":"Puto"},
       {"name":"Laing","aka":["Taro Leaves in Coconut Milk"],"emoji":"🥬","tags":["side","seafood","spicy"],"desc":"Bicolano dried taro leaves stewed in coconut milk with chillies and shrimp paste.","wiki":"Laing (food)"},
-      {"name":"Isaw","aka":["Chicken Intestine Skewers"],"emoji":"🍢","tags":["snack","street"],"desc":"Grilled skewers of chicken or pork intestines, dipped in spiced vinegar.","wiki":"Isaw"}
+      {"name":"Isaw","aka":["Chicken Intestine Skewers"],"emoji":"🍢","tags":["snack","street"],"desc":"Grilled skewers of chicken or pork intestines, dipped in spiced vinegar.","wiki":"Isaw"},
+      {"name":"Calamansi Juice","aka":["Kalamansi Juice"],"emoji":"🍋","tags":["drink"],"desc":"Bright, tart citrus drink pressed from tiny Philippine calamansi limes and sweetened with sugar or honey, served iced or hot."},
+      {"name":"Sago't Gulaman","emoji":"🧋","tags":["drink","street"],"desc":"Iced brown-sugar and pandan street drink loaded with chewy tapioca pearls and cubes of grass or agar jelly.","wiki":"Sago't gulaman"},
+      {"name":"Kapeng Barako","aka":["Barako Coffee"],"emoji":"☕","tags":["drink"],"desc":"Bold, aromatic Liberica coffee grown in Batangas and Cavite, brewed strong and drunk black or with muscovado sugar.","wiki":"Kapeng barako"},
+      {"name":"Ensaymada","emoji":"🧁","tags":["dessert"],"desc":"Coiled soft brioche topped with butter, sugar and grated cheese, a Filipino merienda and Christmas treat of Spanish origin.","wiki":"Ensaïmada"}
     ] }
   ] },
   { "name": "Cambodian", "emoji": "🇰🇭", "countries": ["KH"], "regions": [
@@ -364,7 +376,9 @@
       {"name":"Samlar Kako","emoji":"🍲","tags":["soup"],"desc":"Hearty soup of kroeung, prahok, vegetables, green fruits and fish or pork, thickened with toasted rice.","wiki":"Samlar kako"},
       {"name":"Sangkhya Lapov","aka":["Pumpkin Custard","Sankhya Lapov"],"emoji":"🎃","tags":["dessert","vegetarian"],"desc":"Coconut custard steamed inside a whole kabocha pumpkin, served in wedges."},
       {"name":"Pleah Sach Ko","aka":["Khmer Beef Salad"],"emoji":"🥩","desc":"Thin raw beef cured in lime with herbs, shallots and a fermented fish dressing."},
-      {"name":"Bobor","emoji":"🥣","desc":"Rice porridge with fish or chicken, bean sprouts and fried garlic for breakfast."}
+      {"name":"Bobor","emoji":"🥣","desc":"Rice porridge with fish or chicken, bean sprouts and fried garlic for breakfast."},
+      {"name":"Cambodian Iced Coffee","aka":["Kafe Teuk Koe"],"emoji":"☕","tags":["drink","street"],"desc":"Dark-roasted Khmer coffee slow-dripped over sweetened condensed milk and poured over plenty of crushed ice."},
+      {"name":"Tuk Alok","aka":["Khmer Fruit Shake"],"emoji":"🥤","tags":["drink","street"],"desc":"Thick Cambodian street smoothie blended from tropical fruit, ice, condensed milk and sometimes a raw egg yolk for richness."}
     ] }
   ] },
   { "name": "Laotian", "emoji": "🇱🇦", "countries": ["LA"], "regions": [
@@ -386,7 +400,9 @@
       {"name":"Khao Poon","emoji":"🍜","tags":["noodles","soup","spicy"],"desc":"Spicy rice vermicelli soup in a red curry and coconut broth with chicken or fish.","wiki":"Khao poon"},
       {"name":"Nam Khao","emoji":"🍚","tags":["street"],"desc":"Crispy fried rice balls crumbled with sour fermented pork, peanuts and herbs and eaten in lettuce leaves.","wiki":"Nam khao"},
       {"name":"Sin Dat","emoji":"🍖","desc":"Lao tabletop barbecue on a domed grill with a moat of broth for vegetables and noodles."},
-      {"name":"Lao-Lao","aka":["Lao Rice Whisky"],"emoji":"🥃","tags":["drink","vegetarian"],"desc":"Strong rice whisky, distilled in villages and shared at every celebration.","wiki":"Lao-Lao"}
+      {"name":"Lao-Lao","aka":["Lao Rice Whisky"],"emoji":"🥃","tags":["drink","vegetarian"],"desc":"Strong rice whisky, distilled in villages and shared at every celebration.","wiki":"Lao-Lao"},
+      {"name":"Khao Lam","emoji":"🎋","tags":["dessert","street"],"desc":"Glutinous rice mixed with coconut milk, sugar and red beans, stuffed into bamboo tubes and slow-roasted over embers.","wiki":"Khao lam"},
+      {"name":"Nam Wan","emoji":"🍧","tags":["dessert","street"],"desc":"Chilled Lao sweet soup of pandan jellies, tapioca pearls, sweet corn and tropical fruit in lightly salted coconut milk."}
     ] }
   ] },
   { "name": "Burmese", "emoji": "🇲🇲", "countries": ["MM"], "regions": [

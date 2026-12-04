@@ -513,7 +513,7 @@
       {"name":"Kaikōura Crayfish","emoji":"🦞","tags":["seafood"],"desc":"Rock lobster from the Kaikōura coast, grilled or boiled and sold from roadside caravans."}
     ] }
   ] },
-  { "name": "Pacific Islander", "emoji": "🌺", "countries": ["FJ","WS","TO","PG","VU","CK","PF","NC"], "regions": [
+  { "name": "Pacific Islander", "emoji": "🌺", "countries": ["FJ","WS","TO","PG","VU","CK","PF","NC","SB"], "regions": [
     { "name": "Fiji, Samoa, Tonga & Beyond", "dishes": [
       {"name":"Kokoda","aka":["Fijian Ceviche"],"emoji":"🐟","tags":["seafood"],"desc":"Fijian raw fish marinated in lime juice and mixed with coconut cream, chili and chopped vegetables.","wiki":"'Ota 'ika"},
       {"name":"Lovo","aka":["Fijian Earth Oven"],"emoji":"🍖","desc":"Fijian feast of meat, fish and root vegetables wrapped in leaves and cooked in an earth oven.","wiki":"Earth oven"},
@@ -542,7 +542,8 @@
       {"name":"Po'e","emoji":"🍮","tags":["dessert","vegetarian"],"desc":"Tahitian baked pudding of puréed banana, papaya or pumpkin with starch, served with coconut cream."},
       {"name":"Fafaru","emoji":"🐟","tags":["seafood"],"desc":"Tahitian raw fish marinated in fermented seawater, prized for its pungent flavour."},
       {"name":"Bougna","emoji":"🍠","desc":"Kanak feast dish from New Caledonia of chicken or seafood with yam, taro and coconut milk, wrapped in banana leaves and cooked on hot stones."},
-      {"name":"Poulet Fafa","emoji":"🍗","desc":"Tahitian chicken simmered with taro leaves in coconut milk."}
+      {"name":"Poulet Fafa","emoji":"🍗","desc":"Tahitian chicken simmered with taro leaves in coconut milk."},
+      {"name":"Ngali Nut Pudding","emoji":"🥥","tags":["dessert"],"desc":"Solomon Islands festive cassava and taro pudding enriched with coconut cream and crushed roasted ngali nuts, baked in leaves."}
     ] }
   ] },
   { "name": "Surinamese", "emoji": "🇸🇷", "countries": ["SR"], "regions": [
@@ -612,7 +613,29 @@
       {"name":"Bolo Pretu","aka":["Black Cake"],"emoji":"🎂","tags":["dessert","vegetarian"],"desc":"Dark rum-soaked fruit cake served at weddings, birthdays and Christmas."},
       {"name":"Kokada","aka":["Coconut Candy"],"emoji":"🥥","tags":["dessert","vegetarian"],"desc":"Chewy candy of grated coconut cooked with sugar."},
       {"name":"Arepa di Pampuna","aka":["Pumpkin Arepa"],"emoji":"🎃","tags":["dessert","vegetarian"],"desc":"Sweet pumpkin pancakes spiced with cinnamon and nutmeg."},
-      {"name":"Curaçao Liqueur","emoji":"🍸","tags":["drink","vegetarian"],"desc":"Orange liqueur flavoured with the dried peel of the bitter laraha orange, which grows only on Curaçao.","wiki":"Curaçao (liqueur)"}
+      {"name":"Curaçao Liqueur","emoji":"🍸","tags":["drink","vegetarian"],"desc":"Orange liqueur flavoured with the dried peel of the bitter laraha orange, which grows only on Curaçao.","wiki":"Curaçao (liqueur)"},
+      {"name":"Tutu","emoji":"🌽","tags":["side"],"desc":"Smooth, savoury-sweet Antillean mash of cornmeal, black-eyed peas, coconut milk, butter and nutmeg served alongside stews."},
+      {"name":"Kala (Antillean)","emoji":"🧆","tags":["snack","street"],"desc":"Crisp deep-fried Curaçaoan fritters of mashed peeled black-eyed peas seasoned with onion and Madame Jeanette pepper."},
+      {"name":"Bolo di Kashupete","aka":["Cashew Cake"],"emoji":"🍰","tags":["dessert"],"desc":"Festive Curaçaoan multi-layer sponge cake filled with rich spiced cashew-nut paste and frosted in rum-kissed buttercream."},
+      {"name":"Awa di Lamunchi","emoji":"🍋","tags":["drink"],"desc":"Refreshing chilled Antillean limeade sweetened with brown sugar, poured over ice alongside lunch across Curaçao and Aruba."}
+    ] }
+  ] },
+  { "name": "Greenlandic", "emoji": "🇬🇱", "countries": ["GL"], "regions": [
+    { "name": "Greenland", "dishes": [
+      {"name":"Suaasat","emoji":"🍲","tags":["soup"],"desc":"Greenland’s national soup of seal, whale, reindeer or seabird simmered with onions, potatoes, barley or rice and bay leaf.","wiki":"Suaasat"},
+      {"name":"Mattak","aka":["Muktuk"],"emoji":"🐋","tags":["snack"],"desc":"Traditional Inuit delicacy of raw narwhal or beluga whale skin and blubber, sliced into chewy cubes and eaten with salt.","wiki":"Muktuk"},
+      {"name":"Ammassat","aka":["Dried Capelin"],"emoji":"🐟","tags":["snack"],"desc":"Small silver Arctic capelin caught in spring and sun-dried whole on coastal rocks, eaten crunchy as an everyday Greenlandic snack."},
+      {"name":"Musk Ox Steak (Umimmak)","aka":["Musk Ox"],"emoji":"🥩","tags":["main"],"desc":"Lean, deeply savoury Arctic musk ox steak seared rare and served with wild crowberry sauce and root vegetables."},
+      {"name":"Greenlandic Halibut (Qaleralik)","emoji":"🐟","tags":["main"],"desc":"Rich, buttery cold-water Greenland halibut baked, pan-fried or smoked, a prized catch from the icy fjords."},
+      {"name":"Greenlandic Prawns (Raajat)","emoji":"🍤","tags":["snack"],"desc":"Sweet cold-water Arctic prawns peeled and piled on rye bread with mayonnaise and lemon, caught right off Greenland’s coast."},
+      {"name":"Reindeer Stew (Tuttu)","emoji":"🍲","tags":["main"],"desc":"Tender wild Greenlandic caribou slow-braised with juniper, wild thyme, cream and potatoes after the autumn hunt."},
+      {"name":"Smoked Arctic Char (Eqaluk)","emoji":"🐟","tags":["snack"],"desc":"Cold- or hot-smoked wild Arctic char caught in Greenland’s glacial rivers, sliced thin and served with herbs and flatbread."},
+      {"name":"Greenlandic Lamb","emoji":"🍖","tags":["main"],"desc":"Free-grazing South Greenland lamb raised on wild Arctic thyme and crowberries, slow-roasted with garlic and potatoes."},
+      {"name":"Panertut","aka":["Dried Cod"],"emoji":"🐟","tags":["snack"],"desc":"Wind-dried Greenlandic cod or halibut strips eaten chewy on their own or dipped in whale or seal oil."},
+      {"name":"Kiviak","emoji":"🐦","tags":["snack"],"desc":"Traditional northern Greenland winter delicacy of whole little auks fermented for months inside a sewn sealskin.","wiki":"Kiviak"},
+      {"name":"Kalaallit Kaagiat","aka":["Greenlandic Cake"],"emoji":"🍰","tags":["dessert"],"desc":"Spiced, raisin-studded sheet cake flavoured with cinnamon and cardamom, served at Greenlandic kaffemik gatherings."},
+      {"name":"Paarnat","aka":["Crowberries with Cream"],"emoji":"🫐","tags":["dessert"],"desc":"Wild Arctic crowberries picked from the Greenland tundra, served chilled with whipped cream and sugar."},
+      {"name":"Greenlandic Coffee","emoji":"☕","tags":["drink"],"desc":"Theatrical flambéed coffee cocktail of whisky, coffee liqueur, hot coffee, whipped cream and flaming Grand Marnier.","wiki":"Greenlandic coffee"}
     ] }
   ] }
 ]

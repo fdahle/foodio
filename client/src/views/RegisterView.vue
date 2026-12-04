@@ -3,6 +3,7 @@ import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { api } from '../api.js'
 import { resetSession } from '../session.js'
+import { showToast } from '../toast.js'
 
 // Opened from an invite link: /register?code=…
 const route = useRoute()
@@ -31,6 +32,7 @@ async function submit() {
     await api('/auth/register', { method: 'POST', body: { code, username: username.value, password: password.value, email: email.value } })
     resetSession()
     router.push({ path: '/', query: { welcome: 1 } })
+    if (email.value.trim()) showToast(`📬 Check your inbox to confirm ${email.value.trim()} (and your spam folder).`, null, 10000)
   } catch (e) {
     error.value = e.message
   } finally {
@@ -41,12 +43,12 @@ async function submit() {
 
 <template>
   <form class="card login" @submit.prevent="submit">
-    <h1>🍽️ Foodio</h1>
+    <h1>🍽️ Tasted</h1>
     <template v-if="valid">
       <p class="muted">You’re invited! Choose a username and a password to start tracking the dishes you try.</p>
       <input v-model="username" placeholder="Username" autocomplete="username" autocapitalize="none" spellcheck="false"
         minlength="3" maxlength="30" pattern="[A-Za-z0-9_.\-]+" title="Letters, digits, dots, dashes or underscores" required />
-      <input v-model="password" type="password" placeholder="Password (min. 12 characters)" autocomplete="new-password" minlength="12" required />
+      <input v-model="password" type="password" placeholder="Password (min. 8 characters)" autocomplete="new-password" minlength="8" required />
       <input v-model="confirm" type="password" placeholder="Repeat password" autocomplete="new-password" required />
       <input v-model="email" type="email" placeholder="Email (optional)" autocomplete="email" autocapitalize="none" spellcheck="false" />
       <p class="muted small">Only used if you forget your password: without one, you can’t reset it yourself. You’ll get a link to confirm it.</p>

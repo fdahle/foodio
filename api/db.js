@@ -9,9 +9,11 @@ export const DATA_DIR = process.env.DATA_DIR || join(__dirname, '..', 'data')
 
 mkdirSync(DATA_DIR, { recursive: true })
 
-const db = new DatabaseSync(join(DATA_DIR, 'foodio.db'))
+const db = new DatabaseSync(join(DATA_DIR, 'tasted.db'))
 
 db.exec('PRAGMA journal_mode = WAL')
+// Wait for a lock (another write, or `sqlite3 .backup`) instead of failing straight away with SQLITE_BUSY.
+db.exec('PRAGMA busy_timeout = 5000')
 db.exec('PRAGMA foreign_keys = ON')
 // For accent-insensitive search (see search.js).
 db.function('fold', { deterministic: true }, fold)
@@ -144,7 +146,7 @@ db.exec(`
 
 // Columns added after the first release; CREATE TABLE IF NOT EXISTS does not add them to existing databases.
 const MIGRATIONS = {
-  dishes: { description: 'TEXT', wiki: 'TEXT', same_group: 'TEXT', contains: 'TEXT', aka: 'TEXT' },
+  dishes: { description: 'TEXT', wiki: 'TEXT', same_group: 'TEXT', contains: 'TEXT', aka: 'TEXT', related_group: 'TEXT' },
   users: {
     username: 'TEXT', is_admin: 'INTEGER NOT NULL DEFAULT 0', must_change_password: 'INTEGER NOT NULL DEFAULT 0',
     token_version: 'INTEGER NOT NULL DEFAULT 0', created_at: 'TEXT', last_seen: 'TEXT',
@@ -155,14 +157,20 @@ const MIGRATIONS = {
     // Set by an admin: can't log in, and is gone from others' friends lists, until lifted. Data stays.
     suspended_at: 'TEXT',
   },
+  // The dish a report was about, by key and name, kept in case the dish leaves the seed before it's handled.
+  feedback: { dish_key: 'TEXT', dish_name: 'TEXT' },
 }
-for (const [table, cols] of Object.entries(MIGRATIONS)) {
-  const have = new Set(db.prepare(`PRAGMA table_info(${table})`).all().map(c => c.name))
-  for (const [col, type] of Object.entries(cols)) {
-    if (!have.has(col)) db.exec(`ALTER TABLE ${table} ADD COLUMN ${col} ${type}`)
+function addColumns() {
+  for (const [table, cols] of Object.entries(MIGRATIONS)) {
+    const have = new Set(db.prepare(`PRAGMA table_info(${table})`).all().map(c => c.name))
+    for (const [col, type] of Object.entries(cols)) {
+      if (!have.has(col)) db.exec(`ALTER TABLE ${table} ADD COLUMN ${col} ${type}`)
+    }
   }
 }
+addColumns()
 db.exec('CREATE INDEX IF NOT EXISTS idx_dishes_same ON dishes(same_group)')
+db.exec('CREATE INDEX IF NOT EXISTS idx_dishes_related ON dishes(related_group)')
 
 // From one user to several: the data from before belongs to the first account, which becomes the admin
 // (username "admin" until renamed). Tables that had no user column are rebuilt with one.
@@ -255,6 +263,10 @@ function migrateToUsers() {
   }
 }
 migrateToUsers()
+// Rebuilding users (above) leaves out the columns added since; add them again.
+addColumns()
+db.exec(`UPDATE feedback SET dish_key = (SELECT key FROM dishes WHERE id = feedback.dish_id),
+  dish_name = (SELECT name FROM dishes WHERE id = feedback.dish_id) WHERE dish_id IS NOT NULL AND dish_key IS NULL`)
 // Users' own photos of dishes were removed; the files lived in data/photos.
 if (db.prepare('PRAGMA table_info(user_dishes)').all().some(c => c.name === 'photo')) db.exec('ALTER TABLE user_dishes DROP COLUMN photo')
 db.exec(`

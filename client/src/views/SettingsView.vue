@@ -1,8 +1,9 @@
 <script setup>
-import { ref, reactive, computed, onMounted } from 'vue'
+import { ref, reactive, computed, onMounted, onUnmounted } from 'vue'
 import { api } from '../api.js'
 import { CONTAINS } from '../util.js'
 import { me, setCatchUp } from '../session.js'
+import { showToast } from '../toast.js'
 import { installPrompt, installed, install } from '../pwa.js'
 import { THEMES, theme } from '../theme.js'
 import DishRow from '../components/DishRow.vue'
@@ -10,12 +11,17 @@ import InviteCard from '../components/InviteCard.vue'
 import ProfileCard from '../components/ProfileCard.vue'
 
 // Catch-up hour (see WelcomeModal); the bar under the top bar shows the time left.
-const catchUpOn = computed(() => me.catchUpUntil > Date.now())
+// `now` ticks so the button flips back by itself when the hour runs out while this page is open.
+const now = ref(Date.now())
+const clock = setInterval(() => (now.value = Date.now()), 15_000)
+onUnmounted(() => clearInterval(clock))
+const catchUpOn = computed(() => me.catchUpUntil > now.value)
 const catchUpError = ref('')
 async function toggleCatchUp(on) {
   catchUpError.value = ''
   try {
     await setCatchUp(on)
+    now.value = Date.now()
   } catch (e) {
     catchUpError.value = e.message
   }
@@ -30,7 +36,7 @@ async function deleteAccount() {
   if (!confirm('Delete your account with all your progress, ratings and notes? This can’t be undone.')) return
   try {
     await api('/auth/account', { method: 'DELETE', body: { password: deletePw.value } })
-    window.dispatchEvent(new Event('foodio:unauthorized'))
+    window.dispatchEvent(new Event('tasted:unauthorized'))
   } catch (e) {
     deleteMsg.value = e.message
   }
@@ -38,11 +44,30 @@ async function deleteAccount() {
 
 async function logout() {
   await api('/auth/logout', { method: 'POST' })
-  window.dispatchEvent(new Event('foodio:unauthorized'))
+  window.dispatchEvent(new Event('tasted:unauthorized'))
 }
 const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent)
 
-// Backup
+// Backup. Fetched like any other request (not a plain link) so an expired session leads to the login page
+// instead of downloading an error as the backup.
+const exporting = ref(false)
+async function exportBackup() {
+  exporting.value = true
+  try {
+    const data = await api('/export')
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }))
+    const a = Object.assign(document.createElement('a'), { href: url, download: 'tasted-backup.json' })
+    document.body.append(a)
+    a.click()
+    a.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+  } catch (e) {
+    showToast(`Couldn’t export: ${e.message}`)
+  } finally {
+    exporting.value = false
+  }
+}
+
 const importMsg = ref('')
 const importInput = ref(null)
 async function onImport(e) {
@@ -68,6 +93,8 @@ async function setShareStats(on) {
   sharingStats.value = true
   try {
     me.shareStats = (await api('/stats-sharing', { method: 'PUT', body: { on } })).shareStats
+  } catch (e) {
+    showToast(e.message)
   } finally {
     sharingStats.value = false
   }
@@ -79,17 +106,29 @@ const copied = ref(false)
 const shareUrl = computed(() => (shareToken.value ? `${location.origin}/p/${shareToken.value}` : ''))
 async function createShare() {
   if (shareToken.value && !confirm('Create a new link? The old link will stop working.')) return
-  shareToken.value = (await api('/share', { method: 'POST' })).token
+  try {
+    shareToken.value = (await api('/share', { method: 'POST' })).token
+  } catch (e) {
+    showToast(e.message)
+  }
 }
 async function revokeShare() {
   if (!confirm('Turn off sharing? The link will stop working.')) return
-  await api('/share', { method: 'DELETE' })
-  shareToken.value = null
+  try {
+    await api('/share', { method: 'DELETE' })
+    shareToken.value = null
+  } catch (e) {
+    showToast(e.message)
+  }
 }
 async function copyShare() {
-  await navigator.clipboard.writeText(shareUrl.value)
-  copied.value = true
-  setTimeout(() => (copied.value = false), 1500)
+  try {
+    await navigator.clipboard.writeText(shareUrl.value)
+    copied.value = true
+    setTimeout(() => (copied.value = false), 1500)
+  } catch {
+    prompt('Copy this:', shareUrl.value)
+  }
 }
 
 // Diet & allergies: dishes that don't fit are hidden everywhere (server side).
@@ -97,17 +136,25 @@ const DIETS = { all: 'Everything', pescatarian: '🐟 Pescatarian', vegetarian: 
 const AVOID = ['gluten', 'dairy', 'egg', 'nuts', 'peanuts', 'soy', 'sesame', 'fish', 'shellfish', 'pork', 'alcohol', 'honey']
 const diet = ref(null)
 async function saveDiet(change) {
-  diet.value = await api('/diet', { method: 'PUT', body: { diet: diet.value.diet, avoid: diet.value.avoid, ...change } })
+  try {
+    diet.value = await api('/diet', { method: 'PUT', body: { diet: diet.value.diet, avoid: diet.value.avoid, ...change } })
+  } catch (e) {
+    showToast(`Couldn’t save: ${e.message}`)
+  }
 }
 const toggleAvoid = a =>
   saveDiet({ avoid: diet.value.avoid.includes(a) ? diet.value.avoid.filter(x => x !== a) : [...diet.value.avoid, a] })
 
 // Hidden dishes
 const hidden = ref([])
-const loadHidden = async () => (hidden.value = await api('/hidden'))
+const loadHidden = async () => { hidden.value = await api('/hidden').catch(() => hidden.value) }
 async function unhide(d) {
-  await api(`/dishes/${d.id}/user`, { method: 'PATCH', body: { hidden: false } })
-  hidden.value = hidden.value.filter(h => h.id !== d.id)
+  try {
+    await api(`/dishes/${d.id}/user`, { method: 'PATCH', body: { hidden: false } })
+    hidden.value = hidden.value.filter(h => h.id !== d.id)
+  } catch (e) {
+    showToast(e.message)
+  }
 }
 
 // Password
@@ -131,9 +178,14 @@ async function changePassword() {
 }
 
 onMounted(async () => {
-  shareToken.value = (await api('/share')).token
-  diet.value = await api('/diet')
   loadHidden()
+  try {
+    const [share, d] = await Promise.all([api('/share'), api('/diet')])
+    shareToken.value = share.token
+    diet.value = d
+  } catch (e) {
+    showToast(e.message)
+  }
 })
 </script>
 
@@ -221,8 +273,9 @@ onMounted(async () => {
   <section class="card stack">
     <h3>Backup</h3>
     <p class="muted">Your progress, ratings, notes and diet settings as one file<template v-if="me.isAdmin">, plus the dishes you added or edited</template>.</p>
+    <p v-if="me.isAdmin" class="muted small">Only your own account: other people’s progress is in the database backups on the server, not here.</p>
     <div class="row">
-      <a class="btn" href="/api/export" download="foodio-backup.json">Export backup</a>
+      <button class="btn" :disabled="exporting" @click="exportBackup">Export backup</button>
       <input ref="importInput" type="file" accept="application/json,.json" hidden @change="onImport" />
       <button class="btn" @click="importInput.click()">Import backup…</button>
     </div>
@@ -243,7 +296,7 @@ onMounted(async () => {
     <div v-if="!installed" class="item stack">
       <h3>Install the app</h3>
       <template v-if="installPrompt">
-        <p class="muted">Add Foodio to your home screen for quick access.</p>
+        <p class="muted">Add Tasted to your home screen for quick access.</p>
         <div><button class="btn primary small" @click="install">Install</button></div>
       </template>
       <p v-else-if="isIos" class="muted">In Safari, tap the Share button, then “Add to Home Screen”.</p>
@@ -257,7 +310,7 @@ onMounted(async () => {
       </div>
       <form v-if="pwOpen" class="stack" @submit.prevent="changePassword">
         <input v-model="pw.current" type="password" placeholder="Current password" autocomplete="current-password" required />
-        <input v-model="pw.next" type="password" placeholder="New password (min. 12 characters)" autocomplete="new-password" minlength="12" required />
+        <input v-model="pw.next" type="password" placeholder="New password (min. 8 characters)" autocomplete="new-password" minlength="8" required />
         <input v-model="pw.repeat" type="password" placeholder="Repeat new password" autocomplete="new-password" required />
         <div class="row">
           <button class="btn primary small">Save password</button>

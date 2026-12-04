@@ -1,6 +1,6 @@
 import db from './db.js'
 
-// Catch-up mode: for an hour, dishes a user ticks get no date ("tried before Foodio"), so filling in everything
+// Catch-up mode: for an hour, dishes a user ticks get no date ("tried before Tasted"), so filling in everything
 // they ate before joining doesn't earn the date-based badges (feast days, streaks, holidays…).
 const HOUR = 3600000
 

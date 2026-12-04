@@ -7,8 +7,11 @@ import { deriveTags, composeTags, TYPES, EXTRAS } from './tags.js'
 
 const SEED_DIR = join(dirname(fileURLToPath(import.meta.url)), 'seed')
 
+// Letters that NFD doesn't split into a base letter plus accent (Turkish ı, Danish ø, German ß, …).
+const LETTERS = { ı: 'i', ł: 'l', ø: 'o', æ: 'ae', œ: 'oe', ß: 'ss', đ: 'd', ð: 'd', þ: 'th', ħ: 'h' }
+
 export function slugify(s) {
-  return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+  return s.toLowerCase().replace(/[ıłøæœßđðþħ]/g, c => LETTERS[c]).normalize('NFD').replace(/[̀-ͯ]/g, '')
     .replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 }
 
@@ -36,6 +39,8 @@ const readJson = (file, fallback) =>
 // - seeded dishes are inserted or refreshed; dishes the user moved keep their location
 // - seeded dishes dropped from the seed are deleted unless they carry user data
 // - same-dishes.json ([[key, key, ...]]) links the same dish across cuisines
+// - related-dishes.json ([[key, key, ...]]) groups similar dishes (a family, like empanadas) without merging them;
+//   a dish's identical twins join its family too
 // - types.json ({ key: 'main' }) gives each dish its one type; the seed files' tags only add extras (spicy, street)
 // - contains.json ({ key: ['dairy', 'gluten', ...] }) says what a dish usually contains, which decides its diet tags
 // - minor.json ({ key: ['fish'] }) marks contents that are only seasoning, stock or fat, so they don't earn a meat or seafood tag
@@ -43,6 +48,7 @@ export function seed() {
   const files = readdirSync(SEED_DIR).filter(f => /^\d+.*\.json$/.test(f)).sort()
   const renamed = readJson('renamed.json', {})
   const groups = readJson('same-dishes.json', [])
+  const families = readJson('related-dishes.json', [])
   const contains = readJson('contains.json', {})
   const minor = readJson('minor.json', {})
   const types = readJson('types.json', {})
@@ -121,6 +127,15 @@ export function seed() {
     for (const g of groups) {
       const keys = g.filter(k => byKey.get(k))
       if (keys.length > 1) for (const k of keys) setGroup.run(keys[0], k)
+    }
+
+    db.exec('UPDATE dishes SET related_group = NULL WHERE is_custom = 0')
+    const setFamily = db.prepare(`
+      UPDATE dishes SET related_group = ?
+      WHERE key = ? OR same_group = (SELECT same_group FROM dishes WHERE key = ? AND same_group IS NOT NULL)`)
+    for (const f of families) {
+      const keys = f.filter(k => byKey.get(k))
+      if (keys.length > 1) for (const k of keys) setFamily.run(keys[0], k, k)
     }
 
     db.exec('COMMIT')

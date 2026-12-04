@@ -33,18 +33,33 @@ const sentRecently = (userId, kind) =>
   !!db.prepare("SELECT 1 FROM email_tokens WHERE user_id = ? AND kind = ? AND created_at > datetime('now', '-1 minute')").get(userId, kind)
 
 // Not awaited by the routes: the answer shouldn't wait for (or reveal anything through) the mail server.
-const send = (...args) => sendMail(...args).catch(err => console.error('Mail failed:', err.message))
+// onFail runs when the mail server refuses it.
+const send = (to, subject, text, onFail) => sendMail(to, subject, text).catch(err => {
+  console.error(`Mail failed (${subject}):`, err.message)
+  onFail?.()
+})
 
+// An address that's already another account's gets a note instead of a link (which could only fail), so
+// whoever typed it doesn't learn whether it's in use. Either way it shows as waiting for confirmation.
 export function sendVerification(req, user, email) {
   if (sentRecently(user.id, 'verify')) return { error: 'An email was just sent; wait a minute before trying again' }
   const token = newToken(user.id, 'verify', email, 24 * 60)
-  send(email, 'Confirm your email for Foodio', [
-    `Hi ${user.username},`, '',
-    'Confirm that this is your email address for Foodio:',
-    `${appUrl(req)}/verify-email?token=${token}`, '',
-    'The link works for 24 hours. Foodio only uses this address if you forget your password.',
+  const taken = !!db.prepare('SELECT 1 FROM users WHERE email = ? COLLATE NOCASE AND id != ?').get(email, user.id)
+  // If it doesn't go out, it isn't left waiting in Settings, and can be tried again straight away.
+  const failed = () => db.prepare("DELETE FROM email_tokens WHERE user_id = ? AND kind = 'verify' AND token_hash = ?").run(user.id, hash(token))
+  send(email, 'Confirm your email for Tasted', (taken ? [
+    'Hi,', '',
+    `Someone (hopefully you) tried to add this email address to the Tasted account “${user.username}”.`,
+    'It already belongs to another Tasted account, and an address can only be on one.',
+    'To move it, log in to the other account and remove it under Settings first.', '',
     'Didn’t ask for this? Then just ignore this email.',
-  ].join('\n'))
+  ] : [
+    `Hi ${user.username},`, '',
+    'Confirm that this is your email address for Tasted:',
+    `${appUrl(req)}/verify-email?token=${token}`, '',
+    'The link works for 24 hours. Tasted only uses this address if you forget your password.',
+    'Didn’t ask for this? Then just ignore this email.',
+  ]).join('\n'), failed)
   return {}
 }
 
@@ -66,19 +81,19 @@ export function removeEmail(uid) {
   dropTokens(uid, 'reset')
 }
 
-// Forgot password, by username or email. The caller always answers the same, so nobody can find out who has
-// an account or an email.
+// Forgot password, by username or email (not for suspended accounts). The caller always answers the same, so
+// nobody can find out who has an account or an email.
 export function sendReset(req, login) {
   const s = String(login || '').trim()
   if (!s) return
   const user = db.prepare(`
-    SELECT id, username, email FROM users WHERE email IS NOT NULL AND (username = ? COLLATE NOCASE OR email = ? COLLATE NOCASE)
+    SELECT id, username, email FROM users WHERE email IS NOT NULL AND suspended_at IS NULL AND (username = ? COLLATE NOCASE OR email = ? COLLATE NOCASE)
   `).get(s, normalizeEmail(s))
   if (!user || sentRecently(user.id, 'reset')) return
   const token = newToken(user.id, 'reset', user.email, 60)
-  send(user.email, 'Reset your Foodio password', [
+  send(user.email, 'Reset your Tasted password', [
     `Hi ${user.username},`, '',
-    'Someone (hopefully you) asked to reset your Foodio password. Choose a new one here:',
+    'Someone (hopefully you) asked to reset your Tasted password. Choose a new one here:',
     `${appUrl(req)}/reset-password?token=${token}`, '',
     'The link works once, for 1 hour. Didn’t ask for this? Then ignore this email; your password stays the same.',
   ].join('\n'))

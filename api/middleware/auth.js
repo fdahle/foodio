@@ -3,14 +3,17 @@ import db from '../db.js'
 
 const SECURE = process.env.NODE_ENV === 'production' ? '; Secure' : ''
 
+// SameSite=Lax, not Strict: with Strict, opening a link to Tasted from an email or a messenger arrives without
+// the cookie (logged out, notably in mobile in-app browsers). Lax still keeps it off cross-site POST/PUT/DELETE,
+// and no GET route changes anything.
 // The token carries the user's token_version: bumping it (password change or reset, removal) ends every session.
 export function setAuthCookie(res, user) {
   const token = jwt.sign({ sub: user.id, v: user.token_version }, process.env.SESSION_SECRET, { expiresIn: '30d' })
-  res.setHeader('Set-Cookie', `foodio_token=${token}; HttpOnly; SameSite=Strict; Max-Age=2592000${SECURE}; Path=/`)
+  res.setHeader('Set-Cookie', `tasted_token=${token}; HttpOnly; SameSite=Lax; Max-Age=2592000${SECURE}; Path=/`)
 }
 
 export function clearAuthCookie(res) {
-  res.setHeader('Set-Cookie', `foodio_token=; HttpOnly; SameSite=Strict; Max-Age=0${SECURE}; Path=/`)
+  res.setHeader('Set-Cookie', `tasted_token=; HttpOnly; SameSite=Lax; Max-Age=0${SECURE}; Path=/`)
 }
 
 const seen = new Map()
@@ -22,7 +25,7 @@ function touch(id) {
 }
 
 function loadSession(req) {
-  const token = req.cookies?.foodio_token
+  const token = req.cookies?.tasted_token
   if (!token) return null
   try {
     const { sub, v } = jwt.verify(token, process.env.SESSION_SECRET, { algorithms: ['HS256'] })

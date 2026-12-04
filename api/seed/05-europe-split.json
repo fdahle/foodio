@@ -45,7 +45,9 @@
       {"name":"Brettljause","emoji":"🥓","desc":"Wooden board of cured meats, bacon, cheese, spreads, pickles and dark bread, served at wine taverns and mountain huts."},
       {"name":"Heidensterz","emoji":"🥣","tags":["vegetarian"],"desc":"Crumbly buckwheat-flour mash cooked with fat, a rustic Styrian and Carinthian staple eaten with soup or milk.","wiki":"Žganci"},
       {"name":"Almdudler","emoji":"🥤","tags":["drink","vegetarian"],"desc":"Austrian carbonated herbal lemonade flavoured with alpine herb extracts, often mixed with white wine or beer.","wiki":"Almdudler"},
-      {"name":"Kaspressknödel","emoji":"🧀","tags":["vegetarian"],"desc":"Flattened dumplings of bread and strong mountain cheese, pan-fried until crisp and served in broth or with salad.","wiki":"Knödel"}
+      {"name":"Kaspressknödel","emoji":"🧀","tags":["vegetarian"],"desc":"Flattened dumplings of bread and strong mountain cheese, pan-fried until crisp and served in broth or with salad.","wiki":"Knödel"},
+      {"name":"Vorarlberger Bergkäse","aka":["Bergkäse"],"emoji":"🧀","tags":["deli"],"desc":"Aged raw-milk Alpine mountain cheese from Vorarlberg with a firm paste and nutty, herbaceous flavour.","wiki":"Vorarlberger Bergkäse"},
+      {"name":"Tiroler Speck","emoji":"🥓","tags":["deli"],"desc":"Tyrolean pork ham dry-cured with juniper and garlic, cold-smoked over beechwood and air-dried in mountain air.","wiki":"Tiroler Speck"}
     ] }
   ] },
   { "name": "Swiss", "emoji": "🇨🇭", "countries": ["CH","LI"], "regions": [
@@ -136,7 +138,19 @@
       {"name":"Apple Crumble","emoji":"🍏","tags":["dessert","vegetarian"],"desc":"Baked apples under a crumbly topping of flour, butter and sugar, served hot with custard.","wiki":"Crumble"},
       {"name":"Fish Pie","emoji":"🥧","tags":["seafood"],"desc":"Smoked and white fish with prawns in a creamy parsley sauce, baked under a crust of mashed potato.","wiki":"Fish pie"},
       {"name":"Eccles Cake","emoji":"🥮","tags":["dessert","vegetarian"],"desc":"Round flaky pastry filled with butter-soaked currants, from the Lancashire town of Eccles.","wiki":"Eccles cake"},
-      {"name":"Cumberland Sausage","emoji":"🌭","desc":"Long coiled pork sausage seasoned with black pepper, a protected Cumbrian speciality, served with mash and onion gravy.","wiki":"Cumberland sausage"}
+      {"name":"Cumberland Sausage","emoji":"🌭","desc":"Long coiled pork sausage seasoned with black pepper, a protected Cumbrian speciality, served with mash and onion gravy.","wiki":"Cumberland sausage"},
+      {"name":"Sausage Roll","emoji":"🥐","tags":["snack","street"],"desc":"Seasoned pork sausage meat wrapped in flaky golden puff pastry and baked, sold warm in every British bakery.","wiki":"Sausage roll"},
+      {"name":"Banoffee Pie","emoji":"🥧","tags":["dessert"],"desc":"English dessert pie layering sliced bananas, rich toffee caramel and whipped cream on a buttery biscuit base.","wiki":"Banoffee pie"},
+      {"name":"Hot Cross Bun","emoji":"🍞","tags":["bread"],"desc":"Spiced sweet yeast bun studded with currants and candied peel and marked with a pastry cross, eaten toasted for Easter.","wiki":"Hot cross bun"},
+      {"name":"Spotted Dick","emoji":"🍮","tags":["dessert"],"desc":"Traditional steamed suet pudding studded with currants and raisins, sliced warm and drowned in vanilla custard.","wiki":"Spotted dick"},
+      {"name":"Treacle Tart","emoji":"🥧","tags":["dessert"],"desc":"Shortcrust pastry tart filled with warm golden syrup, breadcrumbs and lemon zest, served with clotted cream or custard.","wiki":"Treacle tart"},
+      {"name":"Coronation Chicken","emoji":"🥪","tags":["main"],"desc":"Cold poached chicken dressed in mild curried mayonnaise with dried apricots and almonds, created for Queen Elizabeth II in 1953.","wiki":"Coronation chicken"},
+      {"name":"Pimm's","aka":["Pimm's Cup"],"emoji":"🍹","tags":["drink"],"desc":"Gin-based spiced fruit cup mixed with lemonade over ice, cucumber, strawberries, orange and fresh mint, a British summer icon.","wiki":"Pimm's"},
+      {"name":"British Cider","aka":["Scrumpy","Cider"],"emoji":"🍺","tags":["drink"],"desc":"Dry or medium-sweet fermented apple cider from Somerset and Herefordshire, poured crisp from pub taps across Britain.","wiki":"Cider in the United Kingdom"},
+      {"name":"Gin and Tonic","emoji":"🍸","tags":["drink"],"desc":"Botanical London dry gin poured over ice with crisp quinine tonic water and a wedge of lime, born in the British Empire.","wiki":"Gin and tonic"},
+      {"name":"Bread and Butter Pudding","emoji":"🍮","tags":["dessert"],"desc":"Buttered bread slices layered with raisins and baked in an egg and milk custard with nutmeg until golden on top.","wiki":"Bread and butter pudding"},
+      {"name":"Balti","emoji":"🍛","tags":["spicy"],"desc":"Curry of lamb, chicken or vegetables cooked fast over high heat and served in the thin steel bowl it's named after, from Birmingham.","wiki":"Balti (food)"},
+      {"name":"Chip Butty","aka":["Chip Sandwich","Chip Barm"],"emoji":"🍟","desc":"Hot chips stuffed into a buttered white roll or between slices of bread with ketchup or brown sauce, a northern English classic.","wiki":"Chip butty"}
     ] },
     { "name": "Scotland", "dishes": [
       {"name":"Haggis, Neeps and Tatties","desc":"Sheep's offal minced with oatmeal, onion and spices, cooked in a casing and served with mashed swede and potatoes.","wiki":"Haggis"},
@@ -190,7 +204,9 @@
       {"name":"Smoked Salmon (Irish)","emoji":"🐟","tags":["seafood"],"desc":"Atlantic salmon cured and cold-smoked over oak or beech, served with brown bread, lemon and capers.","wiki":"Smoked salmon"},
       {"name":"Apple Cake","emoji":"🍰","tags":["dessert","vegetarian"],"desc":"Moist cake of sliced cooking apples baked in buttery batter, often served warm with custard or cream."},
       {"name":"Guinness","aka":["Irish Stout"],"emoji":"🍺","tags":["drink","vegetarian"],"desc":"Dark dry stout with a creamy head, brewed at St. James's Gate in Dublin since 1759.","wiki":"Guinness"},
-      {"name":"Irish Whiskey","aka":["Irish Whisky"],"emoji":"🥃","tags":["drink","vegetarian"],"desc":"Smooth, often triple-distilled whiskey of malted and unmalted barley, aged in casks for at least three years.","wiki":"Irish whiskey"}
+      {"name":"Irish Whiskey","aka":["Irish Whisky"],"emoji":"🥃","tags":["drink","vegetarian"],"desc":"Smooth, often triple-distilled whiskey of malted and unmalted barley, aged in casks for at least three years.","wiki":"Irish whiskey"},
+      {"name":"Cashel Blue","emoji":"🧀","tags":["deli"],"desc":"Creamy, mildly tangy blue-veined cow-milk cheese handcrafted on a family farm in County Tipperary.","wiki":"Cashel Blue"},
+      {"name":"Gubbeen Cheese","emoji":"🧀","tags":["deli"],"desc":"Semi-soft washed-rind farmhouse cheese from West Cork with a rosy rind and buttery, mushroomy notes.","wiki":"Gubbeen Farmhouse Cheese"}
     ] }
   ] },
   { "name": "Dutch", "emoji": "🇳🇱", "countries": ["NL"], "regions": [
@@ -254,7 +270,9 @@
       {"name":"Garnaalkroketten","aka":["Shrimp Croquettes","Croquettes aux Crevettes"],"emoji":"🍤","tags":["seafood"],"desc":"Deep-fried croquettes of creamy béchamel and North Sea grey shrimp, served with lemon and fried parsley.","wiki":"Croquette"},
       {"name":"Tomate-Crevettes","aka":["Tomato with Grey Shrimp"],"emoji":"🍅","tags":["seafood"],"desc":"Hollowed raw tomato filled with North Sea grey shrimp in mayonnaise, a classic Belgian brasserie starter."},
       {"name":"Mitraillette","emoji":"🥪","tags":["bread","street"],"desc":"Half baguette stuffed with fried meat such as frikandel or burger, fries and sauce, sold at friteries.","wiki":"Mitraillette"},
-      {"name":"Bouneschlupp","emoji":"🍲","tags":["soup"],"desc":"Luxembourgish green bean soup with potatoes, onions, bacon and smoked sausage.","wiki":"Bouneschlupp"}
+      {"name":"Bouneschlupp","emoji":"🍲","tags":["soup"],"desc":"Luxembourgish green bean soup with potatoes, onions, bacon and smoked sausage.","wiki":"Bouneschlupp"},
+      {"name":"Herve Cheese","aka":["Fromage de Herve"],"emoji":"🧀","tags":["deli"],"desc":"Pungent washed-rind cow-milk cheese from the Land of Herve in Wallonia, traditionally eaten with dark bread and Liège syrup.","wiki":"Herve cheese"},
+      {"name":"Jambon d'Ardenne","emoji":"🥓","tags":["deli"],"desc":"Dry-cured, oak- and beech-smoked pork ham matured in the cool climate of the Belgian Ardennes.","wiki":"Jambon d'Ardenne"}
     ] }
   ] },
   { "name": "Swedish", "emoji": "🇸🇪", "countries": ["SE"], "regions": [
@@ -289,7 +307,8 @@
       {"name":"Ostkaka","emoji":"🍰","tags":["dessert","vegetarian"],"desc":"Småland curd cake made from milk curdled with rennet, baked and served warm with jam and cream.","wiki":"Ostkaka"},
       {"name":"Knäckebröd","emoji":"🍘","tags":["bread","vegetarian"],"desc":"Flat crisp rye crispbread eaten with butter and cheese at almost every Swedish meal.","wiki":"Crispbread"},
       {"name":"Chokladboll","aka":["Chocolate Ball"],"emoji":"🍫","tags":["dessert","vegetarian"],"desc":"No-bake balls of oats, butter, sugar, cocoa and coffee rolled in coconut, a fika staple.","wiki":"Chokladboll"},
-      {"name":"Wallenbergare","emoji":"🍖","desc":"Patty of finely ground veal with cream and egg yolks, breaded and served with mash, peas and lingonberries.","wiki":"Wallenbergare"}
+      {"name":"Wallenbergare","emoji":"🍖","desc":"Patty of finely ground veal with cream and egg yolks, breaded and served with mash, peas and lingonberries.","wiki":"Wallenbergare"},
+      {"name":"Suovas","emoji":"🥩","tags":["main"],"desc":"Sámi lightly salted and birch-smoked reindeer meat shaved thin and flash-fried, served in soft flatbread with lingonberries.","wiki":"Suovas"}
     ] }
   ] },
   { "name": "Norwegian", "emoji": "🇳🇴", "countries": ["NO"], "regions": [
@@ -317,7 +336,8 @@
       {"name":"Ribbe","emoji":"🍖","desc":"Roasted pork belly with crispy crackling, served at Christmas with sauerkraut, medisterkaker and gravy.","wiki":"Ribbe"},
       {"name":"Kvæfjordkake","aka":["World's Best Cake","Verdens Beste"],"emoji":"🍰","tags":["dessert","vegetarian"],"desc":"Sponge layered with meringue, almonds and vanilla custard cream, voted Norway's national cake.","wiki":"Kvæfjord cake"},
       {"name":"Akevitt","aka":["Aquavit","Akvavit"],"emoji":"🥃","tags":["drink","vegetarian"],"desc":"Caraway- or dill-flavoured spirit aged in oak casks, drunk at Christmas with pinnekjøtt and lutefisk.","wiki":"Akvavit"},
-      {"name":"Skolebrød","aka":["School Bread"],"emoji":"🥐","tags":["dessert","vegetarian"],"desc":"Sweet cardamom bun filled with vanilla custard and topped with icing and grated coconut.","wiki":"Skolebrød"}
+      {"name":"Skolebrød","aka":["School Bread"],"emoji":"🥐","tags":["dessert","vegetarian"],"desc":"Sweet cardamom bun filled with vanilla custard and topped with icing and grated coconut.","wiki":"Skolebrød"},
+      {"name":"Bidos","emoji":"🍲","tags":["soup"],"desc":"Traditional Sámi celebratory stew of tender reindeer meat simmered with potatoes, carrots and onions in a rich broth.","wiki":"Bidos"}
     ] }
   ] },
   { "name": "Danish", "emoji": "🇩🇰", "countries": ["DK"], "regions": [
@@ -345,7 +365,10 @@
       {"name":"Rugbrød","aka":["Danish Rye Bread"],"emoji":"🍞","tags":["bread","vegetarian"],"desc":"Dense, sour wholegrain rye bread, the everyday base for smørrebrød and packed lunches.","wiki":"Rugbrød"},
       {"name":"Flødeboller","aka":["Chocolate Marshmallow Treats"],"emoji":"🍫","tags":["dessert","vegetarian"],"desc":"Chocolate-coated sweet egg-white foam on a wafer or marzipan base.","wiki":"Chocolate-coated marshmallow treats"},
       {"name":"Brændende Kærlighed","emoji":"🥔","desc":"Mashed potatoes topped with fried bacon and onions; the name means 'burning love'.","wiki":"Brændende kærlighed"},
-      {"name":"Vaniljekranse","aka":["Vanilla Rings"],"emoji":"🍪","tags":["dessert","vegetarian"],"desc":"Piped vanilla-butter ring biscuits with chopped almonds, baked for Christmas.","wiki":"Butter cookie"}
+      {"name":"Vaniljekranse","aka":["Vanilla Rings"],"emoji":"🍪","tags":["dessert","vegetarian"],"desc":"Piped vanilla-butter ring biscuits with chopped almonds, baked for Christmas.","wiki":"Butter cookie"},
+      {"name":"Snaps (Akvavit)","aka":["Aquavit","Akvavit"],"emoji":"🥃","tags":["drink"],"desc":"Clear spirit distilled from grain or potatoes and flavoured with caraway or dill, served ice-cold with smørrebrød.","wiki":"Akvavit"},
+      {"name":"Hyldeblomstsaft","aka":["Elderflower Cordial"],"emoji":"🥤","tags":["drink"],"desc":"Fragrant summer cordial steeped from fresh elderflower blossoms, lemon and sugar, diluted with cold or sparkling water."},
+      {"name":"Skerpikjøt","emoji":"🍖","tags":["deli"],"desc":"Faroese wind-dried and fermented mutton aged for months in breezy wooden sheds, sliced thin over dark rye bread.","wiki":"Skerpikjøt"}
     ] }
   ] },
   { "name": "Finnish", "emoji": "🇫🇮", "countries": ["FI"], "regions": [
@@ -431,7 +454,10 @@
       {"name":"Faworki","aka":["Chrusciki","Angel Wings"],"tags":["dessert","vegetarian"],"desc":"Thin crisp ribbons of fried dough twisted into bows and dusted with powdered sugar, eaten during Carnival.","wiki":"Angel wings"},
       {"name":"Kabanosy","emoji":"🌭","tags":["deli"],"desc":"Long, thin dry-smoked pork sausages seasoned with pepper and caraway, snapped and eaten as a snack.","wiki":"Kabanos"},
       {"name":"Kremówka","aka":["Papal Cream Cake","Napoleon Cake"],"emoji":"🍰","tags":["dessert","vegetarian"],"desc":"Two sheets of puff pastry with thick vanilla cream, famous as Pope John Paul II's favourite cake.","wiki":"Kremówka"},
-      {"name":"Zupa Ogórkowa","aka":["Pickle Soup"],"emoji":"🍲","tags":["soup"],"desc":"Sour soup of grated dill pickles, potatoes and carrots in meat stock, finished with sour cream."}
+      {"name":"Zupa Ogórkowa","aka":["Pickle Soup"],"emoji":"🍲","tags":["soup"],"desc":"Sour soup of grated dill pickles, potatoes and carrots in meat stock, finished with sour cream."},
+      {"name":"Kompot","emoji":"🥤","tags":["drink"],"desc":"Sweet homemade drink of seasonal berries, apples or dried fruit simmered with sugar and served chilled or warm.","wiki":"Kompot"},
+      {"name":"Żubrówka","aka":["Bison Grass Vodka"],"emoji":"🥃","tags":["drink"],"desc":"Polish rye vodka infused with a blade of fragrant bison grass from the Białowieża Forest, often mixed with apple juice.","wiki":"Żubrówka"},
+      {"name":"Toruń Gingerbread (Pierniki Toruńskie)","emoji":"🍪","tags":["dessert"],"desc":"Honey-sweetened spiced gingerbread, often iced or filled with plum jam, baked in Toruń since the Middle Ages.","wiki":"Toruń gingerbread"}
     ] }
   ] },
   { "name": "Czech", "emoji": "🇨🇿", "countries": ["CZ"], "regions": [
@@ -563,7 +589,10 @@
       {"name":"Chushki Burek","emoji":"🫑","tags":["vegetarian"],"desc":"Roasted peppers stuffed with sirene cheese and egg, coated in batter or breadcrumbs and fried."},
       {"name":"Mekitsa","tags":["bread","vegetarian","street"],"desc":"Deep-fried yogurt-dough breakfast pastries served with powdered sugar, jam, honey or sirene cheese.","wiki":"Mekitsa"},
       {"name":"Lukanka","desc":"Flat, dry-cured sausage of pork and beef with cumin and black pepper, sliced thinly.","wiki":"Lukanka"},
-      {"name":"Shkembe Chorba","emoji":"🍲","tags":["soup","spicy"],"desc":"Tripe soup with milk, garlic, vinegar and chilli flakes, the classic Bulgarian hangover cure.","wiki":"Shkembe chorba"}
+      {"name":"Shkembe Chorba","emoji":"🍲","tags":["soup","spicy"],"desc":"Tripe soup with milk, garlic, vinegar and chilli flakes, the classic Bulgarian hangover cure.","wiki":"Shkembe chorba"},
+      {"name":"Garash Cake","emoji":"🍰","tags":["dessert"],"desc":"Rich flourless Bulgarian chocolate torte of five thin walnut meringue layers filled with dark chocolate ganache.","wiki":"Garash cake"},
+      {"name":"Tikvenik","aka":["Pumpkin Banitsa"],"emoji":"🥧","tags":["dessert"],"desc":"Flaky coiled phyllo pastry filled with grated pumpkin, walnuts, sugar and cinnamon, dusted with icing sugar for Christmas Eve."},
+      {"name":"Kozunak","emoji":"🍞","tags":["dessert"],"desc":"Braided sweet yeast bread rich with eggs, butter, milk, lemon zest and raisins, baked across Bulgaria for Easter.","wiki":"Cozonac"}
     ] }
   ] },
   { "name": "Serbian", "emoji": "🇷🇸", "countries": ["RS","ME","MK","XK"], "regions": [
@@ -617,7 +646,9 @@
       {"name":"Prekmurska Gibanica","emoji":"🍰","tags":["dessert","vegetarian"],"desc":"Layered Slovenian cake with poppy seed, cottage cheese, walnut and apple fillings between pastry sheets.","wiki":"Prekmurska gibanica"},
       {"name":"Žlikrofi","emoji":"🥟","tags":["noodles","vegetarian"],"desc":"Small dumplings from Idrija filled with potato, onion and herbs, served with lamb sauce or butter.","wiki":"Idrijski žlikrofi"},
       {"name":"Buzara","emoji":"🦪","tags":["seafood"],"desc":"Mussels or scampi cooked in white wine, garlic, olive oil and breadcrumbs, a Dalmatian coastal dish.","wiki":"Buzara"},
-      {"name":"Fuži","emoji":"🍝","tags":["noodles"],"desc":"Istrian hand-rolled quill-shaped pasta, served with truffles or a rich chicken or game sauce.","wiki":"Fusi (pasta)"}
+      {"name":"Fuži","emoji":"🍝","tags":["noodles"],"desc":"Istrian hand-rolled quill-shaped pasta, served with truffles or a rich chicken or game sauce.","wiki":"Fusi (pasta)"},
+      {"name":"Pelinkovac","emoji":"🥃","tags":["drink"],"desc":"Bitter herbal liqueur macerated with wormwood and aromatic botanicals, sipped chilled with lemon as an aperitif or digestif.","wiki":"Pelinkovac"},
+      {"name":"Gemišt","emoji":"🥂","tags":["drink"],"desc":"Refreshing Croatian spritzer of crisp dry white wine topped with sparkling mineral water, a tavern and summer staple."}
     ] }
   ] },
   { "name": "Bosnian", "emoji": "🇧🇦", "countries": ["BA"], "regions": [
@@ -698,7 +729,8 @@
       {"name":"Kholodets","desc":"Meat jelly of slow-boiled pork or beef set in aspic, served cold with mustard or horseradish at holidays.","wiki":"Kholodets"},
       {"name":"Vodka","emoji":"🥃","tags":["drink"],"desc":"Clear distilled spirit of grain or potatoes, drunk chilled in shots alongside zakuski.","wiki":"Vodka"},
       {"name":"Kefir","emoji":"🥛","tags":["drink","vegetarian"],"desc":"Tangy fermented milk drink made with kefir grains, drunk at breakfast and before bed.","wiki":"Kefir"},
-      {"name":"Kulich","emoji":"🍞","tags":["bread","vegetarian"],"desc":"Tall Easter bread with raisins and candied peel under white icing, blessed at church.","wiki":"Kulich"}
+      {"name":"Kulich","emoji":"🍞","tags":["bread","vegetarian"],"desc":"Tall Easter bread with raisins and candied peel under white icing, blessed at church.","wiki":"Kulich"},
+      {"name":"Vatrushka","emoji":"🥯","tags":["dessert"],"desc":"Round yeast bun with a hollow filled with sweetened tvorog curd cheese, sometimes with raisins, eaten with tea.","wiki":"Vatrushka"}
     ] }
   ] },
   { "name": "Lithuanian", "emoji": "🇱🇹", "countries": ["LT"], "regions": [
@@ -718,7 +750,9 @@
       {"name":"Grybukai","emoji":"🍄","tags":["dessert","vegetarian"],"desc":"Mushroom-shaped honey-spice cookies with white icing caps and poppy-seed-dipped stems."},
       {"name":"Kūčiukai","emoji":"🍪","tags":["dessert","vegetarian"],"desc":"Small crunchy poppy-seed biscuits eaten soaked in poppy milk on Christmas Eve (Kūčios).","wiki":"Kūčiukai"},
       {"name":"Midus","emoji":"🍯","tags":["drink"],"desc":"Traditional mead fermented from honey, sometimes spiced with herbs, one of the oldest Lithuanian drinks.","wiki":"Midus"},
-      {"name":"Skruzdėlynas","tags":["dessert","vegetarian"],"desc":"Anthill cake of fried dough pieces piled into a mound and drizzled with honey and poppy seeds."}
+      {"name":"Skruzdėlynas","tags":["dessert","vegetarian"],"desc":"Anthill cake of fried dough pieces piled into a mound and drizzled with honey and poppy seeds."},
+      {"name":"Gira","emoji":"🍺","tags":["drink"],"desc":"Traditional Lithuanian lightly fermented dark rye-bread drink, malty and gently fizzy, served chilled in summer.","wiki":"Kvass"},
+      {"name":"Tinginys","aka":["Lazy Cake"],"emoji":"🍫","tags":["dessert"],"desc":"Beloved Lithuanian no-bake chocolate salami of crushed tea biscuits bound with butter, cocoa and sweetened condensed milk.","wiki":"Tinginys"}
     ] }
   ] },
   { "name": "Latvian", "emoji": "🇱🇻", "countries": ["LV"], "regions": [
@@ -738,7 +772,9 @@
       {"name":"Black Balsam","aka":["Rīgas Melnais Balzams"],"emoji":"🥃","tags":["drink"],"desc":"Bitter black herbal liqueur from Riga made with dozens of botanicals, drunk neat or in coffee.","wiki":"Riga Black Balsam"},
       {"name":"Aukstā Zupa","aka":["Cold Beet Soup"],"emoji":"🥣","tags":["soup","vegetarian"],"desc":"Cold summer beetroot soup with kefir, cucumber, dill and boiled egg.","wiki":"Cold beet soup"},
       {"name":"Debesmanna","emoji":"🍮","tags":["dessert","vegetarian"],"desc":"Whipped pink semolina pudding cooked with cranberry or lingonberry juice, served with cold milk."},
-      {"name":"Ķiploku Grauzdiņi","emoji":"🍞","tags":["snack","vegetarian"],"desc":"Fried strips of dark rye bread rubbed with garlic, the classic Latvian beer snack, often with cheese sauce."}
+      {"name":"Ķiploku Grauzdiņi","emoji":"🍞","tags":["snack","vegetarian"],"desc":"Fried strips of dark rye bread rubbed with garlic, the classic Latvian beer snack, often with cheese sauce."},
+      {"name":"Siļķe ar Biezpienu","emoji":"🐟","tags":["main"],"desc":"Salted Baltic herring paired with creamy cottage cheese, sour cream, fresh dill and warm boiled potatoes, a Latvian summer staple."},
+      {"name":"Kliņģeris","emoji":"🥨","tags":["dessert"],"desc":"Braided pretzel-shaped Latvian sweet yeast cake fragrant with cardamom, saffron and raisins, baked for name days and birthdays."}
     ] }
   ] },
   { "name": "Estonian", "emoji": "🇪🇪", "countries": ["EE"], "regions": [

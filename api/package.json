@@ -1,6 +1,7 @@
 {
-  "name": "foodio-api",
+  "name": "tasted-api",
   "version": "0.1.0",
+  "license": "AGPL-3.0-only",
   "private": true,
   "type": "module",
   "main": "index.js",
@@ -23,6 +24,7 @@
     "helmet": "^7.1.0",
     "jsonwebtoken": "^9.0.2",
     "nodemailer": "^10.2.1",
+    "qrcode": "^1.5.4",
     "sharp": "^0.34.5"
   }
 }

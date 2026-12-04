@@ -1,9 +1,9 @@
 <script setup>
 import { ref, computed, watch, onMounted } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { api } from '../api.js'
 import { me, markWelcomed } from '../session.js'
-import { TAG_PLURALS, loadPref, savePref, blankFilters, activeTags, filtersLabel, fold } from '../util.js'
+import { TAG_PLURALS, loadPref, savePref, blankFilters, activeTags, filtersLabel, fold, matchesCuisine } from '../util.js'
 import LevelCard from '../components/LevelCard.vue'
 import ProgressBar from '../components/ProgressBar.vue'
 import WorldMap from '../components/WorldMap.vue'
@@ -37,31 +37,50 @@ const query = ref('')
 const filters = ref(blankFilters())
 const filtersOpen = ref(false)
 const results = ref([])
+const more = ref(false)
 const didYouMean = ref([])
+const searchError = ref('')
 let searchTimer
+// Only the newest search shows its results, even when an older, slower one answers later.
+let searchSeq = 0
 watch([query, filters], () => {
   clearTimeout(searchTimer)
+  const seq = ++searchSeq
   searchTimer = setTimeout(async () => {
     const q = query.value.trim()
     const tags = activeTags(filters.value)
     if (q.length < 2 && !tags.length) {
       results.value = []
+      more.value = false
       didYouMean.value = []
       return
     }
-    const found = await api(`/search?q=${encodeURIComponent(q)}&tags=${tags.join(',')}`)
-    results.value = found.results
-    didYouMean.value = found.didYouMean
+    try {
+      const found = await api(`/search?q=${encodeURIComponent(q)}&tags=${tags.join(',')}`)
+      if (seq !== searchSeq) return
+      results.value = found.results
+      more.value = !!found.more
+      didYouMean.value = found.didYouMean
+      searchError.value = ''
+    } catch (e) {
+      if (seq === searchSeq) searchError.value = e.message
+    }
   }, 200)
 }, { deep: true })
 const searching = computed(() => query.value.trim().length >= 2 || activeTags(filters.value).length > 0)
 const cuisineMatches = computed(() => {
   const q = fold(query.value)
-  return q.length < 2 ? [] : cuisines.value.filter(c => fold(c.name).includes(q)).slice(0, 6)
+  return q.length < 2 ? [] : cuisines.value.filter(c => matchesCuisine(c, q)).slice(0, 6)
 })
 
 // Suggestions
 const MODES = { random: '🎲 Anything', close: '🏁 Almost done', new: '🌱 New cuisine', wishlist: '☆ Wishlist' }
+const NOTHING = {
+  random: 'Nothing left to suggest: you’ve tried everything that fits your diet. 🎉',
+  close: 'Start a few cuisines first; this suggests dishes from the ones you’re closest to finishing.',
+  new: 'You’ve started every cuisine already. 🌍',
+  wishlist: 'Your wishlist is empty. Tap ☆ on a dish to save it for later.',
+}
 const mode = ref(loadPref('suggestMode', 'random'))
 const suggestion = ref(undefined)
 async function suggest() {
@@ -71,11 +90,30 @@ async function suggest() {
 watch(mode, suggest)
 
 // Map
+// A country or a cuisine's dot (small islands, Hawaii) can be selected.
 const selectedCountry = ref(null)
+const selectedSpot = ref(null)
 const mapRef = ref(null)
 const countryCuisines = computed(() =>
-  selectedCountry.value ? cuisines.value.filter(c => c.countries.includes(selectedCountry.value)) : [])
-const toggleCountry = code => (selectedCountry.value = selectedCountry.value === code ? null : code)
+  selectedSpot.value ? cuisines.value.filter(c => c.id === selectedSpot.value)
+    : selectedCountry.value ? cuisines.value.filter(c => c.countries.includes(selectedCountry.value)) : [])
+const selectedName = computed(() =>
+  selectedSpot.value ? countryCuisines.value[0]?.name : mapRef.value?.countryName(selectedCountry.value))
+function clearMap() {
+  selectedCountry.value = null
+  selectedSpot.value = null
+}
+// First tap selects and shows the cuisines below the map; tapping it again opens the cuisine.
+const router = useRouter()
+function tapCountry(code) {
+  if (selectedCountry.value !== code) return ((selectedSpot.value = null), (selectedCountry.value = code))
+  const c = mapRef.value?.homeCuisine(code)
+  if (c) router.push(`/cuisine/${c.id}`)
+}
+function tapSpot(c) {
+  if (selectedSpot.value !== c.id) return ((selectedCountry.value = null), (selectedSpot.value = c.id))
+  router.push(`/cuisine/${c.id}`)
+}
 </script>
 
 <template>
@@ -85,52 +123,9 @@ const toggleCountry = code => (selectedCountry.value = selectedCountry.value ===
 
   <LevelCard v-if="stats" :stats="stats" compact />
 
-  <div class="two">
-    <section class="card">
-      <h3>What to try next?</h3>
-      <div class="chips">
-        <button v-for="(label, key) in MODES" :key="key" class="chip" :class="{ active: mode === key }" @click="mode = key">{{ label }}</button>
-      </div>
-      <div v-if="suggestion" class="list">
-        <DishRow :dish="suggestion" desc />
-      </div>
-      <p v-else-if="suggestion === null" class="empty">Nothing to suggest here.</p>
-      <button class="btn small" @click="suggest">Another one</button>
-    </section>
-
-    <section v-if="challenge" class="card">
-      <h3>🎯 {{ new Date(`${challenge.month}-15`).toLocaleDateString(undefined, { month: 'long' }) }} challenge</h3>
-      <p class="muted">Try {{ challenge.dishes.length }} {{ TAG_PLURALS[challenge.tag] || `${challenge.tag} dishes` }} from different parts of the world.</p>
-      <div class="list">
-        <DishRow v-for="d in challenge.dishes" :key="d.id" :dish="d" desc />
-      </div>
-      <p v-if="challenge.done" class="done">🎉 Challenge complete! +100 XP</p>
-    </section>
-  </div>
-
-  <WorldMap v-if="cuisines.length" ref="mapRef" :cuisines="cuisines" :selected="selectedCountry" class="home-map" @country="toggleCountry">
-    <div v-if="countryCuisines.length" class="country">
-      <div class="row between">
-        <strong>{{ mapRef?.countryName(selectedCountry) }}</strong>
-        <button class="link muted" @click="selectedCountry = null">✕</button>
-      </div>
-      <div v-for="c in countryCuisines" :key="c.id" class="stack country-cuisine">
-        <router-link :to="`/cuisine/${c.id}`" class="row between">
-          <span>{{ c.emoji }} <b>{{ c.name }}</b></span>
-          <span class="muted">{{ c.tried }}/{{ c.total }} →</span>
-        </router-link>
-        <div v-for="r in c.regions" :key="r.id" class="region">
-          <span class="muted">{{ r.name }}</span>
-          <ProgressBar :tried="r.tried" :total="r.total" />
-          <span class="muted">{{ r.tried }}/{{ r.total }}</span>
-        </div>
-      </div>
-    </div>
-  </WorldMap>
-
   <section class="card search">
     <h3>Search</h3>
-    <input v-model="query" type="search" placeholder="🔍 Search all dishes…" />
+    <input v-model="query" type="search" placeholder="🔍 Search dishes, cuisines or countries…" />
     <div class="chips">
       <button class="chip" :class="{ active: activeTags(filters).length }" :aria-expanded="filtersOpen" @click="filtersOpen = !filtersOpen">
         {{ filtersLabel(filters) || '🏷️ Filter by type, diet…' }} {{ filtersOpen ? '▴' : '▾' }}
@@ -149,13 +144,59 @@ const toggleCountry = code => (selectedCountry.value = selectedCountry.value ===
         <button v-for="name in didYouMean" :key="name" class="chip" @click="query = name">{{ name }}</button>
       </p>
       <DishRow v-for="d in results" :key="d.id" :dish="d" />
-      <p v-if="!results.length && !cuisineMatches.length && !didYouMean.length" class="empty">No dishes found.</p>
+      <p v-if="more" class="muted more">Showing the first {{ results.length }} dishes; type more to narrow it down.</p>
+      <p v-if="searchError" class="error">{{ searchError }}</p>
+      <p v-else-if="!results.length && !cuisineMatches.length && !didYouMean.length" class="empty">No dishes found.</p>
     </div>
   </section>
+
+  <div class="two">
+    <section class="card">
+      <h3>What to try next?</h3>
+      <div class="chips">
+        <button v-for="(label, key) in MODES" :key="key" class="chip" :class="{ active: mode === key }" @click="mode = key">{{ label }}</button>
+      </div>
+      <div v-if="suggestion" class="list">
+        <DishRow :dish="suggestion" desc wish />
+      </div>
+      <p v-else-if="suggestion === null" class="empty">{{ NOTHING[mode] }}</p>
+      <button v-if="suggestion" class="btn small" @click="suggest">Another one</button>
+    </section>
+
+    <section v-if="challenge?.dishes.length" class="card">
+      <h3>🎯 {{ new Date(`${challenge.month}-15`).toLocaleDateString(undefined, { month: 'long' }) }} challenge</h3>
+      <p class="muted">Try {{ challenge.dishes.length }} {{ TAG_PLURALS[challenge.tag] || `${challenge.tag} dishes` }} from different parts of the world.</p>
+      <div class="list">
+        <DishRow v-for="d in challenge.dishes" :key="d.id" :dish="d" desc />
+      </div>
+      <p v-if="challenge.done" class="done">🎉 Challenge complete! +100 XP</p>
+    </section>
+  </div>
+
+  <WorldMap v-if="cuisines.length" ref="mapRef" :cuisines="cuisines" :selected="selectedCountry" :selected-spot="selectedSpot" class="home-map" clickable @country="tapCountry" @spot="tapSpot">
+    <div v-if="countryCuisines.length" class="country">
+      <div class="row between">
+        <strong>{{ selectedName }}</strong>
+        <button class="link muted" @click="clearMap">✕</button>
+      </div>
+      <div v-for="c in countryCuisines" :key="c.id" class="stack country-cuisine">
+        <router-link :to="`/cuisine/${c.id}`" class="row between">
+          <span>{{ c.emoji }} <b>{{ c.name }}</b></span>
+          <span class="muted">{{ c.tried }}/{{ c.total }} →</span>
+        </router-link>
+        <div v-for="r in c.regions" :key="r.id" class="region">
+          <span class="muted">{{ r.name }}</span>
+          <ProgressBar :tried="r.tried" :total="r.total" />
+          <span class="muted">{{ r.tried }}/{{ r.total }}</span>
+        </div>
+      </div>
+    </div>
+  </WorldMap>
+
 </template>
 
 <style scoped>
-.search { margin: .75rem 0 1rem; display: flex; flex-direction: column; gap: .6rem; }
+.search { margin: .75rem 0 0; display: flex; flex-direction: column; gap: .6rem; }
 .search h3 { margin: 0; }
 .did-you-mean { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
 .filter-box { background: var(--bg); border-radius: .6rem; padding: .6rem; }
@@ -169,5 +210,6 @@ const toggleCountry = code => (selectedCountry.value = selectedCountry.value ===
 .country { border-top: 1px solid var(--border); padding-top: .8rem; display: flex; flex-direction: column; gap: .8rem; }
 .country-cuisine { gap: .35rem; }
 .region { display: grid; grid-template-columns: minmax(90px, 35%) 1fr auto; gap: .6rem; align-items: center; font-size: .85rem; }
+.more { margin: .4rem 0; font-size: .85rem; }
 .cuisine-hits { padding: .6rem 0 .3rem; border-bottom: 1px solid var(--border); }
 </style>

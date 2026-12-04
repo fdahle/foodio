@@ -114,7 +114,7 @@ export const isUrl = s => /^https?:\/\/\S+$/i.test(s || '')
 // Per-device UI preferences; storage can be unavailable (private mode), so never let it throw.
 export function loadPref(key, fallback) {
   try {
-    const v = localStorage.getItem(`foodio:${key}`)
+    const v = localStorage.getItem(`tasted:${key}`)
     return v == null ? fallback : JSON.parse(v)
   } catch {
     return fallback
@@ -122,7 +122,7 @@ export function loadPref(key, fallback) {
 }
 
 export function savePref(key, value) {
-  try { localStorage.setItem(`foodio:${key}`, JSON.stringify(value)) } catch { /* ignore */ }
+  try { localStorage.setItem(`tasted:${key}`, JSON.stringify(value)) } catch { /* ignore */ }
 }
 
 export async function resizeImage(file, max = 1600) {
@@ -144,4 +144,31 @@ export function confirmUntried(d, next = null) {
   return confirm(next === 'wishlist'
     ? `Move “${d.name}” back to your wishlist? ${lost} removed.`
     : `Unmark “${d.name}” as tried? ${lost} removed.`)
+}
+
+// Country names of a cuisine's countries, so "Italy" or "UK" find Italian or British. English names from the
+// browser plus the short or older names people type; XK (Kosovo) isn't an official code everywhere.
+const regionNames = (() => {
+  try { return new Intl.DisplayNames(['en'], { type: 'region' }) } catch { return null }
+})()
+const COUNTRY_ALIASES = {
+  GB: ['UK', 'Britain', 'Great Britain', 'England', 'Scotland', 'Wales'], US: ['USA', 'America'], NL: ['Holland'],
+  AE: ['UAE', 'Emirates'], CZ: ['Czech Republic'], KR: ['Korea'], CI: ['Ivory Coast'], CD: ['DR Congo', 'Zaire'],
+  MM: ['Burma'], SZ: ['Swaziland'], MK: ['Macedonia'], TL: ['East Timor'], XK: ['Kosovo'], CV: ['Cabo Verde'],
+  TR: ['Turkey'], PS: ['Palestine'], LA: ['Laos'], RU: ['Russia'], BQ: ['Bonaire'], CW: ['Curacao'],
+}
+const countryTerms = new Map()
+function termsOf(code) {
+  if (!countryTerms.has(code)) {
+    let name = null
+    try { name = regionNames?.of(code) } catch { /* unknown code */ }
+    countryTerms.set(code, [name, ...(COUNTRY_ALIASES[code] || [])].filter(n => n && n !== code).map(fold))
+  }
+  return countryTerms.get(code)
+}
+
+// Does a cuisine match a search (folded already)? Its name anywhere, or one of its countries by the start of a word.
+export function matchesCuisine(c, q) {
+  if (fold(c.name).includes(q)) return true
+  return (c.countries || []).some(code => termsOf(code).some(t => t.startsWith(q) || t.split(/[\s-]+/).some(w => w.startsWith(q))))
 }

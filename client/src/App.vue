@@ -18,7 +18,7 @@ const TABS = [
   { to: '/', label: 'Home', icon: 'home' },
   { to: '/cuisines', label: 'Cuisines', icon: 'cuisines' },
   { to: '/wishlist', label: 'Wishlist', icon: 'wishlist' },
-  { to: '/stats', label: 'Stats', icon: 'stats' },
+  { to: '/stats', label: 'Friends', icon: 'stats' },
   { to: '/profile', label: 'Profile', icon: 'profile' },
 ]
 // Something waiting: a friend request (Stats), or someone asking an admin for more invites (Users).
@@ -40,7 +40,7 @@ function onFeedbackSent() {
   <!-- Views can teleport a bar into #subbar to stick with the top bar (one sticky block, so no seam between them). -->
   <div class="sticky-top">
     <header v-if="withNav" class="topbar">
-      <router-link to="/" class="brand">🍽️ Foodio</router-link>
+      <router-link to="/" class="brand">🍽️ Tasted</router-link>
       <nav class="top-nav">
         <router-link v-for="t in [...TABS, ...EXTRA]" :key="t.to" :to="t.to" :class="{ current: section === t.to }"
           :data-text="t.label">{{ t.label }}<span v-if="alert(t.to)" class="dot" /></router-link>
@@ -54,7 +54,7 @@ function onFeedbackSent() {
       </nav>
     </header>
     <header v-else-if="!['/login', '/register'].includes(route.path)" class="topbar">
-      <span class="brand">🍽️ Foodio</span>
+      <router-link to="/welcome" class="brand">🍽️ Tasted</router-link>
     </header>
     <CatchUpBar v-if="withNav" />
     <div id="subbar"></div>

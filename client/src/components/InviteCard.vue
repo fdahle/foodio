@@ -35,7 +35,7 @@ async function run(fn) {
 
 const inviteLink = code => `${location.origin}/register?code=${code}`
 const inviteMessage = (code, name) =>
-  `${name ? `Hi ${name}! ` : ''}Join me on Foodio to keep track of the dishes you try around the world: ${inviteLink(code)}\n(The link works once and for 7 days.)`
+  `${name ? `Hi ${name}! ` : ''}Join me on Tasted to keep track of the dishes you try around the world: ${inviteLink(code)}\n(The link works once and for 7 days.)`
 
 const createInvite = () => run(async () => {
   const { code } = await api(base, { method: 'POST', body: { note: note.value } })
@@ -46,7 +46,8 @@ const createInvite = () => run(async () => {
 const withdraw = i => run(async () => {
   if (!confirm('Withdraw this invite? The link stops working.')) return
   await api(`${base}/${i.id}`, { method: 'DELETE' })
-  invites.value = invites.value.filter(x => x.id !== i.id)
+  // Reloaded rather than filtered: a withdrawn link no longer counts, so the quota changes too.
+  await load()
 })
 
 async function copy(text, what) {
@@ -63,7 +64,7 @@ async function copy(text, what) {
 <template>
   <section class="card block">
     <h3>Invite a friend</h3>
-    <p class="muted">Creates a link for one person. It works once and for 7 days, and you’re friends on Foodio straight away.</p>
+    <p class="muted">Creates a link for one person. It works once and for 7 days, and you’re friends on Tasted straight away.</p>
     <p v-if="quota && quota.limit !== null" class="quota">
       <b>{{ quota.used }} of {{ quota.limit }}</b> invites used
       <span class="muted">· a link you withdraw, or that expires unused, doesn’t count</span>

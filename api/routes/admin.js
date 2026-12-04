@@ -1,8 +1,11 @@
 import { Router } from 'express'
 import bcrypt from 'bcryptjs'
-import db from '../db.js'
+import { statSync, existsSync } from 'fs'
+import { join } from 'path'
+import db, { DATA_DIR } from '../db.js'
+import { checkMail, mailStatus } from '../mail.js'
 import { requireAdmin } from '../middleware/auth.js'
-import { createInvite, listInvites, inviteNote, inviteQuota, setInviteLimit, clearInviteAsk } from '../invites.js'
+import { createInvite, listInvites, inviteNote, setInviteLimit, clearInviteAsk, dropAnsweredAsks, DEFAULT_INVITES } from '../invites.js'
 import { temporaryPassword } from '../users.js'
 
 const router = Router()
@@ -13,13 +16,21 @@ const adminCount = () => db.prepare('SELECT COUNT(*) AS n FROM users WHERE is_ad
 
 // With their invites (used, limit, asked for more). Only whether they have an email, not the address.
 router.get('/users', (_req, res) => {
+  dropAnsweredAsks()
   res.json(db.prepare(`
     SELECT u.id, u.username, u.display_name, u.avatar_dish_id IS NOT NULL AS has_avatar, u.email IS NOT NULL AS has_email,
       u.is_admin, u.suspended_at, u.created_at, u.last_seen, u.must_change_password,
       (SELECT c.username FROM invites i JOIN users c ON c.id = i.created_by WHERE i.used_by = u.id) AS invited_by,
-      (SELECT COUNT(*) FROM user_dishes x WHERE x.user_id = u.id AND x.status = 'tried') AS tried
+      -- As on their profile: a dish listed under several cuisines counts once, hidden ones don't count.
+      (SELECT COUNT(DISTINCT COALESCE(d.same_group, 'id:' || d.id)) FROM user_dishes x JOIN dishes d ON d.id = x.dish_id
+        WHERE x.user_id = u.id AND x.status = 'tried' AND x.hidden = 0) AS tried,
+      -- As inviteQuota() in invites.js, for everyone in one query.
+      (SELECT COUNT(*) FROM invites i WHERE i.created_by = u.id AND (i.used_at IS NOT NULL OR i.expires_at > datetime('now'))) AS invites_used,
+      CASE WHEN u.is_admin OR u.invite_limit = -1 THEN NULL ELSE COALESCE(u.invite_limit, ${DEFAULT_INVITES}) END AS invites_limit,
+      EXISTS (SELECT 1 FROM user_settings s WHERE s.user_id = u.id AND s.key = 'moreInvites') AS invites_asked
     FROM users u ORDER BY u.is_admin DESC, u.username COLLATE NOCASE
-  `).all().map(u => ({ ...u, invites: inviteQuota(u.id) })))
+  `).all().map(({ invites_used, invites_limit, invites_asked, ...u }) =>
+    ({ ...u, invites: { used: invites_used, limit: invites_limit, asked: !!invites_asked } })))
 })
 
 // Rename, or make/unmake admin (never the last admin).
@@ -61,14 +72,17 @@ router.patch('/users/:id', (req, res) => {
 
 // A temporary password, shown once to the admin to pass on. After logging in with it the user can do nothing
 // but choose their own, which replaces it; all their sessions end now.
-router.post('/users/:id/reset-password', (req, res) => {
-  const id = toId(req.params.id)
-  if (!id || !db.prepare('SELECT 1 FROM users WHERE id = ?').get(id)) return res.status(404).json({ error: 'Not found' })
-  if (id === req.user.id) return res.status(400).json({ error: 'Change your own password in Settings' })
-  const password = temporaryPassword()
-  db.prepare('UPDATE users SET password_hash = ?, must_change_password = 1, token_version = token_version + 1 WHERE id = ?')
-    .run(bcrypt.hashSync(password, 12), id)
-  res.json({ password })
+router.post('/users/:id/reset-password', async (req, res, next) => {
+  try {
+    const id = toId(req.params.id)
+    if (!id || !db.prepare('SELECT 1 FROM users WHERE id = ?').get(id)) return res.status(404).json({ error: 'Not found' })
+    if (id === req.user.id) return res.status(400).json({ error: 'Change your own password in Settings' })
+    const password = temporaryPassword()
+    const hash = await bcrypt.hash(password, 12)
+    db.prepare('UPDATE users SET password_hash = ?, must_change_password = 1, token_version = token_version + 1 WHERE id = ?')
+      .run(hash, id)
+    res.json({ password })
+  } catch (err) { next(err) }
 })
 
 router.delete('/users/:id', (req, res) => {
@@ -108,13 +122,14 @@ router.get('/reports', (_req, res) => {
 })
 
 router.patch('/reports/:id', (req, res) => {
-  db.prepare("UPDATE reports SET status = 'done' WHERE id = ?").run(toId(req.params.id))
+  db.prepare('UPDATE reports SET status = ? WHERE id = ?').run(req.body?.status === 'open' ? 'open' : 'done', toId(req.params.id))
   res.json({ ok: true })
 })
 
-// Done (added) or dismissed.
+// Done (added) or dismissed; 'open' again to undo.
+const TRIAGE = ['done', 'dismissed', 'open']
 router.patch('/suggestions/:id', (req, res) => {
-  const status = ['done', 'dismissed'].includes(req.body?.status) ? req.body.status : null
+  const status = TRIAGE.includes(req.body?.status) ? req.body.status : null
   if (!status) return res.status(400).json({ error: 'Invalid status' })
   db.prepare('UPDATE suggestions SET status = ? WHERE id = ?').run(status, toId(req.params.id))
   res.json({ ok: true })
@@ -122,7 +137,8 @@ router.patch('/suggestions/:id', (req, res) => {
 
 router.get('/feedback', (_req, res) => {
   res.json(db.prepare(`
-    SELECT f.id, f.kind, f.note, f.created_at, f.dish_id, d.name AS dish, d.key AS dish_key, d.cuisine_id,
+    SELECT f.id, f.kind, f.note, f.created_at, f.dish_id, COALESCE(d.name, f.dish_name) AS dish, COALESCE(d.key, f.dish_key) AS dish_key,
+      d.id IS NULL AND f.dish_key IS NOT NULL AS dish_gone, d.cuisine_id,
       c.emoji AS cuisine_emoji, u.username
     FROM feedback f LEFT JOIN dishes d ON d.id = f.dish_id LEFT JOIN cuisines c ON c.id = d.cuisine_id
       LEFT JOIN users u ON u.id = f.user_id
@@ -130,12 +146,60 @@ router.get('/feedback', (_req, res) => {
   `).all())
 })
 
-// Done (fixed or answered) or dismissed.
+// Done (fixed or answered) or dismissed; 'open' again to undo.
 router.patch('/feedback/:id', (req, res) => {
-  const status = ['done', 'dismissed'].includes(req.body?.status) ? req.body.status : null
+  const status = TRIAGE.includes(req.body?.status) ? req.body.status : null
   if (!status) return res.status(400).json({ error: 'Invalid status' })
   db.prepare('UPDATE feedback SET status = ? WHERE id = ?').run(status, toId(req.params.id))
   res.json({ ok: true })
+})
+
+// The most recently handled dishes to add, feedback and reports (newest first), to look back or reopen one.
+router.get('/handled', (_req, res) => {
+  res.json({
+    suggestions: db.prepare(`
+      SELECT s.id, s.name, s.note, s.status, s.created_at, c.name AS cuisine, c.emoji AS cuisine_emoji, u.username
+      FROM suggestions s LEFT JOIN cuisines c ON c.id = s.cuisine_id LEFT JOIN users u ON u.id = s.user_id
+      WHERE s.status != 'open' ORDER BY s.id DESC LIMIT 30`).all(),
+    feedback: db.prepare(`
+      SELECT f.id, f.kind, f.note, f.status, f.created_at, COALESCE(d.name, f.dish_name) AS dish, COALESCE(d.key, f.dish_key) AS dish_key, u.username
+      FROM feedback f LEFT JOIN dishes d ON d.id = f.dish_id LEFT JOIN users u ON u.id = f.user_id
+      WHERE f.status != 'open' ORDER BY f.id DESC LIMIT 30`).all(),
+    reports: db.prepare(`
+      SELECT r.id, r.reason, r.status, r.created_at, t.username AS reported, f.username AS reporter
+      FROM reports r JOIN users t ON t.id = r.reported_id LEFT JOIN users f ON f.id = r.reporter_id
+      WHERE r.status != 'open' ORDER BY r.id DESC LIMIT 30`).all(),
+  })
+})
+
+// Health at a glance for the top of the Users tab: who's around, mail, privacy page settings, database size and
+// illustrations still to make. ?mail=1 checks the SMTP connection again.
+const PRIVACY_VARS = ['PRIVACY_NAME', 'PRIVACY_CONTACT', 'PRIVACY_SERVER_LOCATION', 'PRIVACY_MAIL_PROVIDER']
+router.get('/health', async (req, res) => {
+  if (req.query.mail) await checkMail()
+  const size = f => { try { return statSync(join(DATA_DIR, f)).size } catch { return 0 } }
+  let missingImages = 0
+  let missingWhite = 0
+  const seen = new Set()
+  for (const d of db.prepare('SELECT d.key, d.slug, d.same_group, c.slug AS cuisine FROM dishes d JOIN cuisines c ON c.id = d.cuisine_id').all()) {
+    const file = `${d.key || `${d.cuisine}/${d.slug}`}.webp`
+    if (existsSync(join(DATA_DIR, 'images', file))) {
+      if (!existsSync(join(DATA_DIR, 'images-white', file))) missingWhite++
+    } else if (!d.same_group || !seen.has(d.same_group)) {
+      missingImages++ // linked dishes share one drawing, so a group counts once
+    }
+    if (d.same_group) seen.add(d.same_group)
+  }
+  res.json({
+    activeWeek: db.prepare("SELECT COUNT(*) AS n FROM users WHERE last_seen > datetime('now', '-7 days') AND suspended_at IS NULL").get().n,
+    users: db.prepare('SELECT COUNT(*) AS n FROM users WHERE suspended_at IS NULL').get().n,
+    sharing: db.prepare("SELECT COUNT(*) AS n FROM user_settings WHERE key = 'shareStats'").get().n,
+    mail: { ...mailStatus },
+    privacyMissing: PRIVACY_VARS.filter(v => !process.env[v]),
+    dbBytes: size('tasted.db') + size('tasted.db-wal'),
+    missingImages,
+    missingWhite,
+  })
 })
 
 export default router

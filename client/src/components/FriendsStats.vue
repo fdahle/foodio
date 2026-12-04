@@ -5,9 +5,11 @@ import { me } from '../session.js'
 import DishRow from './DishRow.vue'
 import StarRating from './StarRating.vue'
 import Avatar from './Avatar.vue'
+import FriendLinkCard from './FriendLinkCard.vue'
+import FriendCompare from './FriendCompare.vue'
 
-// The Friends tab in Stats: you and your friends by name (api/friends.js). Friends are made by inviting someone
-// or by asking for an exact username, which the other has to accept.
+// The Friends tab in Stats: you and your friends by name (api/friends.js). Friends are made by inviting someone,
+// through someone's friend link, or by asking for an exact username, which the other has to accept.
 const list = ref(null)
 const stats = ref(null)
 const error = ref('')
@@ -65,13 +67,16 @@ const blockUser = u => {
 }
 const unblockUser = u => run(() => api(`/friends/${u.id}/block`, { method: 'DELETE' }))
 const reportUser = u => {
-  const reason = prompt(`Report ${shown(u)} to the person who runs Foodio? They’re blocked straight away.\n\nWhat’s wrong? (optional)`, '')
+  const reason = prompt(`Report ${shown(u)} to the person who runs Tasted? They’re blocked straight away.\n\nWhat’s wrong? (optional)`, '')
   if (reason === null) return
   run(async () => {
     await api(`/friends/${u.id}/report`, { method: 'POST', body: { reason } })
     note.value = `Reported, and ${shown(u)} is blocked. Thanks for letting us know.`
   })
 }
+
+// Tapping a friend in the ranking shows you next to them.
+const comparing = ref(null)
 
 // The display name if there is one, else the username.
 const shown = u => u.displayName || u.username
@@ -84,12 +89,14 @@ const byList = d => d.by.map(b => `${b.username} ${'★'.repeat(b.rating)}`).joi
 
   <section class="card block">
     <h3>Add a friend</h3>
-    <p class="muted">Ask by their exact username; you’re friends once they accept. People you invite are your friends straight away.</p>
+    <p class="muted">Ask by their exact username; you’re friends once they accept. People you invite are your friends straight away,
+      and so is anyone who opens your friend link.</p>
     <form class="row" @submit.prevent="ask">
       <input v-model="username" class="grow" maxlength="30" placeholder="Username" autocapitalize="none" autocomplete="off" spellcheck="false" />
       <button class="btn primary" :disabled="busy || !username.trim()">Ask</button>
     </form>
     <p v-if="note" class="ok">{{ note }}</p>
+    <FriendLinkCard />
 
     <template v-if="list?.incoming.length">
       <div v-for="u in list.incoming" :key="u.id" class="request row">
@@ -113,7 +120,9 @@ const byList = d => d.by.map(b => `${b.username} ${'★'.repeat(b.rating)}`).joi
     <section class="card block">
       <h3>You and your friends</h3>
       <ol class="ranking">
-        <li v-for="(r, i) in stats.ranking" :key="r.id" :class="{ you: r.you }">
+        <li v-for="(r, i) in stats.ranking" :key="r.id" :class="{ you: r.you, clickable: !r.you }"
+          :role="r.you ? undefined : 'button'" :tabindex="r.you ? undefined : 0" :title="r.you ? undefined : `You and ${shown(r)}`"
+          @click="!r.you && (comparing = r.id)" @keydown.enter.self="!r.you && (comparing = r.id)">
           <span class="place">{{ i + 1 }}</span>
           <Avatar :avatar="r.avatar" :name="shown(r)" />
           <span class="grow">
@@ -121,14 +130,15 @@ const byList = d => d.by.map(b => `${b.username} ${'★'.repeat(b.rating)}`).joi
             <span class="muted small-line">Level {{ r.level }} · {{ r.title }} · {{ r.cuisines }} cuisines</span>
           </span>
           <span class="tried"><b>{{ r.tried }}</b> <span class="muted">dishes</span></span>
-          <button v-if="!r.you" class="link muted more" :aria-label="`More for ${shown(r)}`" @click="toggleMenu(r.id)">⋯</button>
-          <div v-if="menu === r.id" class="menu">
+          <button v-if="!r.you" class="link muted more" :aria-label="`More for ${shown(r)}`" @click.stop="toggleMenu(r.id)">⋯</button>
+          <div v-if="menu === r.id" class="menu" @click.stop>
             <button class="link" :disabled="busy" @click="unfriend(r)">Remove friend</button>
             <button class="link" :disabled="busy" @click="blockUser(r)">Block</button>
             <button class="link danger-link" :disabled="busy" @click="reportUser(r)">Report</button>
           </div>
         </li>
       </ol>
+      <p v-if="stats.ranking.length > 1" class="muted hint">Tap a friend to see the dishes you’ve both tried and what they loved.</p>
       <p v-if="stats.ranking.length === 1" class="muted">
         No friends yet. Ask someone above, or invite a friend in Settings and you’re friends straight away.
       </p>
@@ -147,7 +157,7 @@ const byList = d => d.by.map(b => `${b.username} ${'★'.repeat(b.rating)}`).joi
         <h3>Loved by your friends</h3>
         <p class="muted note">Rated 4★ or more, and you haven’t tried them yet.</p>
         <div class="list scroll">
-          <DishRow v-for="d in stats.loved" :key="d.id" :dish="d" :mark="false">
+          <DishRow v-for="d in stats.loved" :key="d.id" :dish="d" :mark="false" wish>
             <span class="muted by">{{ byList(d) }}</span>
           </DishRow>
           <p v-if="!stats.loved.length" class="empty">Nothing yet.</p>
@@ -156,7 +166,7 @@ const byList = d => d.by.map(b => `${b.username} ${'★'.repeat(b.rating)}`).joi
       <section class="card block">
         <h3>Recently tried by friends</h3>
         <div class="list scroll">
-          <DishRow v-for="d in stats.recent" :key="`${d.username}-${d.id}`" :dish="d" :mark="false">
+          <DishRow v-for="d in stats.recent" :key="`${d.userId}-${d.id}`" :dish="d" :mark="false">
             <span class="who">
               <b>{{ d.username }}</b>
               <StarRating v-if="d.rating" :model-value="d.rating" readonly />
@@ -165,11 +175,15 @@ const byList = d => d.by.map(b => `${b.username} ${'★'.repeat(b.rating)}`).joi
           <p v-if="!stats.recent.length" class="empty">Nothing yet.</p>
         </div>
       </section>
+      <FriendCompare v-if="comparing" :friend-id="comparing" @close="comparing = null" />
     </div>
   </template>
 </template>
 
 <style scoped>
+.hint { margin: .3rem 0 0; font-size: .82rem; }
+.ranking li.clickable { cursor: pointer; }
+.ranking li.clickable:hover { background: var(--soft); }
 h3, p { margin: 0; }
 .block { margin-top: .75rem; display: flex; flex-direction: column; gap: .6rem; }
 .block:first-of-type { margin-top: 0; }

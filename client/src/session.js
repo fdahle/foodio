@@ -4,11 +4,13 @@ import { api } from './api.js'
 // Who is logged in: { id, username, isAdmin, mustChangePassword }, or null fields when nobody is.
 // welcomed: they've seen the welcome. catchUpUntil: end of their catch-up hour (ms), while ticked dishes get no date.
 // shareStats: they share their stats with the group (and so can see the group's). friendRequests: waiting for them.
-// adminAlerts: people waiting for an admin (asking for more invites).
+// adminAlerts: things waiting for an admin (invite requests, reports, feedback, dishes to add).
 const LOGGED_OUT = { id: null, username: '', isAdmin: false, mustChangePassword: false, welcomed: false, catchUpUntil: null, shareStats: false, friendRequests: 0, adminAlerts: 0 }
 export const me = reactive({ ...LOGGED_OUT })
 
+let lastLoaded = 0
 export async function loadMe() {
+  lastLoaded = Date.now()
   Object.assign(me, await api('/auth/me'))
   return me
 }
@@ -28,3 +30,10 @@ export async function setCatchUp(on) {
 // it changed, so it's looked up again on the next navigation.
 export const session = { checked: false }
 export const resetSession = () => { session.checked = false }
+
+// An installed app stays open for days: coming back to it looks up friend requests and admin alerts again
+// (at most once a minute), so their dots show up without a reload.
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible' || !me.id || !session.checked || Date.now() - lastLoaded < 60_000) return
+  loadMe().catch(() => {})
+})

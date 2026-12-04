@@ -32,7 +32,13 @@
       {"name":"Dal Tadka","aka":["Dal Fry","Tadka Dal"],"emoji":"🍲","tags":["vegetarian"],"desc":"Yellow lentils finished with sizzling ghee, cumin, garlic and dried chillies.","wiki":"Dal tadka"},
       {"name":"Gajar Halwa","aka":["Carrot Halwa"],"emoji":"🥕","tags":["dessert","vegetarian"],"desc":"Grated carrots slow-cooked in milk, ghee and sugar with cardamom, eaten in winter.","wiki":"Gajar ka halwa"},
       {"name":"Amritsari Kulcha","emoji":"🫓","tags":["bread","vegetarian"],"desc":"Crisp tandoor bread stuffed with spiced potato, served with chole and butter in Amritsar.","wiki":"Kulcha"},
-      {"name":"Kashmiri Kahwa","aka":["Kashmiri Green Tea"],"emoji":"🍵","tags":["drink","vegetarian"],"desc":"Green tea brewed with saffron, cardamom and cinnamon, served with slivered almonds.","wiki":"Kahwah"}
+      {"name":"Kashmiri Kahwa","aka":["Kashmiri Green Tea"],"emoji":"🍵","tags":["drink","vegetarian"],"desc":"Green tea brewed with saffron, cardamom and cinnamon, served with slivered almonds.","wiki":"Kahwah"},
+      {"name":"Chana Masala","emoji":"🍛","tags":["main","spicy"],"desc":"Chickpeas simmered in a tangy, spiced tomato-onion gravy with ginger, coriander, garam masala and dried mango powder.","wiki":"Chana masala"},
+      {"name":"Korma","emoji":"🍛","tags":["main"],"desc":"Mughlai braised meat or vegetables in a velvety, mildly spiced sauce of yoghurt, cream, cardamom and ground almonds or cashews.","wiki":"Korma"},
+      {"name":"Raita","emoji":"🥣","tags":["side"],"desc":"Cooling side dish of whisked yoghurt mixed with grated cucumber or boondi, roasted cumin and fresh herbs, served with biryani.","wiki":"Raita"},
+      {"name":"Ladoo","aka":["Laddu"],"emoji":"🟡","tags":["dessert"],"desc":"Sphere-shaped festive Indian sweets of toasted chickpea flour, semolina or coconut bound with ghee, sugar and cardamom.","wiki":"Laddu"},
+      {"name":"Barfi","aka":["Burfi"],"emoji":"🍬","tags":["dessert"],"desc":"Dense, diamond-cut fudge of slow-reduced milk solids, sugar and cardamom, often topped with pistachios or edible silver leaf.","wiki":"Barfi"},
+      {"name":"Nimbu Pani","aka":["Shikanji"],"emoji":"🍋","tags":["drink","street"],"desc":"Refreshing Indian spiced limeade chilled with sugar, black salt, roasted cumin and mint leaves, sold at summer street carts.","wiki":"Shikanji"}
     ] },
     { "name": "West India & Gujarat", "dishes": [
       {"name":"Dhokla","tags":["vegetarian","street"],"desc":"Steamed savoury cake of fermented chickpea flour batter, tempered with mustard seeds and curry leaves, from Gujarat.","wiki":"Dhokla"},
@@ -56,7 +62,9 @@
       {"name":"Modak","emoji":"🥟","tags":["dessert","vegetarian"],"desc":"Steamed rice-flour dumplings filled with coconut and jaggery, offered to Ganesha.","wiki":"Modak"},
       {"name":"Ghevar","emoji":"🍯","tags":["dessert","vegetarian"],"desc":"Rajasthani honeycomb disc of fried batter soaked in syrup, made for Teej and Raksha Bandhan.","wiki":"Ghevar"},
       {"name":"Sorpotel","emoji":"🍖","tags":["spicy"],"desc":"Goan pork and offal curry with vinegar and spices, best eaten days after cooking.","wiki":"Sorpotel"},
-      {"name":"Fafda Jalebi","emoji":"🥨","tags":["snack","vegetarian","street"],"desc":"Gujarati Sunday breakfast of crisp gram-flour strips with hot syrupy jalebi.","wiki":"Fafda"}
+      {"name":"Fafda Jalebi","emoji":"🥨","tags":["snack","vegetarian","street"],"desc":"Gujarati Sunday breakfast of crisp gram-flour strips with hot syrupy jalebi.","wiki":"Fafda"},
+      {"name":"Dhansak","emoji":"🍛","tags":["main","spicy"],"desc":"Parsi Sunday feast of mutton simmered with mixed lentils, pumpkin and warm spices, served alongside caramelised brown rice.","wiki":"Dhansak"},
+      {"name":"Salli Boti","emoji":"🍛","tags":["main","spicy"],"desc":"Sweet-and-sour Parsi braised lamb or mutton cooked with tomatoes, jaggery and vinegar, crowned with crisp matchstick potatoes."}
     ] },
     { "name": "South India", "dishes": [
       {"name":"Masala Dosa","emoji":"🥞","tags":["vegetarian"],"desc":"Thin crisp crêpe of fermented rice and lentil batter filled with spiced potato, served with sambar and chutney.","wiki":"Masala dosa"},
@@ -85,7 +93,8 @@
       {"name":"Kerala Beef Fry","aka":["Beef Ularthiyathu"],"emoji":"🥩","tags":["spicy"],"desc":"Beef slow-roasted with coconut slivers, black pepper and curry leaves."},
       {"name":"Sadya","aka":["Sadhya","Onam Sadhya"],"emoji":"🍌","tags":["vegetarian"],"desc":"Kerala vegetarian feast of many small dishes served on a banana leaf at Onam.","wiki":"Sadya"},
       {"name":"Kothu Parotta","emoji":"🫓","tags":["street"],"desc":"Shredded parotta chopped on a hot griddle with egg, meat and spices."},
-      {"name":"Irani Chai","emoji":"☕","tags":["drink","vegetarian"],"desc":"Hyderabadi milky tea simmered slowly, served with Osmania biscuits."}
+      {"name":"Irani Chai","emoji":"☕","tags":["drink","vegetarian"],"desc":"Hyderabadi milky tea simmered slowly, served with Osmania biscuits."},
+      {"name":"Papadum","aka":["Papad","Appalam"],"emoji":"🫓","tags":["snack"],"desc":"Paper-thin crisp wafer of seasoned black-gram lentil flour, roasted over flame or fried to accompany curries and thalis.","wiki":"Papadam"}
     ] },
     { "name": "East India & Bengal", "dishes": [
       {"name":"Machher Jhol","emoji":"🐟","tags":["seafood"],"desc":"Light Bengali fish curry with potatoes, turmeric, cumin and green chillies, eaten with rice.","wiki":"Machher jhol"},
@@ -105,7 +114,8 @@
       {"name":"Ras Malai","emoji":"🍮","tags":["dessert","vegetarian"],"desc":"Soft chhena dumplings soaked in thickened saffron and cardamom milk.","wiki":"Ras malai"},
       {"name":"Shukto","emoji":"🥗","tags":["side","vegetarian"],"desc":"Bengali bitter-sweet stew of bitter gourd and vegetables in milk, eaten at the start of a meal.","wiki":"Shukto"},
       {"name":"Aloo Posto","aka":["Potato Poppy Seed Curry"],"emoji":"🥔","tags":["side","vegetarian"],"desc":"Potatoes in a paste of poppy seeds and green chillies with mustard oil.","wiki":"Aloo posto"},
-      {"name":"Chhena Poda","emoji":"🍰","tags":["dessert","vegetarian"],"desc":"Odia baked dessert of fresh chhena cheese and sugar, caramelised on the outside.","wiki":"Chhena poda"}
+      {"name":"Chhena Poda","emoji":"🍰","tags":["dessert","vegetarian"],"desc":"Odia baked dessert of fresh chhena cheese and sugar, caramelised on the outside.","wiki":"Chhena poda"},
+      {"name":"Masor Tenga","emoji":"🐟","tags":["main"],"desc":"Light, tangy Assamese fish curry soured with tomatoes, elephant apple or lemon and tempered with fenugreek seeds.","wiki":"Assamese cuisine"}
     ] }
   ] },
   { "name": "Chinese", "emoji": "🇨🇳", "countries": ["CN","TW","HK","MO"], "regions": [
@@ -126,7 +136,10 @@
       {"name":"Saliva Chicken (Kou Shui Ji)","aka":["Mouthwatering Chicken"],"emoji":"🍗","tags":["spicy"],"desc":"Cold poached chicken drenched in chilli oil, Sichuan pepper, sesame and black vinegar."},
       {"name":"Dry-Fried Green Beans","aka":["Sichuan Green Beans"],"emoji":"🫛","tags":["side","spicy"],"desc":"Green beans wok-fried until blistered with minced pork, preserved vegetable and chillies."},
       {"name":"Red Oil Wontons","aka":["Sichuan Wontons"],"emoji":"🥟","tags":["snack","spicy"],"desc":"Chengdu pork wontons in chilli oil, black vinegar and sweet soy (hongyou chaoshou)."},
-      {"name":"Fuqi Feipian","aka":["Husband and Wife Lung Slices"],"emoji":"🥩","tags":["side","spicy"],"desc":"Cold slices of beef and tripe in chilli oil with Sichuan pepper and peanuts.","wiki":"Fuqi feipian"}
+      {"name":"Fuqi Feipian","aka":["Husband and Wife Lung Slices"],"emoji":"🥩","tags":["side","spicy"],"desc":"Cold slices of beef and tripe in chilli oil with Sichuan pepper and peanuts.","wiki":"Fuqi feipian"},
+      {"name":"Suancai Yu","aka":["Pickled Mustard Fish","Sauerkraut Fish"],"emoji":"🐟","tags":["main","spicy"],"desc":"Silky sliced white fish poached in a tangy, numbing broth with pickled mustard greens, chillies and Sichuan peppercorns."},
+      {"name":"Hunan Stir-Fried Pork (La Jiao Chao Rou)","aka":["Hunan Pork with Peppers","Chili Fried Pork"],"emoji":"🌶️","tags":["main","spicy"],"desc":"Thinly sliced pork belly wok-fried over high heat with blistered green chillies, garlic and fermented black beans, a Hunan classic."},
+      {"name":"Malatang","emoji":"🌶️","tags":["soup","spicy","street"],"desc":"Self-picked vegetables, tofu, meatballs, fish balls and noodles boiled in a numbing, fiery beef-tallow broth.","wiki":"Malatang"}
     ] },
     { "name": "Cantonese & Hong Kong", "dishes": [
       {"name":"Dim Sum","emoji":"🥟","desc":"Cantonese tradition of small steamed and fried bites served in bamboo baskets with tea at yum cha.","wiki":"Dim sum"},
@@ -152,7 +165,12 @@
       {"name":"Chicken Feet (Fung Zao)","aka":["Phoenix Claws"],"emoji":"🍗","tags":["snack"],"desc":"Fried then steamed chicken feet in black bean sauce, a dim sum classic."},
       {"name":"Tong Sui","emoji":"🍲","tags":["dessert","vegetarian"],"desc":"Cantonese sweet soups such as red bean, black sesame or ginger, served warm.","wiki":"Tong sui"},
       {"name":"Soy Sauce Chicken","aka":["Si Yau Gai"],"emoji":"🍗","desc":"Whole chicken poached in a master stock of soy, rock sugar and spices, hung in siu mei shops.","wiki":"Soy sauce chicken"},
-      {"name":"Yong Tau Foo","emoji":"🍢","tags":["seafood"],"desc":"Hakka tofu and vegetables stuffed with fish paste, served in broth or with sauce.","wiki":"Yong tau foo"}
+      {"name":"Yong Tau Foo","emoji":"🍢","tags":["seafood"],"desc":"Hakka tofu and vegetables stuffed with fish paste, served in broth or with sauce.","wiki":"Yong tau foo"},
+      {"name":"Char Siu Bao","aka":["BBQ Pork Bun"],"emoji":"🥟","tags":["snack"],"desc":"Fluffy steamed or glazed baked Cantonese buns stuffed with sweet-savoury barbecued char siu pork, a dim sum staple.","wiki":"Cha siu bao"},
+      {"name":"Mango Pomelo Sago","aka":["Yangzhi Ganlu"],"emoji":"🥭","tags":["dessert"],"desc":"Chilled Cantonese dessert soup of pureed ripe mango, coconut milk, chewy sago pearls and juicy pomelo sacs.","wiki":"Mango pomelo sago"},
+      {"name":"Egg Drop Soup (Dan Hua Tang)","emoji":"🥣","tags":["soup"],"desc":"Light chicken broth thickened with starch, with ribbons of beaten egg swirled in and scallions on top.","wiki":"Egg drop soup"},
+      {"name":"Nian Gao","aka":["Chinese New Year Cake"],"emoji":"🍮","tags":["dessert"],"desc":"Sticky steamed cake of glutinous rice flour and brown sugar for Lunar New Year, often sliced and pan-fried in egg.","wiki":"Nian gao"},
+      {"name":"Lap Cheong","aka":["Chinese Sausage","Lap Chong"],"emoji":"🌭","desc":"Sweet dried Cantonese pork sausage cured with sugar, soy sauce and rice wine, sliced into claypot rice and stir-fries.","wiki":"Chinese sausage"}
     ] },
     { "name": "Northern China", "dishes": [
       {"name":"Peking Duck","emoji":"🦆","desc":"Roast duck with lacquered crisp skin, carved at the table and wrapped in thin pancakes with scallions and hoisin.","wiki":"Peking duck"},
@@ -177,7 +195,10 @@
       {"name":"Di San Xian","aka":["Three Earthly Treasures"],"emoji":"🍆","tags":["side","vegetarian"],"desc":"Northeastern stir-fry of potato, aubergine and green pepper in a savoury garlic sauce.","wiki":"Di san xian"},
       {"name":"Youtiao and Doujiang","aka":["Chinese Cruller"],"emoji":"🥖","tags":["snack","vegetarian","street"],"desc":"Golden fried dough sticks dunked in warm soy milk, the classic Chinese breakfast.","wiki":"Youtiao"},
       {"name":"Baijiu","aka":["Chinese Liquor"],"emoji":"🥃","tags":["drink","vegetarian"],"desc":"Strong clear spirit distilled from sorghum, drunk in toasts at every banquet.","wiki":"Baijiu"},
-      {"name":"Century Egg","aka":["Thousand-Year Egg","Preserved Egg","Pidan"],"emoji":"🥚","tags":["snack","vegetarian"],"desc":"Duck egg preserved in clay and lime until the white turns to amber jelly, eaten with tofu or congee.","wiki":"Century egg"}
+      {"name":"Century Egg","aka":["Thousand-Year Egg","Preserved Egg","Pidan"],"emoji":"🥚","tags":["snack","vegetarian"],"desc":"Duck egg preserved in clay and lime until the white turns to amber jelly, eaten with tofu or congee.","wiki":"Century egg"},
+      {"name":"Tomato and Egg Stir-Fry","aka":["Xihongshi Chao Jidan"],"emoji":"🍳","tags":["main"],"desc":"Silky scrambled eggs wok-tossed with juicy, lightly sweetened tomatoes and scallions, China’s most beloved everyday home dish.","wiki":"Stir-fried tomato and scrambled eggs"},
+      {"name":"Guotie","aka":["Potstickers"],"emoji":"🥟","tags":["snack","street"],"desc":"Crescent-shaped wheat dumplings filled with pork and chives, pan-fried to a lacy golden crust on the bottom and steamed on top.","wiki":"Jiaozi"},
+      {"name":"Smashed Cucumber Salad (Pai Huanggua)","aka":["Chinese Cucumber Salad","Smashed Cucumbers"],"emoji":"🥒","tags":["side"],"desc":"Crisp cucumbers smashed with a cleaver and tossed in garlic, Chinkiang black vinegar, soy sauce, sesame oil and chilli oil."}
     ] },
     { "name": "East China", "dishes": [
       {"name":"Xiaolongbao","emoji":"🥟","tags":["noodles"],"desc":"Small steamed soup dumplings filled with pork and hot broth, a speciality of Shanghai and Jiangnan.","wiki":"Xiaolongbao"},
@@ -206,7 +227,8 @@
       {"name":"Rice Noodles (Guilin)","aka":["Guilin Mifen"],"emoji":"🍜","tags":["noodles","street"],"desc":"Round rice noodles topped with braised meats, pickles, peanuts and savoury brine, from Guilin in Guangxi."},
       {"name":"Yunnan Ham","emoji":"🍖","desc":"Dry-cured Xuanwei ham from Yunnan, steamed, stir-fried or baked into ham mooncakes.","wiki":"Xuanwei ham"},
       {"name":"Qiguo Ji","aka":["Steam Pot Chicken"],"emoji":"🍲","tags":["soup"],"desc":"Kunming chicken steamed in a clay pot with a central chimney, gathering a clear rich broth."},
-      {"name":"Pu'er Tea","aka":["Pu-erh Tea"],"emoji":"🍵","tags":["drink","vegetarian"],"desc":"Fermented tea from Yunnan pressed into cakes and aged for years.","wiki":"Pu'er tea"}
+      {"name":"Pu'er Tea","aka":["Pu-erh Tea"],"emoji":"🍵","tags":["drink","vegetarian"],"desc":"Fermented tea from Yunnan pressed into cakes and aged for years.","wiki":"Pu'er tea"},
+      {"name":"Luosifen","aka":["Liuzhou Snail Noodles"],"emoji":"🍜","tags":["noodles","spicy","street"],"desc":"Rice noodles from Guangxi in a pungent, fiery river-snail broth topped with pickled bamboo shoots, peanuts and fried tofu skin.","wiki":"Luosifen"}
     ] }
   ] },
   { "name": "Japanese", "emoji": "🇯🇵", "countries": ["JP"], "regions": [
@@ -266,7 +288,23 @@
       {"name":"Dango","emoji":"🍡","tags":["dessert","vegetarian"],"desc":"Skewered rice-flour dumplings with a sweet soy glaze or red bean paste.","wiki":"Dango"},
       {"name":"Nikuman","emoji":"🥟","tags":["snack","street"],"desc":"Steamed pork buns sold hot from convenience-store counters and street stalls.","wiki":"Nikuman"},
       {"name":"Shochu","emoji":"🥃","tags":["drink","vegetarian"],"desc":"Distilled spirit of sweet potato, barley or rice, drunk on the rocks or with hot water.","wiki":"Shōchū"},
-      {"name":"Castella","aka":["Kasutera"],"emoji":"🍰","tags":["dessert","vegetarian"],"desc":"Moist honey sponge cake from Nagasaki, introduced by Portuguese traders.","wiki":"Castella"}
+      {"name":"Castella","aka":["Kasutera"],"emoji":"🍰","tags":["dessert","vegetarian"],"desc":"Moist honey sponge cake from Nagasaki, introduced by Portuguese traders.","wiki":"Castella"},
+      {"name":"Teriyaki Chicken","emoji":"🍗","tags":["main"],"desc":"Pan-seared chicken thighs glazed in a glossy sweet-savoury reduction of soy sauce, mirin, sake and sugar.","wiki":"Teriyaki"},
+      {"name":"Tamago Sando","aka":["Japanese Egg Sandwich"],"emoji":"🥪","tags":["snack"],"desc":"Crustless pillowy milk-bread sandwich generously filled with creamy Kewpie-mayonnaise egg salad, a konbini staple."},
+      {"name":"Fruit Sando","emoji":"🍓","tags":["dessert"],"desc":"Soft Japanese milk bread layered with lightly sweetened whipped cream and whole strawberries or mango, cut to show a neat pattern."},
+      {"name":"Shio Ramen","emoji":"🍜","tags":["noodles"],"desc":"Clear, delicate sea-salt seasoned chicken or seafood ramen broth with thin noodles, chashu pork and bamboo shoots.","wiki":"Ramen"},
+      {"name":"Hiyashi Chuka","emoji":"🍜","tags":["noodles"],"desc":"Chilled summer ramen noodles arranged with strips of ham, omelette, cucumber and tomato in a tangy soy-vinegar or sesame dressing.","wiki":"Hiyashi chūka"},
+      {"name":"Zaru Soba","emoji":"🍜","tags":["noodles"],"desc":"Chilled buckwheat noodles served on a bamboo tray with shredded nori, wasabi and a cold dashi-soy dipping sauce.","wiki":"Soba"},
+      {"name":"Warabimochi","emoji":"🍡","tags":["dessert"],"desc":"Translucent, melt-in-the-mouth bracken-starch jelly cubes dusted in toasted soybean flour (kinako) and drizzled with black-sugar syrup.","wiki":"Warabimochi"},
+      {"name":"Japanese Soufflé Pancake","emoji":"🥞","tags":["dessert"],"desc":"Tall, jiggly café pancakes lightened with whipped meringue and cooked slowly under a lid until cloud-soft."},
+      {"name":"Umeshu","aka":["Plum Wine"],"emoji":"🍸","tags":["drink"],"desc":"Sweet-tart Japanese liqueur steeped from unripe ume plums, rock sugar and liquor, served on the rocks or with soda.","wiki":"Umeshu"},
+      {"name":"Japanese Highball","emoji":"🥃","tags":["drink"],"desc":"Crisp, highly carbonated cocktail of Japanese whisky and ice-cold soda water with a twist of lemon, an izakaya staple."},
+      {"name":"Napolitan","aka":["Spaghetti Napolitan"],"emoji":"🍝","tags":["noodles"],"desc":"Spaghetti stir-fried with ketchup, onion, green pepper and sausage, a retro café dish born in post-war Yokohama.","wiki":"Napolitan"},
+      {"name":"Menchi Katsu","emoji":"🍘","desc":"Breaded, deep-fried patty of minced beef and pork with onion, served with shredded cabbage and tonkatsu sauce."},
+      {"name":"Gyukatsu","aka":["Beef Katsu"],"emoji":"🥩","desc":"Panko-crusted beef cutlet fried for seconds so it stays rare, then seared to taste on a small hot stone at the table."},
+      {"name":"Tonjiru","aka":["Butajiru","Pork Miso Soup"],"emoji":"🥣","tags":["soup"],"desc":"Miso soup of thin pork slices, daikon, carrot, burdock and konjac, a hearty winter version of everyday miso soup.","wiki":"Tonjiru"},
+      {"name":"Yōkan","emoji":"🍫","tags":["dessert"],"desc":"Firm jellied block of sweet red bean paste set with agar, sliced thin and served with green tea.","wiki":"Yōkan"},
+      {"name":"Senbei","aka":["Rice Crackers"],"emoji":"🍘","desc":"Crisp rice crackers grilled over charcoal and brushed with soy sauce, sometimes wrapped in a strip of nori.","wiki":"Senbei"}
     ] },
     { "name": "Regional Specialities", "dishes": [
       {"name":"Hiroshima Okonomiyaki","emoji":"🥞","tags":["noodles","street"],"desc":"Hiroshima-style pancake layering thin batter, cabbage, pork and fried noodles, cooked on a griddle.","wiki":"Okonomiyaki"},
@@ -291,7 +329,10 @@
       {"name":"Gyutan","emoji":"🥩","desc":"Sendai thick-sliced beef tongue grilled over charcoal, served with barley rice and oxtail soup.","wiki":"Gyutan"},
       {"name":"Miso Katsu","emoji":"🍖","desc":"Nagoya pork cutlet drenched in a thick red hatcho miso sauce.","wiki":"Miso katsu"},
       {"name":"Rafute","emoji":"🍖","desc":"Okinawan pork belly braised in awamori, soy and brown sugar.","wiki":"Rafute"},
-      {"name":"Soup Curry","emoji":"🍛","tags":["spicy"],"desc":"Sapporo's thin spicy curry broth with a chicken leg and large roasted vegetables.","wiki":"Soup curry"}
+      {"name":"Soup Curry","emoji":"🍛","tags":["spicy"],"desc":"Sapporo's thin spicy curry broth with a chicken leg and large roasted vegetables.","wiki":"Soup curry"},
+      {"name":"Motsunabe","emoji":"🍲","tags":["soup"],"desc":"Fukuoka hot pot of tender beef or pork offal simmered with cabbage, garlic chives, tofu and chilli in soy or miso broth.","wiki":"Motsunabe"},
+      {"name":"Chankonabe","emoji":"🍲","tags":["soup"],"desc":"Hearty sumo-wrestler hot pot brimming with chicken meatballs, fish, tofu and vegetables in rich dashi broth.","wiki":"Chankonabe"},
+      {"name":"Taco Rice","aka":["Takoraisu"],"emoji":"🌮","desc":"Rice topped with taco-seasoned ground beef, lettuce, cheese, tomato and salsa, born in Okinawa near the US bases.","wiki":"Taco rice"}
     ] }
   ] },
   { "name": "Korean", "emoji": "🇰🇷", "countries": ["KR","KP"], "regions": [
@@ -344,7 +385,15 @@
       {"name":"Songpyeon","emoji":"🍡","tags":["dessert","vegetarian"],"desc":"Half-moon rice cakes filled with sesame and honey, steamed on pine needles for Chuseok.","wiki":"Songpyeon"},
       {"name":"Sikhye","aka":["Sikhae"],"emoji":"🥤","tags":["drink","vegetarian"],"desc":"Sweet chilled drink of rice fermented with barley malt, served after meals.","wiki":"Sikhye"},
       {"name":"Miyeokguk","emoji":"🍲","tags":["soup"],"desc":"Seaweed soup with beef, eaten on birthdays and by new mothers.","wiki":"Miyeok-guk"},
-      {"name":"Gyeran-jjim","emoji":"🥚","tags":["side","seafood"],"desc":"Fluffy steamed egg custard bubbling in a stone pot.","wiki":"Gyeran-jjim"}
+      {"name":"Gyeran-jjim","emoji":"🥚","tags":["side","seafood"],"desc":"Fluffy steamed egg custard bubbling in a stone pot.","wiki":"Gyeran-jjim"},
+      {"name":"Yukgaejang","emoji":"🍲","tags":["soup","spicy"],"desc":"Fiery red Korean beef soup loaded with shredded brisket, scallions, fernbrake, bean sprouts and glass noodles.","wiki":"Yukgaejang"},
+      {"name":"Dakgangjeong","emoji":"🍗","tags":["snack","spicy","street"],"desc":"Bite-sized boneless Korean fried chicken double-fried extra crisp and coated in a sticky sweet-spicy garlic glaze with peanuts.","wiki":"Dak-gangjeong"},
+      {"name":"Gyeranppang","aka":["Egg Bread"],"emoji":"🥚","tags":["snack","street"],"desc":"Warm oblong Korean winter street cake with a whole baked egg nestled inside sweet-savoury pancake batter.","wiki":"Gyeran-ppang"},
+      {"name":"Kimchijeon","aka":["Kimchi Pancake"],"emoji":"🥞","tags":["snack","spicy"],"desc":"Crisp savoury pan-fried pancake studded with tangy aged napa-cabbage kimchi and scallions, dipped in soy-vinegar sauce.","wiki":"Kimchi-buchimgae"},
+      {"name":"Kongguksu","emoji":"🍜","tags":["noodles"],"desc":"Chilled wheat noodles served in a creamy, nutty cold broth of ground white soybeans topped with cucumber strips, eaten in summer.","wiki":"Kong-guksu"},
+      {"name":"Sujeonggwa","emoji":"🥤","tags":["drink"],"desc":"Chilled traditional Korean punch brewed from cinnamon, ginger and brown sugar, garnished with dried persimmon and pine nuts.","wiki":"Sujeonggwa"},
+      {"name":"Banana Milk","aka":["Banana Uyu"],"emoji":"🥛","tags":["drink"],"desc":"Sweet banana-flavoured milk sold in iconic chubby jar-shaped bottles at convenience stores and bathhouses across South Korea.","wiki":"Banana Flavored Milk"},
+      {"name":"Galbitang","aka":["Short Rib Soup"],"emoji":"🍲","tags":["soup"],"desc":"Clear, beefy soup of short ribs simmered with radish, glass noodles and egg ribbons, served with rice.","wiki":"Galbi-tang"}
     ] }
   ] },
   { "name": "Thai", "emoji": "🇹🇭", "countries": ["TH"], "regions": [
@@ -373,7 +422,13 @@
       {"name":"Khao Kha Moo","emoji":"🍖","desc":"Pork leg braised in five-spice soy, served over rice with pickled greens and egg.","wiki":"Khao kha mu"},
       {"name":"Pad Pak Boong","aka":["Morning Glory Stir Fry"],"emoji":"🥬","tags":["side","seafood","spicy"],"desc":"Morning glory stir-fried with garlic, chilli and oyster sauce in seconds."},
       {"name":"Yam Woon Sen","emoji":"🥗","tags":["side","spicy"],"desc":"Glass noodle salad with minced pork, shrimp, lime and chilli.","wiki":"Yam wun sen"},
-      {"name":"Tub Tim Grob","aka":["Red Rubies"],"emoji":"🍧","tags":["dessert","vegetarian"],"desc":"Water chestnut \"rubies\" in coconut milk over crushed ice.","wiki":"Thapthim krop"}
+      {"name":"Tub Tim Grob","aka":["Red Rubies"],"emoji":"🍧","tags":["dessert","vegetarian"],"desc":"Water chestnut \"rubies\" in coconut milk over crushed ice.","wiki":"Thapthim krop"},
+      {"name":"Pad Kee Mao","aka":["Drunken Noodles"],"emoji":"🍜","tags":["noodles","spicy","street"],"desc":"Wide rice noodles wok-seared over high heat with Thai chillies, garlic, holy basil, peppercorns and soy-oyster sauce.","wiki":"Drunken noodles"},
+      {"name":"Moo Krob","aka":["Crispy Pork Belly"],"emoji":"🥓","tags":["main","street"],"desc":"Shatteringly crisp-skinned Thai roasted and fried pork belly, sliced and eaten with rice, dark sweet soy or stir-fried with kale."},
+      {"name":"Yellow Curry","aka":["Gaeng Karee"],"emoji":"🍛","tags":["main","spicy"],"desc":"Mild, aromatic golden Thai curry simmered with turmeric, curry powder, coconut milk, chicken and tender potatoes.","wiki":"Yellow curry"},
+      {"name":"Hor Mok","emoji":"🐟","tags":["main","spicy"],"desc":"Silky steamed Thai curry custard of fish, red curry paste, coconut cream and kaffir lime leaves cooked in banana-leaf cups.","wiki":"Amok trey"},
+      {"name":"Gaeng Som","aka":["Kaeng Som","Thai Sour Curry"],"emoji":"🍲","tags":["soup","spicy"],"desc":"Fiery, sour tamarind curry soup of shrimp or fish with green papaya or vegetables, made without coconut milk.","wiki":"Kaeng som"},
+      {"name":"Thai Banana Roti (Roti Gluay)","aka":["Roti Kluay","Banana Pancake"],"emoji":"🍌","tags":["dessert","street"],"desc":"Thin dough fried on a griddle around sliced banana and egg, folded and drizzled with condensed milk and sugar."}
     ] },
     { "name": "Northern & Isan", "dishes": [
             {"name":"Som Tam","aka":["Som Tum"],"emoji":"🥗","tags":["spicy","street"],"desc":"Pounded green papaya salad with chillies, lime, fish sauce, tomatoes and peanuts, originally from Isan.","wiki":"Green papaya salad"},
@@ -430,7 +485,8 @@
       {"name":"Bánh Tráng Nướng","aka":["Vietnamese Pizza"],"emoji":"🍕","tags":["snack","street"],"desc":"Đà Lạt rice paper grilled over charcoal with egg, scallions and toppings, folded like a pizza."},
       {"name":"Nước Mía","emoji":"🥤","tags":["drink","vegetarian"],"desc":"Fresh sugarcane juice pressed on the street, often with kumquat."},
       {"name":"Chả Lụa","aka":["Gio Lua"],"emoji":"🥩","tags":["deli"],"desc":"Smooth pork sausage wrapped in banana leaves and boiled, sliced into bánh mì.","wiki":"Giò lụa"},
-      {"name":"Bánh Canh","emoji":"🍜","tags":["noodles"],"desc":"Thick tapioca noodles in a rich broth with crab, pork or fish cakes.","wiki":"Bánh canh"}
+      {"name":"Bánh Canh","emoji":"🍜","tags":["noodles"],"desc":"Thick tapioca noodles in a rich broth with crab, pork or fish cakes.","wiki":"Bánh canh"},
+      {"name":"Thịt Kho Trứng","aka":["Caramelized Pork and Eggs"],"emoji":"🍖","desc":"Pork belly and boiled eggs braised in coconut water and caramelised fish sauce, a Tết staple of southern Vietnam.","wiki":"Thịt kho"}
     ] }
   ] }
 ]

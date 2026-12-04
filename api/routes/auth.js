@@ -2,7 +2,7 @@ import { Router } from 'express'
 import bcrypt from 'bcryptjs'
 import db from '../db.js'
 import { requireLogin, setAuthCookie, clearAuthCookie } from '../middleware/auth.js'
-import { findInvite } from '../invites.js'
+import { findInvite, dropAnsweredAsks } from '../invites.js'
 import { applyDiet } from '../diet.js'
 import { catchUpUntil } from '../catchup.js'
 import { sharesStats } from '../group.js'
@@ -14,7 +14,7 @@ const router = Router()
 const USERNAME = /^[a-zA-Z0-9_.-]{3,30}$/
 const usernameError = name => (USERNAME.test(name) ? '' : 'Username: 3–30 letters, digits, dots, dashes or underscores')
 // bcrypt ignores everything after 72 bytes, so longer passwords are refused rather than silently cut.
-const passwordError = pw => (typeof pw !== 'string' || pw.length < 12 ? 'Password must be at least 12 characters'
+const passwordError = pw => (typeof pw !== 'string' || pw.length < 8 ? 'Password must be at least 8 characters'
   : Buffer.byteLength(pw) > 72 ? 'Password can be at most 72 characters' : '')
 const byName = name => db.prepare('SELECT * FROM users WHERE username = ? COLLATE NOCASE').get(name)
 // Logging in works with the username or a confirmed email.
@@ -23,8 +23,9 @@ const byLogin = s => byName(s) ?? db.prepare('SELECT * FROM users WHERE email = 
 // Compared against when the username doesn't exist, so a wrong name takes as long as a wrong password.
 const DUMMY_HASH = bcrypt.hashSync('not-a-real-password', 12)
 
-function createUser(username, password, { isAdmin = false } = {}) {
-  const hash = bcrypt.hashSync(password, 12)
+// Takes the bcrypt hash, made beforehand with the async bcrypt.hash: hashing blocks for a while and shouldn't
+// happen inside a transaction.
+function createUser(username, hash, { isAdmin = false } = {}) {
   const { lastInsertRowid } = db.prepare(`
     INSERT INTO users (username, password_hash, is_admin, created_at) VALUES (?, ?, ?, datetime('now'))
   `).run(username, hash, isAdmin ? 1 : 0)
@@ -34,23 +35,29 @@ function createUser(username, password, { isAdmin = false } = {}) {
 // privacy: who runs this app, for the privacy page (PRIVACY_* in .env).
 router.get('/config', (_req, res) => {
   const user = db.prepare('SELECT id FROM users LIMIT 1').get()
-  const { PRIVACY_NAME, PRIVACY_CONTACT, PRIVACY_SERVER_LOCATION, PRIVACY_MAIL_PROVIDER } = process.env
+  const { PRIVACY_NAME, PRIVACY_CONTACT, PRIVACY_SERVER_LOCATION, PRIVACY_MAIL_PROVIDER, PRIVACY_PROXY } = process.env
   res.json({
     setupRequired: !user,
     privacy: { name: PRIVACY_NAME || null, contact: PRIVACY_CONTACT || null, serverLocation: PRIVACY_SERVER_LOCATION || null,
-      mailProvider: PRIVACY_MAIL_PROVIDER || null },
+      mailProvider: PRIVACY_MAIL_PROVIDER || null, proxy: PRIVACY_PROXY || null },
   })
 })
 
 // First start: the first account is the admin.
-router.post('/setup', (req, res) => {
-  if (db.prepare('SELECT id FROM users LIMIT 1').get()) return res.status(409).json({ error: 'Already set up' })
-  const username = String(req.body.username || '').trim()
-  const err = usernameError(username) || passwordError(req.body.password)
-  if (err) return res.status(400).json({ error: err })
-  const user = createUser(username, req.body.password, { isAdmin: true })
-  setAuthCookie(res, user)
-  res.json({ ok: true })
+router.post('/setup', async (req, res, next) => {
+  try {
+    const setUp = () => !!db.prepare('SELECT id FROM users LIMIT 1').get()
+    if (setUp()) return res.status(409).json({ error: 'Already set up' })
+    const username = String(req.body.username || '').trim()
+    const err = usernameError(username) || passwordError(req.body.password)
+    if (err) return res.status(400).json({ error: err })
+    const hash = await bcrypt.hash(req.body.password, 12)
+    // Checked again: someone else may have finished setting up while this one was hashing.
+    if (setUp()) return res.status(409).json({ error: 'Already set up' })
+    const user = createUser(username, hash, { isAdmin: true })
+    setAuthCookie(res, user)
+    res.json({ ok: true })
+  } catch (err) { next(err) }
 })
 
 router.post('/login', async (req, res, next) => {
@@ -62,7 +69,7 @@ router.post('/login', async (req, res, next) => {
     const user = byLogin(username.trim())
     const valid = await bcrypt.compare(password, user?.password_hash ?? DUMMY_HASH)
     if (!user || !valid) return res.status(401).json({ error: 'Wrong username or password' })
-    if (user.suspended_at) return res.status(403).json({ error: 'This account is suspended. Ask the person who runs Foodio (see Privacy).' })
+    if (user.suspended_at) return res.status(403).json({ error: 'This account is suspended. Ask the person who runs Tasted (see Privacy).' })
     setAuthCookie(res, user)
     res.json({ ok: true, mustChangePassword: !!user.must_change_password })
   } catch (err) { next(err) }
@@ -73,7 +80,7 @@ router.get('/invite/:code', (req, res) => {
   res.json({ valid: !!findInvite(req.params.code) })
 })
 
-router.post('/register', (req, res) => {
+router.post('/register', async (req, res, next) => {
   const invite = findInvite(req.body.code)
   if (!invite) return res.status(400).json({ error: 'This invite link is not valid (anymore). Ask for a new one.' })
   const username = String(req.body.username || '').trim()
@@ -82,11 +89,17 @@ router.post('/register', (req, res) => {
   const err = usernameError(username) || passwordError(req.body.password) || (email && emailError(email))
   if (err) return res.status(400).json({ error: err })
   if (byName(username)) return res.status(409).json({ error: 'That username is taken' })
+  let hash
+  try {
+    hash = await bcrypt.hash(req.body.password, 12)
+  } catch (e) { return next(e) }
+  // Again: someone may have taken the name while this one was hashing.
+  if (byName(username)) return res.status(409).json({ error: 'That username is taken' })
 
   db.exec('BEGIN')
   let user
   try {
-    user = createUser(username, req.body.password)
+    user = createUser(username, hash)
     // Only one registration per invite, even if two arrive at the same time.
     const used = db.prepare("UPDATE invites SET used_by = ?, used_at = datetime('now') WHERE id = ? AND used_at IS NULL").run(user.id, invite.id)
     if (!used.changes) throw new Error('invite used')
@@ -110,19 +123,33 @@ router.post('/forgot', (req, res) => {
   res.json({ ok: true })
 })
 
-router.get('/reset/:token', (req, res) => res.json({ valid: !!findToken(req.params.token, 'reset') }))
+router.get('/reset/:token', (req, res) => {
+  const t = findToken(req.params.token, 'reset')
+  res.json({ valid: !!t && !db.prepare('SELECT suspended_at FROM users WHERE id = ?').get(t.user_id)?.suspended_at })
+})
 
 // Sets the new password, ends all other sessions and logs this device in.
-router.post('/reset', (req, res) => {
-  const t = findToken(req.body?.token, 'reset')
-  if (!t) return res.status(400).json({ error: 'This link is not valid (anymore). Ask for a new one on the login page.' })
-  const err = passwordError(req.body.password)
-  if (err) return res.status(400).json({ error: err })
-  db.prepare('UPDATE users SET password_hash = ?, must_change_password = 0, token_version = token_version + 1 WHERE id = ?')
-    .run(bcrypt.hashSync(req.body.password, 12), t.user_id)
-  dropTokens(t.user_id, 'reset')
-  setAuthCookie(res, db.prepare('SELECT * FROM users WHERE id = ?').get(t.user_id))
-  res.json({ ok: true })
+// Not for a suspended account (the link may have been sent before the suspension).
+router.post('/reset', async (req, res, next) => {
+  try {
+    const invalid = () => res.status(400).json({ error: 'This link is not valid (anymore). Ask for a new one on the login page.' })
+    const valid = token => {
+      const t = findToken(token, 'reset')
+      return t && !db.prepare('SELECT suspended_at FROM users WHERE id = ?').get(t.user_id)?.suspended_at ? t : null
+    }
+    if (!valid(req.body?.token)) return invalid()
+    const err = passwordError(req.body.password)
+    if (err) return res.status(400).json({ error: err })
+    const hash = await bcrypt.hash(req.body.password, 12)
+    // Looked up again after hashing: the link works once, also when it's sent twice at the same time.
+    const t = valid(req.body.token)
+    if (!t) return invalid()
+    dropTokens(t.user_id, 'reset')
+    db.prepare('UPDATE users SET password_hash = ?, must_change_password = 0, token_version = token_version + 1 WHERE id = ?')
+      .run(hash, t.user_id)
+    setAuthCookie(res, db.prepare('SELECT * FROM users WHERE id = ?').get(t.user_id))
+    res.json({ ok: true })
+  } catch (err) { next(err) }
 })
 
 // The link from the confirmation email; works without being logged in (e.g. opened on another device).
@@ -140,10 +167,15 @@ router.post('/logout', (_req, res) => {
 router.get('/me', requireLogin, (req, res) => {
   const { id, username, isAdmin, mustChangePassword } = req.user
   const welcomed = !!db.prepare("SELECT 1 FROM user_settings WHERE user_id = ? AND key = 'welcomed'").get(id)
-  // adminAlerts: things waiting for an admin (requests for more invites, reports), for the dot on the Users tab.
+  // adminAlerts: things waiting for an admin (requests for more invites, reports, feedback, dishes to add), for
+  // the dot on the Users tab.
+  if (isAdmin) dropAnsweredAsks()
   const adminAlerts = isAdmin
-    ? db.prepare("SELECT COUNT(*) AS n FROM user_settings WHERE key = 'moreInvites'").get().n
-      + db.prepare("SELECT COUNT(*) AS n FROM reports WHERE status = 'open'").get().n
+    ? db.prepare(`SELECT
+        (SELECT COUNT(*) FROM user_settings WHERE key = 'moreInvites')
+        + (SELECT COUNT(*) FROM reports WHERE status = 'open')
+        + (SELECT COUNT(*) FROM feedback WHERE status = 'open')
+        + (SELECT COUNT(*) FROM suggestions WHERE status = 'open') AS n`).get().n
     : 0
   res.json({ loggedIn: true, id, username, isAdmin, mustChangePassword, welcomed, catchUpUntil: catchUpUntil(id), shareStats: sharesStats(id),
     friendRequests: incomingCount(id), adminAlerts })

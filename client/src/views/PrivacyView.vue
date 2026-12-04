@@ -14,16 +14,16 @@ const or = (v, placeholder) => v || placeholder
 <template>
   <article class="card privacy">
     <h1>Privacy</h1>
-    <p class="muted">Last updated 27 October 2026</p>
+    <p class="muted">Last updated 4 December 2026</p>
 
     <p>
-      Foodio is a small, non-commercial app for friends to keep track of the dishes they try. There are no ads, no
+      Tasted is a small, non-commercial app for friends to keep track of the dishes they try. There are no ads, no
       tracking and no analytics, and nothing is sold or shared with anyone for their purposes.
     </p>
 
     <h2>Who is responsible</h2>
     <p>
-      <b :class="{ placeholder: !p.name }">{{ or(p.name, '[Name of the person running Foodio]') }}</b>,
+      <b :class="{ placeholder: !p.name }">{{ or(p.name, '[Name of the person running Tasted]') }}</b>,
       reachable at <b :class="{ placeholder: !p.contact }">{{ or(p.contact, '[contact email]') }}</b>.
       Ask there about your data, or to have something corrected or deleted.
     </p>
@@ -37,15 +37,16 @@ const or = (v, placeholder) => v || placeholder
       <li><b>Display name and picture (optional):</b> what your friends see. The picture is one of the app’s dish
         illustrations, never a photo.</li>
       <li><b>Your food diary:</b> dishes you tried or want to try, dates, ratings, notes, places and hidden dishes,
-        your monthly challenges and app settings.</li>
+        your monthly challenges, the badges you’ve earned and app settings.</li>
       <li><b>Diet and allergies (optional):</b> these can say something about your health or beliefs, so they’re
         only stored because you choose them, and only used to hide dishes for you. Nobody else sees them, not even in
         the group stats. Clearing them in Settings deletes them.</li>
-      <li><b>Friends:</b> who you’re friends with, and open friend requests.</li>
+      <li><b>Friends:</b> who you’re friends with, open friend requests, and your friend link if you make one.</li>
       <li><b>Blocks and reports:</b> who you blocked, and reports you send about someone (with the reason you
-        give), so the person running Foodio can act on them. If you’re suspended, the date is stored; your data stays
+        give), so the person running Tasted can act on them. If you’re suspended, the date is stored; your data stays
         until the suspension is lifted or the account deleted.</li>
-      <li><b>Dish suggestions</b> you send, so they can be added to the app.</li>
+      <li><b>Dish suggestions and feedback</b> you send (a problem with a dish, an idea, a bug), with your username,
+        so they can be acted on.</li>
     </ul>
     <p>
       The legal basis is providing the app you signed up for (GDPR Art. 6(1)(b)); for diet and allergies it’s your
@@ -60,33 +61,40 @@ const or = (v, placeholder) => v || placeholder
         least 3 people behind them.</li>
       <li><b>A share link</b>, if you make one, shows your map, stats and badges to whoever has it, until you turn it
         off.</li>
-      <li><b>The person running Foodio</b> manages the server and can technically access the database. In the app
+      <li><b>Your friend link</b>, if you make one, lets anyone on Tasted who opens it (or scans its QR code) become
+        your friend, until you make a new one or turn it off.</li>
+      <li><b>The person running Tasted</b> manages the server and can technically access the database. In the app
         they only see usernames, display names, whether someone has an email (not the address), how many dishes
-        they tried, when they joined and were last active, who invited whom, invites, and reports.</li>
+        they tried, when they joined and were last active, who invited whom, invites, reports, and the suggestions and
+        feedback you send.</li>
     </ul>
 
     <h2>Where it’s kept</h2>
     <p>
       On a server in <b :class="{ placeholder: !p.serverLocation }">{{ or(p.serverLocation, '[country of the server]') }}</b>.
       Emails are sent through <b :class="{ placeholder: !p.mailProvider }">{{ or(p.mailProvider, '[email provider]') }}</b>.
+      <template v-if="p.proxy">All connections to Tasted go through <b>{{ p.proxy }}</b>,
+        to protect the server from attacks. It handles the encrypted connection, so it processes your requests and IP
+        address on Tasted’s behalf.</template>
       The app uses one cookie, to keep you logged in; your IP address is kept briefly in memory to limit login
       attempts.
     </p>
 
     <h2>How long</h2>
     <p>
-      Until you delete your account (Settings → Delete account), which removes everything above for good. Password
-      reset links expire after 1 hour, email confirmation links after 24 hours.
+      Until you delete your account (Settings → Delete account), which removes everything above for good; it’s also
+      gone from the server’s backups within 30 days. Password reset links expire after 1 hour, email confirmation
+      links after 24 hours.
     </p>
 
     <h2>Your rights</h2>
     <p>
-      You can download all your data (Settings → Export backup), correct it in the app, and delete your account
+      You can download all your data (Settings → Export backup: everything above except your password), correct it in the app, and delete your account
       yourself. For anything else, such as questions or objections, use the contact above. You can also complain to
       your national data protection authority.
     </p>
 
-    <router-link to="/" class="muted">← Back to Foodio</router-link>
+    <router-link to="/" class="muted">← Back to Tasted</router-link>
   </article>
 </template>
 

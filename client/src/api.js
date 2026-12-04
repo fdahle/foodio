@@ -8,9 +8,9 @@ export class ApiError extends Error {
 async function parse(res, path) {
   const data = await res.json().catch(() => ({}))
   if (!res.ok) {
-    if (res.status === 401 && !path.startsWith('/auth/')) window.dispatchEvent(new Event('foodio:unauthorized'))
+    if (res.status === 401 && !path.startsWith('/auth/')) window.dispatchEvent(new Event('tasted:unauthorized'))
     // Logged in with a temporary password (after a reset): choose your own first.
-    if (data.code === 'must_change_password') window.dispatchEvent(new Event('foodio:must-change-password'))
+    if (data.code === 'must_change_password') window.dispatchEvent(new Event('tasted:must-change-password'))
     throw new ApiError(res.status, data.error || (res.status === 429 ? 'Too many attempts, try again in a few minutes' : 'Request failed'))
   }
   return data

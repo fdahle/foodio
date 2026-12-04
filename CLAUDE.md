@@ -1,11 +1,11 @@
-# Foodio
+# Tasted
 
 Express + SQLite API (`api/`) and Vue client (`client/`). Running, users and illustrations are in the README;
 this file is about editing the dish catalogue, which is most of the work.
 
 ## The catalogue lives in `api/seed/`, not the database
 
-`data/foodio.db` is generated from the seed on every API start (`seed()` in `api/seed.js`, idempotent).
+`data/tasted.db` is generated from the seed on every API start (`seed()` in `api/seed.js`, idempotent).
 Never edit dishes in the database directly; change the seed and reseed:
 
 ```sh
@@ -35,6 +35,11 @@ cd api && node --no-warnings --input-type=module -e "const {seed}=await import('
   and they share one illustration). Link only when one picture fits all of them: a shared Wikipedia article
   often just means a dish family (all empanadas, ceviches, biryanis), which stay unlinked. Links only work
   across cuisines. A group's id is its first member's key, so that dish pointing to itself is expected.
+  Linking is a strong claim: ticking one ticks them all, and they count as one dish in stats.
+- `related-dishes.json`: families of similar but different dishes across cuisines (all empanadas, tamales,
+  cabbage rolls, blood sausages), shown as "Similar dishes" in the dish sheet. Nothing is shared or synced.
+  One family per dish; listing one member of an identical group brings its twins along. A shared Wikipedia
+  article is the usual hint. Keep families tight (variants of one idea, not "all dumplings of the world").
 - Diet tags are computed and never written by hand; the `tags` in the dish lines only matter for the
   extras `spicy` and `street` (and as a fallback type).
 - Every new dish needs an entry in `types.json` and `contains.json`; append new keys at the end of those files.
@@ -65,7 +70,7 @@ cd api && node --no-warnings --input-type=module -e "const {seed}=await import('
 Dishes aren't added in the app: the *Add a dish* / *Suggest a dish* button puts them on a list (the
 `suggestions` table, shown under *Dishes to add* in the Users tab), and they're added to the seed here with
 all their details. Read the open ones with
-`sqlite3 data/foodio.db "select s.id, s.name, c.slug, s.note from suggestions s left join cuisines c on c.id = s.cuisine_id where s.status = 'open'"`,
+`sqlite3 data/tasted.db "select s.id, s.name, c.slug, s.note from suggestions s left join cuisines c on c.id = s.cuisine_id where s.status = 'open'"`,
 and once a dish is in the seed, mark it `update suggestions set status = 'done' where id = …`
 (`dismissed` for ones not added: duplicates, near-duplicates, not a dish).
 
@@ -74,12 +79,12 @@ and once a dish is in the seed, mark it `update suggestions set status = 'done' 
 *Report a problem* on a dish and the *Feedback* button in the top bar fill the `feedback` table (shown under
 *Feedback* in the Users tab). Dish reports (`picture description cuisine duplicate other`) are fixed in the seed
 by the dish's key; `idea bug other` without a dish are about the app. Read the open ones with
-`sqlite3 data/foodio.db "select f.id, f.kind, d.key, f.note from feedback f left join dishes d on d.id = f.dish_id where f.status = 'open'"`,
+`sqlite3 data/tasted.db "select f.id, f.kind, d.key, f.note from feedback f left join dishes d on d.id = f.dish_id where f.status = 'open'"`,
 and mark them `update feedback set status = 'done' where id = …` (or `dismissed`).
 
 ## Checking changes
 
 After a seed change: reseed, then check that the dish count is what you expect, that new keys didn't
 collide, and that diet tags look right
-(`sqlite3 data/foodio.db "select key, tags, contains from dishes where key like 'cuisine/%'"`).
+(`sqlite3 data/tasted.db "select key, tags, contains from dishes where key like 'cuisine/%'"`).
 There's no git history here, so back up `api/seed/` before large edits.

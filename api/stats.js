@@ -166,7 +166,7 @@ function badgeCounts(uid) {
 
   return {
     notes: n("TRIM(COALESCE(u.note, '')) != ''"),
-    places: n("TRIM(COALESCE(u.place, '')) != ''"),
+    places: n("TRIM(COALESCE(u.place, '')) != '' AND u.status = 'tried'"),
     fiveStars: n('u.rating = 5 AND u.hidden = 0'),
     oneStars: n('u.rating = 1 AND u.hidden = 0'),
     ratingsUsed: db.prepare('SELECT COUNT(DISTINCT rating) AS n FROM user_dishes WHERE user_id = ? AND rating IS NOT NULL AND hidden = 0').get(uid).n,
@@ -245,20 +245,36 @@ const INGREDIENT_BADGES = [
   ['chocolate', '🍫', 'chocolate', ['Cocoa Curious', 'Chocoholic', 'Chocolate Factory']],
 ]
 
+// The highest level reached of each badge ({ id: tier }, user_settings 'badges'). Badges are kept once earned:
+// "So Close" stays after finishing the cuisine, "Commitment Issues" after trying the wishlist, and unticking a
+// dish never takes one away.
+function earnedTiers(uid) {
+  try {
+    return JSON.parse(db.prepare("SELECT value FROM user_settings WHERE user_id = ? AND key = 'badges'").get(uid)?.value || '{}')
+  } catch {
+    return {}
+  }
+}
+export const badgeMemory = earnedTiers // for the data export
+
 // A badge has one or more levels; it shows the name of the highest level reached and works towards the next.
 // Secret badges stay a mystery until their first level is earned.
 export function computeBadges(s, uid, c = badgeCounts(uid)) {
   const out = []
   let group = 'Milestones'
+  const kept = earnedTiers(uid)
+  let changed = false
   const badge = (id, emoji, value, levels, desc, { secret = false } = {}) => {
-    const tier = levels.filter(([t]) => value >= t).length
+    const now = levels.filter(([t]) => value >= t).length
+    const tier = Math.min(Math.max(now, kept[id] || 0), levels.length)
+    if (tier > (kept[id] || 0)) { kept[id] = tier; changed = true }
     const [target, name] = levels[Math.min(tier, levels.length - 1)]
     const shown = levels[Math.max(tier - 1, 0)][1]
     if (secret && !tier) {
       out.push({ id, group: 'Secrets', emoji: '❓', name: 'Secret', desc: 'Keep eating to find out', progress: 0, target: 1, tier, tiers: levels.length, earned: false, secret })
       return
     }
-    out.push({ id, group: secret ? 'Secrets' : group, emoji, name: shown, desc: desc(target), progress: Math.min(value, target), target, tier, tiers: levels.length, earned: tier > 0 })
+    out.push({ id, group: secret ? 'Secrets' : group, emoji, name: shown, desc: desc(target), progress: tier === levels.length ? target : Math.min(value, target), target, tier, tiers: levels.length, earned: tier > 0 })
   }
   const plural = (t, word, words = `${word}s`) => `${t} ${t === 1 ? word : words}`
 
@@ -346,5 +362,11 @@ export function computeBadges(s, uid, c = badgeCounts(uid)) {
   badge('short-name', '🤏', c.shortestName <= 4 ? 1 : 0, [[1, 'Short & Sweet']], () => 'Try a dish with a name of 4 letters or fewer', { secret: true })
   badge('deja-vu', '👯', c.mostShared, [[3, 'Déjà Vu']], () => 'Try a dish that 3+ cuisines claim as theirs', { secret: true })
   badge('dont-panic', '🐬', s.tried, [[42, 'Don’t Panic']], () => 'Try 42 dishes', { secret: true })
+  if (changed) {
+    db.prepare(`
+      INSERT INTO user_settings (user_id, key, value) VALUES (?, 'badges', ?)
+      ON CONFLICT(user_id, key) DO UPDATE SET value = excluded.value
+    `).run(uid, JSON.stringify(kept))
+  }
   return out
 }

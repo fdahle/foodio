@@ -132,9 +132,20 @@ const removeImage = () => run(async () => {
   emit('change', { ...props.dish, image })
 })
 
+const keyCopied = ref(false)
+async function copyKey() {
+  try {
+    await navigator.clipboard.writeText(props.dish.key)
+    keyCopied.value = true
+    setTimeout(() => (keyCopied.value = false), 1500)
+  } catch {
+    prompt('Dish key:', props.dish.key)
+  }
+}
+
 async function openEdit() {
   editing.value = !editing.value
-  if (editing.value && !allCuisines.value.length) {
+  if (editing.value && props.dish.is_custom && !allCuisines.value.length) {
     allCuisines.value = (await api('/cuisines')).map(c => ({ id: c.id, name: c.name, emoji: c.emoji }))
   }
 }
@@ -221,11 +232,21 @@ onBeforeUnmount(() => {
           <span class="muted">· ticking it here counts there too</span>
         </div>
 
+        <div v-if="dish.related?.length" class="also">
+          <span class="muted">Similar dishes</span>
+          <button v-for="t in dish.related" :key="t.id" class="chip"
+            :title="`${t.name} (${t.cuisine})${t.tried ? ' · tried' : ''}`" @click="openTwin(t)">
+            {{ t.cuisine_emoji }} {{ t.name }}<span v-if="t.tried" class="check" aria-label="tried"> ✓</span>
+          </button>
+        </div>
+
         <div v-if="dish.status === 'tried'" class="row tried-row">
           <label class="field">
             Tried on
             <input type="date" :value="dish.tried_on" :max="today()"
-              @change="e => e.target.value && save({ tried_on: e.target.value })" />
+              @change="e => save({ tried_on: e.target.value || null })" />
+            <span v-if="!dish.tried_on" class="muted small-note">No date: tried before Tasted</span>
+            <button v-else type="button" class="link muted small-note" @click="save({ tried_on: null })">Clear date (tried before Tasted)</button>
           </label>
           <div class="field rating">
             <span>Rating</span>
@@ -239,7 +260,7 @@ onBeforeUnmount(() => {
         </label>
 
         <label class="field">
-          Where to try it
+          {{ dish.status === 'tried' ? 'Where you had it' : 'Where to try it' }}
           <input v-model="form.place" maxlength="200" placeholder="A restaurant, or a recipe link" @blur="saveText('place')" />
           <a v-if="isUrl(dish.place)" :href="dish.place" target="_blank" rel="noopener noreferrer" class="link-out">Open link ↗</a>
         </label>
@@ -261,6 +282,15 @@ onBeforeUnmount(() => {
             </button>
             <span class="muted">Hidden dishes don’t count towards your progress.</span>
 
+            <!-- Seeded dishes come from api/seed/ and are changed there, by their key (CLAUDE.md). -->
+            <div v-if="!dish.is_custom" class="stack seeded">
+              <span class="muted">From the catalogue in <code>api/seed/</code>: name, cuisine, picture and details are changed there, by the dish’s key.</span>
+              <div class="row">
+                <code class="grow">{{ dish.key }}</code>
+                <button class="btn small" @click="copyKey">{{ keyCopied ? 'Copied!' : 'Copy key' }}</button>
+              </div>
+            </div>
+            <template v-else>
             <div class="row">
               <input v-if="dish.is_custom" v-model="edit.emoji" placeholder="🍽️" maxlength="8" class="emoji-in" aria-label="Emoji" />
               <label class="field grow">Name <input v-model="edit.name" maxlength="100" /></label>
@@ -291,6 +321,7 @@ onBeforeUnmount(() => {
               <button class="btn primary small" :disabled="busy || !edit.name.trim()" @click="saveEdit">Save changes</button>
               <button v-if="dish.is_custom" class="btn small danger" :disabled="busy" @click="remove">Delete dish</button>
             </div>
+            </template>
           </div>
         </div>
 
@@ -338,6 +369,8 @@ onBeforeUnmount(() => {
 }
 .btn.wish { background: var(--amber); border-color: var(--amber); color: #1f2937; }
 .tried-row { align-items: flex-end; gap: 1rem; }
+.seeded code { font-size: .85rem; overflow-wrap: anywhere; }
+.small-note { font-size: .78rem; padding: 0; text-align: left; }
 .tried-row .field { flex: 1; min-width: 140px; }
 .rating { display: flex; flex-direction: column; gap: .3rem; font-size: .85rem; color: var(--muted); }
 .link-out { color: var(--green-dark); font-size: .85rem; }
@@ -346,6 +379,7 @@ onBeforeUnmount(() => {
 .desc .link-out { white-space: nowrap; margin-left: .2rem; }
 .also { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; font-size: .85rem; }
 .also .chip { font-size: .8rem; padding: .2rem .6rem; }
+.also .check { color: var(--green-dark); font-weight: 600; }
 .hidden-tag { background: var(--danger-soft); color: var(--danger); }
 .toggle { padding: .3rem 0; }
 .report { padding: .3rem 0; font-size: .85rem; }

@@ -2,12 +2,13 @@
 **/node_modules
 client/dist
 
-# Secrets come in through the environment (docker-compose.yml), never through the image.
+# Secrets come in through env_file in docker-compose.yml, never through the image.
 **/.env
 **/.env.*
 
 # Data is a volume (./data), not part of the image.
 data
+dev
 
 .git
 .gitignore

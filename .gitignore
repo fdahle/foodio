@@ -12,3 +12,6 @@ client/dist
 # committed; after cloning, make their white copies with `npm --prefix api run whiten` (see README).
 data/*
 !data/images/
+
+# Local development notes and scratch files.
+dev/
